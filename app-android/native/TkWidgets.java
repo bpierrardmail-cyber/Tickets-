@@ -565,6 +565,11 @@ public final class TkWidgets {
             JSONArray h = it.optJSONArray("h");
             for (int i = 0; h != null && i < nM && i < h.length(); i++) ser[i] += h.optDouble(i, 0);
             prov += it.optDouble("p", 0);
+            // ligne Bourse : le cours relevé par le widget Bourse depuis la dernière ouverture de l'appli (29/11 : « la Bourse bouge mais pas l'épargne »)
+            if (it.optInt("b", 0) == 1 && h != null && h.length() >= nM && p.getLong("bn_t", 0) > d.optLong("t", 0)) {
+                double live = Double.longBitsToDouble(p.getLong("bn_total", 0));
+                if (live > 0) ser[last] += live - h.optDouble(last, 0);
+            }
         }
         // « Retirer les provisions du total » : toutes les provisions, où qu'elles soient (livret, compte, ailleurs).
         // Elles ne sont retirées que du total et de « Ce mois » (le mois en cours) ; les mois passés gardent toutes les dépenses.

@@ -228,6 +228,9 @@ Après chaque modification, dans le même commit :
 
 ## Historique (le plus récent en haut)
 
+### 29/11
+- **Widget Épargne suit la Bourse** (Benoît : « la Bourse bouge mais pas l'épargne ») : la ligne Bourse prend le cours relevé par le widget Bourse (`bn_total`, s'il est plus récent que la dernière ouverture de l'appli) ; le total et « Ce mois » bougent avec elle.
+
 ### 28/11
 - **Widget Bourse, période au choix** (Benoît : « j'ai plus que ça en perte ce mois-ci », le widget ne montrait que 24 h) : réglage Période (appui long) 24 h · Ce mois · 1 mois · 6 mois · 1 an · Depuis le début (`bp_<id>`) ; hors 24 h, gagné / perdu = plus-value sur la période (versements retirés, comme la courbe « plus-value » de l'onglet), courbe et dates suivent ; données `widgetSnapshot().bourse.long` (`bourseSeries`) et `cap` (`bourseCapNow`).
 - **Widget Épargne** : « Ce mois · hors » était coupé → « Ce mois* », et sur le grand format « * hors provisions (X €) ».
