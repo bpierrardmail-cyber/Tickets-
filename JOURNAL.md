@@ -9,7 +9,7 @@ Après chaque modification, dans le même commit :
 
 ### Reprendre le travail ailleurs
 - **Claude Code ouvert sur le dépôt** : rien à faire, `CLAUDE.md` est lu automatiquement et renvoie vers ce journal.
-- **Autre abonnement ou conversation Claude** : demander « Lis CLAUDE.md puis JOURNAL.md du dépôt GitHub bpierrardmail-cyber/Tickets- » (`PASSATION.md`, devenu inexact, est retiré depuis le 20/11). Si l'accès à GitHub n'est pas branché, donner les liens directs :
+- **Autre abonnement ou conversation Claude** : le texte à donner est dans `REPRISE.md` (01/12) ; sinon demander « Lis CLAUDE.md puis JOURNAL.md du dépôt GitHub bpierrardmail-cyber/Tickets- » (`PASSATION.md`, devenu inexact, est retiré depuis le 20/11). Si l'accès à GitHub n'est pas branché, donner les liens directs :
   - https://raw.githubusercontent.com/bpierrardmail-cyber/Tickets-/main/CLAUDE.md
   - https://raw.githubusercontent.com/bpierrardmail-cyber/Tickets-/main/JOURNAL.md
 - Si le dépôt devient privé, ces liens ne marchent plus : joindre les deux fichiers à la conversation.
@@ -227,6 +227,9 @@ Après chaque modification, dans le même commit :
 ---
 
 ## Historique (le plus récent en haut)
+
+### 01/12
+- **`REPRISE.md`** (Benoît : « tu peux créer REPRISE.md ») : point d'entrée court pour reprendre dans une nouvelle conversation (texte à donner, règles, état, à essayer, avant le Store) ; CLAUDE.md et JOURNAL.md font foi. Résumé de l'état du projet aussi dans le document « Tickets — état du projet au 1er décembre 2026 ».
 
 ### 29/11
 - **Widget Épargne suit la Bourse** (Benoît : « la Bourse bouge mais pas l'épargne ») : la ligne Bourse prend le cours relevé par le widget Bourse (`bn_total`, s'il est plus récent que la dernière ouverture de l'appli) ; le total et « Ce mois » bougent avec elle.
