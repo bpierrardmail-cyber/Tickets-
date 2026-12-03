@@ -228,6 +228,9 @@ Après chaque modification, dans le même commit :
 
 ## Historique (le plus récent en haut)
 
+### 03/12
+- **Fin de séance** dans `CLAUDE.md`, juste après « Règles de travail » (demande de Benoît) : `/cloture` (`JOURNAL.md`, `REPRISE.md` à la racine), puis push vers `origin` et `nas` (`--all`, `--tags`). Si le NAS est injoignable : le noter ici, committer la note, `git push origin main`, puis le bundle. Si le push est refusé : le signaler, jamais `--force`. Enfin, bundle `tickets.bundle` dans OneDrive, vérifié (« is okay »).
+
 ### 01/12
 - **`REPRISE.md`** (Benoît : « tu peux créer REPRISE.md ») : point d'entrée court pour reprendre dans une nouvelle conversation (texte à donner, règles, état, à essayer, avant le Store) ; CLAUDE.md et JOURNAL.md font foi. Résumé de l'état du projet aussi dans le document « Tickets — état du projet au 1er décembre 2026 ».
 

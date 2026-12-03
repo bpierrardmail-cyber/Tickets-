@@ -12,6 +12,20 @@ Appli de suivi des dépenses d'un foyer (tickets de caisse, comptes, frais fixes
 - Commits en français, préfixés « β » quand ils touchent la β, poussés directement sur `main`.
 - Exigences permanentes : marcher sans bug pour une grande famille (10 personnes et plus, plus de 10 comptes, affichage lisible) ; rien à configurer pour l'utilisateur ; aucune source de données payante ; le relais ne doit jamais pouvoir lire les données du foyer ; **marcher sans réseau** (la version Store est une appli complète, sans aucune connexion pour l'usage normal : seuls le foyer partagé et l'achat de Plus en ont besoin).
 
+## Fin de séance
+
+1. `/cloture`, avec `JOURNAL.md` et `REPRISE.md` **à la racine du dépôt** (pas dans `docs/`).
+2. Pousser :
+   - `git push origin main`
+   - `git push nas --all`
+   - `git push nas --tags`
+
+   Si `N:` est injoignable (NAS éteint, hors réseau) : ne pas bloquer ; le noter dans `JOURNAL.md` (entrée du jour, « NAS injoignable, pas poussé »), committer cette note, `git push origin main`, puis le bundle ; pousser vers le NAS à la séance suivante.
+   Si `git push nas` est **refusé** (non-fast-forward, rejected) : le signaler à Benoît et **ne jamais utiliser `--force`** (le dépôt du NAS refuse les réécritures exprès).
+3. Copie de secours :
+   - `git bundle create "C:/Users/moi/OneDrive/Sauvegardes-git/tickets.bundle" --all`
+   - `git bundle verify "C:/Users/moi/OneDrive/Sauvegardes-git/tickets.bundle"`, qui doit finir par « is okay » ; sinon le signaler : la séance n'est pas close.
+
 ## Dépôt
 
 | Chemin | Rôle |
