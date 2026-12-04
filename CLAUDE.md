@@ -12,6 +12,10 @@ Appli de suivi des dépenses d'un foyer (tickets de caisse, comptes, frais fixes
 - Commits en français, préfixés « β » quand ils touchent la β, poussés directement sur `main`.
 - Exigences permanentes : marcher sans bug pour une grande famille (10 personnes et plus, plus de 10 comptes, affichage lisible) ; rien à configurer pour l'utilisateur ; aucune source de données payante ; le relais ne doit jamais pouvoir lire les données du foyer ; **marcher sans réseau** (la version Store est une appli complète, sans aucune connexion pour l'usage normal : seuls le foyer partagé et l'achat de Plus en ont besoin).
 
+## Début de séance (« reprends »)
+
+Lis aussi `N:\10_PROJETS\Tickets\NOTES-COWORK.md` (lecture seule) : signale les entrées plus récentes que le dernier repère du journal.
+
 ## Fin de séance
 
 1. `/cloture`, avec `JOURNAL.md` et `REPRISE.md` **à la racine du dépôt** (pas dans `docs/`).
