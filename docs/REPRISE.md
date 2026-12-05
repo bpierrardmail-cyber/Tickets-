@@ -29,4 +29,5 @@ Détail de chaque ticket : `docs/backlog.md`.
 - On modifie `src/`, jamais `beta/index.html` ; `python3 outils/build.py --stamp` avant chaque commit qui touche l'appli (une empreinte CSP fausse empêche l'appli de démarrer).
 - Le code Android n'est vérifié que par la compilation GitHub (`apk-beta.yml`) : suivre `gh run list`.
 - Dépôt public : jamais de vraies données, ni la clé de signature, ni d'adresse mail personnelle ; tickets Sécurité en une ligne neutre.
+- Banc : dans WSL, clone `~/tickets` (jamais modifié, `git pull` avant chaque passage), pas sur `/mnt/d` (fichiers en CRLF : `run.sh` plante, bilan « +modifs ») ; marche à suivre dans `tests/README.md`.
 - `git push nas` refusé : le signaler, jamais `--force`.

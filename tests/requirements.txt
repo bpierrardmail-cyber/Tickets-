@@ -1,0 +1,6 @@
+# Paquets Python du banc (versions figées le 05/12/2026, installées dans WSL Ubuntu 24.04, Python 3.12)
+# pip install -r tests/requirements.txt, puis : playwright install chromium
+playwright==1.65.3
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0

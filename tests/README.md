@@ -39,11 +39,48 @@ Les captures d'écran sont écrites dans `tests/` et ne sont pas versionnées. P
 
 ## Il faut
 
-- **Python 3** avec :
-  - `playwright` et son Chromium (`pip install playwright` puis `playwright install chromium`) ;
-  - `numpy` et `opencv-python`, pour relire les QR codes du foyer (t93).
-- **Node 22.5 ou plus**, pour `node:sqlite` : le relais local en a besoin.
-- **pdf.js**, pour t90 seulement (il lit `donnees/facture_edf_fictive.pdf`) : le test cherche `pdf.min.mjs` et `pdf.worker.min.mjs` dans `/opt/npm-tools/node_modules/pdfjs-dist/legacy/build/`. Sinon, indiquer le dossier par `PDFJS_DIR=…`.
+- **Python 3** avec les paquets de `tests/requirements.txt` (versions figées) : `pip install -r tests/requirements.txt`, puis `playwright install chromium` :
+  - `playwright` et son Chromium ;
+  - `numpy` et `opencv-python-headless`, pour relire les QR codes du foyer (t93) ;
+  - `pillow`, pour fabriquer des images de test.
+- **Node 22.13 ou plus** (24 conseillé), pour `node:sqlite` sans option : le relais local en a besoin.
+- **pdf.js**, pour t90 seulement (il lit `donnees/facture_edf_fictive.pdf`) : le test cherche `pdf.min.mjs` et `pdf.worker.min.mjs` dans `/opt/npm-tools/node_modules/pdfjs-dist/legacy/build/`. Sinon, indiquer le dossier par `PDFJS_DIR=…` ; celui de l'appli convient : `PDFJS_DIR=beta/pdfjs` (chemin complet).
+
+## Sur le PC de Benoît : le banc dans WSL (05/12/2026)
+
+Le banc ne tourne pas sous Windows (rien n'y est installé, décision de Benoît) : il tourne dans WSL (Ubuntu 24.04), **dans un clone à part, `~/tickets`**, pas sur `/mnt/d`. Sur `D:`, Git pour Windows met les fichiers en CRLF (`core.autocrlf`) : sous Linux, `run.sh` planterait sur les `` et `git status` y verrait des centaines de fichiers modifiés (bilan marqué `+modifs`). Le clone a les fichiers tels qu'ils sont commités, et le disque de WSL est bien plus rapide.
+
+**Règle** : `~/tickets` ne sert qu'au banc. Jamais de modification ni de commit dedans ; on y teste ce qui est **commité** sur `D:` (`git pull` avant chaque passage).
+
+Installation (une fois) :
+
+```
+wsl --install -d Ubuntu-24.04                       # PowerShell : crée l'utilisateur Linux et son mot de passe
+sudo apt update && sudo apt install -y python3-venv git curl libatomic1
+git clone /mnt/d/atelier/dev/tickets ~/tickets
+python3 -m venv ~/.venvs/tickets
+~/.venvs/tickets/bin/pip install -r ~/tickets/tests/requirements.txt
+sudo ~/.venvs/tickets/bin/playwright install-deps chromium
+~/.venvs/tickets/bin/playwright install chromium
+```
+
+Node 24 : archive officielle de nodejs.org (`latest-v24.x`, `linux-x64.tar.xz`, empreinte vérifiée avec `SHASUMS256.txt`) décompressée dans `~/.local/node` ; `~/.bashrc` met `~/.local/node/bin` et `~/.venvs/tickets/bin` en tête du `PATH`.
+
+Un passage (depuis PowerShell ; le passage complet dure environ 45 min, journal dans `~/banc.log`) :
+
+```
+wsl -d Ubuntu-24.04 -- bash -lic 'cd ~/tickets && git pull -q && git status --short && PDFJS_DIR=$HOME/tickets/beta/pdfjs sh tests/run.sh 2>&1 | tee ~/banc.log'
+```
+
+`git status --short` ne doit rien afficher. Lancé par Claude Code, la commande tourne en arrière-plan (outil Bash, `run_in_background`) : elle n'a pas de limite de durée et garde WSL ouvert jusqu'à la fin.
+
+Puis recopier le bilan dans le dépôt de travail, où `/cloture` le reprend dans `docs/banc.json` :
+
+```
+wsl -d Ubuntu-24.04 -- bash -c 'mkdir -p /mnt/d/atelier/dev/tickets/tests/resultats && cp ~/tickets/tests/resultats/bilan.json /mnt/d/atelier/dev/tickets/tests/resultats/'
+```
+
+Le bilan porte le commit testé : celui de `D:` au moment du `git pull`.
 
 Pendant les tests, aucune requête ne sort : tout ce qui n'est pas `file:` ou le relais local est bloqué.
 
