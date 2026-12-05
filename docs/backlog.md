@@ -22,13 +22,6 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Priorité : urgent
 - Source : avis du 09/11, S2 ; détail sur N:. Action de Benoît.
 
-## Banc : t76 et t141, textes trop larges avec la police de WSL
-- État : prêt
-- Catégorie : Test
-- Priorité : urgent (proposée)
-- Ouvert le 05/12/2026 (premier passage du banc dans WSL, commit a816bee). Échecs, identiques en relançant ces tests seuls : t76 « 360 px : les 4 filtres tiennent » (327 px pour 300) ; t141 « Sauvegarde » (72 px dans 69), « Articles & catégories » (345 dans 332), « Transport » (52 dans 49).
-- Cause probable : l'appli demande `-apple-system, Segoe UI, Roboto, Inter, system-ui` ; WSL n'en a aucune et prend DejaVu Sans, plus large (Android : Roboto). Piste : `sudo apt install -y fonts-roboto` dans WSL (Benoît), relancer `sh tests/run.sh t76 t141` ; si ça reste rouge, c'est l'affichage de l'appli à corriger.
-
 ## Banc : t154 n'ouvre plus la fiche du ticket de test
 - État : prêt
 - Catégorie : Test

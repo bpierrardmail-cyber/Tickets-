@@ -44,6 +44,7 @@ Les captures d'écran sont écrites dans `tests/` et ne sont pas versionnées. P
   - `numpy` et `opencv-python-headless`, pour relire les QR codes du foyer (t93) ;
   - `pillow`, pour fabriquer des images de test.
 - **Node 22.13 ou plus** (24 conseillé), pour `node:sqlite` sans option : le relais local en a besoin.
+- **La police Roboto** (celle d'Android ; Ubuntu : `fonts-roboto`) : sans elle, Chromium prend une police plus large (DejaVu Sans) et t76 et t141 voient des textes tronqués (05/12).
 - **pdf.js**, pour t90 seulement (il lit `donnees/facture_edf_fictive.pdf`) : le test cherche `pdf.min.mjs` et `pdf.worker.min.mjs` dans `/opt/npm-tools/node_modules/pdfjs-dist/legacy/build/`. Sinon, indiquer le dossier par `PDFJS_DIR=…` ; celui de l'appli convient : `PDFJS_DIR=beta/pdfjs` (chemin complet).
 
 ## Sur le PC de Benoît : le banc dans WSL (05/12/2026)
@@ -56,7 +57,7 @@ Installation (une fois) :
 
 ```
 wsl --install -d Ubuntu-24.04                       # PowerShell : crée l'utilisateur Linux et son mot de passe
-sudo apt update && sudo apt install -y python3-venv git curl libatomic1
+sudo apt update && sudo apt install -y python3-venv git curl libatomic1 fonts-roboto
 git clone /mnt/d/atelier/dev/tickets ~/tickets
 python3 -m venv ~/.venvs/tickets
 ~/.venvs/tickets/bin/pip install -r ~/tickets/tests/requirements.txt
