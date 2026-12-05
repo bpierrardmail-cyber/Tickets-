@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-05T10:49:06+01:00",
-  "commit": "a816bee",
+  "date": "2026-12-05T11:42:52+01:00",
+  "commit": "d42968f",
   "mode": "complet",
   "fichiers": [
     "src/",
@@ -61,10 +61,10 @@
     },
     {
       "nom": "t76",
-      "etat": "ÉCHEC",
-      "reussis": 46,
+      "etat": "OK",
+      "reussis": 47,
       "total": 47,
-      "detail": "1 échec(s) : 360 px : les 4 filtres tiennent ([300, 326.671875])"
+      "detail": ""
     },
     {
       "nom": "t79",
@@ -453,10 +453,10 @@
     },
     {
       "nom": "t141",
-      "etat": "ÉCHEC",
+      "etat": "OK",
       "reussis": 0,
-      "total": 3,
-      "detail": "3 échec(s) : tronque · button.mnsub «Sauvegarde» « Sauvegarde » : 72 px dans 69 ; tronque · div.htitle «Articles & catégories» « Articles & catégories » : 345 …"
+      "total": 0,
+      "detail": ""
     },
     {
       "nom": "t142",
