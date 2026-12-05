@@ -17,8 +17,8 @@ Détail de chaque ticket : `docs/backlog.md`.
 
 ## Questions pour Benoît
 - Priorités proposées du backlog : à valider sur SUIVI.pdf.
-- **Factures d'eau en photos** (31/10) : les a-t-il réimportées (ses 6 photos d'un coup), après avoir supprimé la mauvaise facture « Région » à 304,06 € si elle avait été enregistrée ?
-- **Provisions reliées** (01/11) : sur ses données, « Eau » et « Amazon » sont-ils devenus « Provision · Eau » / « Provision · Amazon » sans doublon, les autres provisions ont-elles leur frais depuis novembre, et la facture Région Minière du 02/11 est-elle dans le compte et retirée de « Eau » ?
+- **Factures d'eau en photos** (31/10) : réimportées ? Détail : `docs/journal/archive-2026-JOURNAL.md`, « En cours ».
+- **Provisions reliées** (01/11) : vérifiées sur tes données, sans doublon ? Détail : `docs/journal/archive-2026-JOURNAL.md`, « En cours ».
 - Déménagement : le téléphone de Sylvette a-t-il l'appli Perso ou Store ?
 
 ## Reprendre ailleurs
