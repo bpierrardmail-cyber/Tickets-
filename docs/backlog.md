@@ -6,14 +6,6 @@ Convention du projet (05/12) : la sortie sur le Play Store compte comme la « pr
 **Dépôt public** : tant qu'il n'est pas privé, un ticket Sécurité tient en une ligne neutre, sans détail exploitable ; le détail est sur `N:` (avis du 09/11 : `N:\10_PROJETS\Tickets\A-FAIRE-avis-09-11.md` et `ACTIONS-TECHNIQUES.md`).
 Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'avis du 09/11 (codes C, S, A, G, P, F, L), « En cours » de l'ancien `JOURNAL.md`, NOTES-COWORK du 04/12. Correspondance complète : `docs/journal/2026-12-05.md`.
 
-## Passer au format docs/ commun aux projets
-- État : en cours
-- Catégorie : Documentation
-- Priorité : urgent (proposée)
-- Ouvert le 05/12/2026 (NOTES-COWORK du 04/12 18:10).
-- Fait le 05/12 : `docs/REPRISE.md`, `docs/backlog.md`, `docs/journal/` (ancien journal archivé entier), `docs/decisions/DECISIONS-2026.md`, `CLAUDE.md`.
-- Reste : fermer à la clôture, après la génération de `SUIVI.pdf` ; Cowork corrige ensuite le renvoi `N:\10_PROJETS\Tickets\REPRISE.md`.
-
 ## Sécurité : comptes du projet
 - État : en attente de Benoît
 - Catégorie : Sécurité
