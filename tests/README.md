@@ -69,10 +69,10 @@ Node 24 : archive officielle de nodejs.org (`latest-v24.x`, `linux-x64.tar.xz`, 
 Un passage (depuis PowerShell ; le passage complet dure environ 45 min, journal dans `~/banc.log`) :
 
 ```
-wsl -d Ubuntu-24.04 -- bash -lic 'cd ~/tickets && git pull -q && git status --short && PDFJS_DIR=$HOME/tickets/beta/pdfjs sh tests/run.sh 2>&1 | tee ~/banc.log'
+wsl -d Ubuntu-24.04 -- bash -lic 'cd ~/tickets && git pull -q && git update-index -q --refresh; if ! git diff --quiet HEAD || [ -n "$(git ls-files --others --exclude-standard)" ]; then echo "clone pas propre"; git diff --stat HEAD | tail -3; exit 1; fi; PDFJS_DIR=$HOME/tickets/beta/pdfjs sh tests/run.sh 2>&1 | tee ~/banc.log'
 ```
 
-`git status --short` ne doit rien afficher. Lancé par Claude Code, la commande tourne en arrière-plan (outil Bash, `run_in_background`) : elle n'a pas de limite de durée et garde WSL ouvert jusqu'à la fin.
+Le contrôle compare le **contenu** des fichiers au commit (`git diff --quiet HEAD`) après `git update-index --refresh` : le 05/12, juste après l'installation, `git status --porcelain` a marqué tout le clone « modifié » deux fois alors que le contenu était identique (index à rafraîchir ; pas reproduit ensuite). Lancé par Claude Code, la commande tourne en arrière-plan (outil Bash, `run_in_background`) : elle n'a pas de limite de durée et garde WSL ouvert jusqu'à la fin.
 
 Puis recopier le bilan dans le dépôt de travail, où `/cloture` le reprend dans `docs/banc.json` :
 

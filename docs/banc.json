@@ -1,0 +1,602 @@
+{
+  "date": "2026-12-05T10:49:06+01:00",
+  "commit": "a816bee",
+  "mode": "complet",
+  "fichiers": [
+    "src/",
+    "relais/",
+    "outils/build.py",
+    "beta/lib/",
+    "wrangler.jsonc"
+  ],
+  "suites": [
+    {
+      "nom": "unit/calculs",
+      "etat": "OK",
+      "reussis": 15,
+      "total": 15,
+      "detail": ""
+    },
+    {
+      "nom": "unit/donnees",
+      "etat": "OK",
+      "reussis": 7,
+      "total": 7,
+      "detail": ""
+    },
+    {
+      "nom": "unit/lecture",
+      "etat": "OK",
+      "reussis": 27,
+      "total": 27,
+      "detail": ""
+    },
+    {
+      "nom": "unit/widgets",
+      "etat": "OK",
+      "reussis": 9,
+      "total": 9,
+      "detail": ""
+    },
+    {
+      "nom": "t70",
+      "etat": "OK",
+      "reussis": 29,
+      "total": 29,
+      "detail": ""
+    },
+    {
+      "nom": "t72",
+      "etat": "OK",
+      "reussis": 17,
+      "total": 17,
+      "detail": ""
+    },
+    {
+      "nom": "t75",
+      "etat": "OK",
+      "reussis": 11,
+      "total": 11,
+      "detail": ""
+    },
+    {
+      "nom": "t76",
+      "etat": "ÉCHEC",
+      "reussis": 46,
+      "total": 47,
+      "detail": "1 échec(s) : 360 px : les 4 filtres tiennent ([300, 326.671875])"
+    },
+    {
+      "nom": "t79",
+      "etat": "OK",
+      "reussis": 9,
+      "total": 9,
+      "detail": ""
+    },
+    {
+      "nom": "t80",
+      "etat": "OK",
+      "reussis": 11,
+      "total": 11,
+      "detail": ""
+    },
+    {
+      "nom": "t81",
+      "etat": "OK",
+      "reussis": 14,
+      "total": 14,
+      "detail": ""
+    },
+    {
+      "nom": "t83",
+      "etat": "OK",
+      "reussis": 18,
+      "total": 18,
+      "detail": ""
+    },
+    {
+      "nom": "t84",
+      "etat": "OK",
+      "reussis": 14,
+      "total": 14,
+      "detail": ""
+    },
+    {
+      "nom": "t85",
+      "etat": "OK",
+      "reussis": 9,
+      "total": 9,
+      "detail": ""
+    },
+    {
+      "nom": "t90",
+      "etat": "OK",
+      "reussis": 21,
+      "total": 21,
+      "detail": ""
+    },
+    {
+      "nom": "t92",
+      "etat": "OK",
+      "reussis": 32,
+      "total": 32,
+      "detail": ""
+    },
+    {
+      "nom": "t93",
+      "etat": "OK",
+      "reussis": 7,
+      "total": 7,
+      "detail": ""
+    },
+    {
+      "nom": "t94",
+      "etat": "OK",
+      "reussis": 14,
+      "total": 14,
+      "detail": ""
+    },
+    {
+      "nom": "t95",
+      "etat": "OK",
+      "reussis": 26,
+      "total": 26,
+      "detail": ""
+    },
+    {
+      "nom": "t96",
+      "etat": "OK",
+      "reussis": 31,
+      "total": 31,
+      "detail": ""
+    },
+    {
+      "nom": "t98",
+      "etat": "OK",
+      "reussis": 25,
+      "total": 25,
+      "detail": ""
+    },
+    {
+      "nom": "t99",
+      "etat": "OK",
+      "reussis": 8,
+      "total": 8,
+      "detail": ""
+    },
+    {
+      "nom": "t100",
+      "etat": "OK",
+      "reussis": 16,
+      "total": 16,
+      "detail": ""
+    },
+    {
+      "nom": "t101",
+      "etat": "OK",
+      "reussis": 33,
+      "total": 33,
+      "detail": ""
+    },
+    {
+      "nom": "t102",
+      "etat": "OK",
+      "reussis": 18,
+      "total": 18,
+      "detail": ""
+    },
+    {
+      "nom": "t103",
+      "etat": "OK",
+      "reussis": 22,
+      "total": 22,
+      "detail": ""
+    },
+    {
+      "nom": "t104",
+      "etat": "OK",
+      "reussis": 8,
+      "total": 8,
+      "detail": ""
+    },
+    {
+      "nom": "t105",
+      "etat": "OK",
+      "reussis": 16,
+      "total": 16,
+      "detail": ""
+    },
+    {
+      "nom": "t106",
+      "etat": "OK",
+      "reussis": 9,
+      "total": 9,
+      "detail": ""
+    },
+    {
+      "nom": "t107",
+      "etat": "OK",
+      "reussis": 7,
+      "total": 7,
+      "detail": ""
+    },
+    {
+      "nom": "t108",
+      "etat": "OK",
+      "reussis": 25,
+      "total": 25,
+      "detail": ""
+    },
+    {
+      "nom": "t109",
+      "etat": "OK",
+      "reussis": 6,
+      "total": 6,
+      "detail": ""
+    },
+    {
+      "nom": "t110",
+      "etat": "OK",
+      "reussis": 10,
+      "total": 10,
+      "detail": ""
+    },
+    {
+      "nom": "t111",
+      "etat": "OK",
+      "reussis": 12,
+      "total": 12,
+      "detail": ""
+    },
+    {
+      "nom": "t112",
+      "etat": "OK",
+      "reussis": 27,
+      "total": 27,
+      "detail": ""
+    },
+    {
+      "nom": "t113",
+      "etat": "OK",
+      "reussis": 8,
+      "total": 8,
+      "detail": ""
+    },
+    {
+      "nom": "t114",
+      "etat": "OK",
+      "reussis": 32,
+      "total": 32,
+      "detail": ""
+    },
+    {
+      "nom": "t115",
+      "etat": "OK",
+      "reussis": 23,
+      "total": 23,
+      "detail": ""
+    },
+    {
+      "nom": "t116",
+      "etat": "OK",
+      "reussis": 15,
+      "total": 15,
+      "detail": ""
+    },
+    {
+      "nom": "t117",
+      "etat": "OK",
+      "reussis": 12,
+      "total": 12,
+      "detail": ""
+    },
+    {
+      "nom": "t118",
+      "etat": "OK",
+      "reussis": 15,
+      "total": 15,
+      "detail": ""
+    },
+    {
+      "nom": "t119",
+      "etat": "OK",
+      "reussis": 4,
+      "total": 4,
+      "detail": ""
+    },
+    {
+      "nom": "t120",
+      "etat": "OK",
+      "reussis": 16,
+      "total": 16,
+      "detail": ""
+    },
+    {
+      "nom": "t121",
+      "etat": "OK",
+      "reussis": 9,
+      "total": 9,
+      "detail": ""
+    },
+    {
+      "nom": "t122",
+      "etat": "OK",
+      "reussis": 30,
+      "total": 30,
+      "detail": ""
+    },
+    {
+      "nom": "t123",
+      "etat": "OK",
+      "reussis": 16,
+      "total": 16,
+      "detail": ""
+    },
+    {
+      "nom": "t124",
+      "etat": "OK",
+      "reussis": 22,
+      "total": 22,
+      "detail": ""
+    },
+    {
+      "nom": "t125",
+      "etat": "OK",
+      "reussis": 41,
+      "total": 41,
+      "detail": ""
+    },
+    {
+      "nom": "t126",
+      "etat": "OK",
+      "reussis": 31,
+      "total": 31,
+      "detail": ""
+    },
+    {
+      "nom": "t127",
+      "etat": "OK",
+      "reussis": 8,
+      "total": 8,
+      "detail": ""
+    },
+    {
+      "nom": "t128",
+      "etat": "OK",
+      "reussis": 7,
+      "total": 7,
+      "detail": ""
+    },
+    {
+      "nom": "t129",
+      "etat": "OK",
+      "reussis": 10,
+      "total": 10,
+      "detail": ""
+    },
+    {
+      "nom": "t130",
+      "etat": "OK",
+      "reussis": 16,
+      "total": 16,
+      "detail": ""
+    },
+    {
+      "nom": "t131",
+      "etat": "OK",
+      "reussis": 14,
+      "total": 14,
+      "detail": ""
+    },
+    {
+      "nom": "t132",
+      "etat": "OK",
+      "reussis": 17,
+      "total": 17,
+      "detail": ""
+    },
+    {
+      "nom": "t133",
+      "etat": "OK",
+      "reussis": 14,
+      "total": 14,
+      "detail": ""
+    },
+    {
+      "nom": "t134",
+      "etat": "OK",
+      "reussis": 13,
+      "total": 13,
+      "detail": ""
+    },
+    {
+      "nom": "t135",
+      "etat": "OK",
+      "reussis": 8,
+      "total": 8,
+      "detail": ""
+    },
+    {
+      "nom": "t136",
+      "etat": "OK",
+      "reussis": 20,
+      "total": 20,
+      "detail": ""
+    },
+    {
+      "nom": "t137",
+      "etat": "OK",
+      "reussis": 0,
+      "total": 0,
+      "detail": ""
+    },
+    {
+      "nom": "t138",
+      "etat": "OK",
+      "reussis": 13,
+      "total": 13,
+      "detail": ""
+    },
+    {
+      "nom": "t139",
+      "etat": "OK",
+      "reussis": 12,
+      "total": 12,
+      "detail": ""
+    },
+    {
+      "nom": "t140",
+      "etat": "OK",
+      "reussis": 10,
+      "total": 10,
+      "detail": ""
+    },
+    {
+      "nom": "t141",
+      "etat": "ÉCHEC",
+      "reussis": 0,
+      "total": 3,
+      "detail": "3 échec(s) : tronque · button.mnsub «Sauvegarde» « Sauvegarde » : 72 px dans 69 ; tronque · div.htitle «Articles & catégories» « Articles & catégories » : 345 …"
+    },
+    {
+      "nom": "t142",
+      "etat": "OK",
+      "reussis": 12,
+      "total": 12,
+      "detail": ""
+    },
+    {
+      "nom": "t143",
+      "etat": "OK",
+      "reussis": 8,
+      "total": 8,
+      "detail": ""
+    },
+    {
+      "nom": "t144",
+      "etat": "OK",
+      "reussis": 17,
+      "total": 17,
+      "detail": ""
+    },
+    {
+      "nom": "t145",
+      "etat": "OK",
+      "reussis": 14,
+      "total": 14,
+      "detail": ""
+    },
+    {
+      "nom": "t146",
+      "etat": "OK",
+      "reussis": 104,
+      "total": 104,
+      "detail": ""
+    },
+    {
+      "nom": "t147",
+      "etat": "OK",
+      "reussis": 24,
+      "total": 24,
+      "detail": ""
+    },
+    {
+      "nom": "t148",
+      "etat": "OK",
+      "reussis": 17,
+      "total": 17,
+      "detail": ""
+    },
+    {
+      "nom": "t149",
+      "etat": "OK",
+      "reussis": 11,
+      "total": 11,
+      "detail": ""
+    },
+    {
+      "nom": "t150",
+      "etat": "OK",
+      "reussis": 17,
+      "total": 17,
+      "detail": ""
+    },
+    {
+      "nom": "t151",
+      "etat": "OK",
+      "reussis": 16,
+      "total": 16,
+      "detail": ""
+    },
+    {
+      "nom": "t152",
+      "etat": "OK",
+      "reussis": 20,
+      "total": 20,
+      "detail": ""
+    },
+    {
+      "nom": "t153",
+      "etat": "OK",
+      "reussis": 14,
+      "total": 14,
+      "detail": ""
+    },
+    {
+      "nom": "t154",
+      "etat": "ÉCHEC",
+      "reussis": 13,
+      "total": 14,
+      "detail": "1 échec(s) : ouverture du ticket piégé : Locator.click: Timeout 3000ms exceeded."
+    },
+    {
+      "nom": "t155",
+      "etat": "OK",
+      "reussis": 11,
+      "total": 11,
+      "detail": ""
+    },
+    {
+      "nom": "t156",
+      "etat": "OK",
+      "reussis": 34,
+      "total": 34,
+      "detail": ""
+    },
+    {
+      "nom": "t157",
+      "etat": "OK",
+      "reussis": 26,
+      "total": 26,
+      "detail": ""
+    },
+    {
+      "nom": "t158",
+      "etat": "OK",
+      "reussis": 14,
+      "total": 14,
+      "detail": ""
+    },
+    {
+      "nom": "t159",
+      "etat": "OK",
+      "reussis": 6,
+      "total": 6,
+      "detail": ""
+    },
+    {
+      "nom": "t160",
+      "etat": "OK",
+      "reussis": 15,
+      "total": 15,
+      "detail": ""
+    },
+    {
+      "nom": "t161",
+      "etat": "OK",
+      "reussis": 7,
+      "total": 7,
+      "detail": ""
+    }
+  ]
+}

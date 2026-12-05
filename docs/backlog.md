@@ -22,14 +22,18 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Priorité : urgent
 - Source : avis du 09/11, S2 ; détail sur N:. Action de Benoît.
 
-## Banc : faire tourner tests/run.sh dans WSL (Ubuntu) sur ce PC
+## Banc : t76 et t141, textes trop larges avec la police de WSL
 - État : prêt
 - Catégorie : Test
-- Priorité : urgent
-- Ouvert le 05/12/2026. Le banc ne tourne pas sous Windows (pas de `python3`, ni Playwright, ni OpenCV) ; décision de Benoît : rien à installer dans Windows, le banc tournera dans WSL (Ubuntu).
-- À la prochaine séance : **montrer d'abord à Benoît la liste des commandes d'installation** (WSL, Python 3, `playwright` et Chromium, `numpy`, `opencv-python`, Node 22.5 ou plus, pdf.js pour t90 : `PDFJS_DIR`), puis les lancer avec son accord.
-- Ensuite : un passage complet (`sh tests/run.sh`, environ 45 min) pour le premier `tests/resultats/bilan.json` réel, copié par `/cloture` dans `docs/banc.json` ; noter les échecs éventuels en tickets.
-- Le code du bilan est prêt (05/12, `tests/bilan.py`, essayé seulement sur des sorties inventées).
+- Priorité : urgent (proposée)
+- Ouvert le 05/12/2026 (premier passage du banc dans WSL, commit a816bee). Échecs, identiques en relançant ces tests seuls : t76 « 360 px : les 4 filtres tiennent » (327 px pour 300) ; t141 « Sauvegarde » (72 px dans 69), « Articles & catégories » (345 dans 332), « Transport » (52 dans 49).
+- Cause probable : l'appli demande `-apple-system, Segoe UI, Roboto, Inter, system-ui` ; WSL n'en a aucune et prend DejaVu Sans, plus large (Android : Roboto). Piste : `sudo apt install -y fonts-roboto` dans WSL (Benoît), relancer `sh tests/run.sh t76 t141` ; si ça reste rouge, c'est l'affichage de l'appli à corriger.
+
+## Banc : t154 n'ouvre plus la fiche du ticket de test
+- État : prêt
+- Catégorie : Test
+- Priorité : urgent (proposée)
+- Ouvert le 05/12/2026 (premier passage du banc dans WSL). « ouverture du ticket piégé : Locator.click: Timeout 3000ms exceeded » (13 sur 14), identique en relançant t154 seul ; le contrôle « aucun code piégé exécuté » passe. À voir : chemin de navigation du test (Opérations › Tickets) peut-être dépassé depuis la refonte.
 
 ## Domaine définitif du relais, foyers en Europe
 - État : en attente de Benoît
