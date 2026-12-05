@@ -20,13 +20,14 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Priorité : urgent (proposée)
 - Source : avis du 09/11, S2 ; détail sur N:. Action de Benoît.
 
-## Banc : tests/run.sh écrit le bilan bilan.json pour SUIVI.pdf
+## Banc : faire tourner tests/run.sh dans WSL (Ubuntu) sur ce PC
 - État : prêt
 - Catégorie : Test
-- Priorité : normal (proposée)
-- Ouvert le 05/12/2026 (NOTES-COWORK du 04/12 18:05, format : § 3 de `N:\00_SYSTEME\SPEC-SUIVI.md`).
-- Lanceur réel : `sh tests/run.sh` (tests rapides `tests/unit/run.py`, puis tests d'écran Playwright `tests/t*.py`, ceux du foyer avec le relais local `tests/relais-local`). Il écrit un bilan local (ignoré par git) ; `/cloture` le copie dans `docs/banc.json`.
-- À décider avec Benoît avant d'écrire : contenu du bilan (suite rapide ou complète, environ 45 min), suites, fichiers couverts.
+- Priorité : urgent (proposée)
+- Ouvert le 05/12/2026. Le banc ne tourne pas sous Windows (pas de `python3`, ni Playwright, ni OpenCV) ; décision de Benoît : rien à installer dans Windows, le banc tournera dans WSL (Ubuntu).
+- À la prochaine séance : **montrer d'abord à Benoît la liste des commandes d'installation** (WSL, Python 3, `playwright` et Chromium, `numpy`, `opencv-python`, Node 22.5 ou plus, pdf.js pour t90 : `PDFJS_DIR`), puis les lancer avec son accord.
+- Ensuite : un passage complet (`sh tests/run.sh`, environ 45 min) pour le premier `tests/resultats/bilan.json` réel, copié par `/cloture` dans `docs/banc.json` ; noter les échecs éventuels en tickets.
+- Le code du bilan est prêt (05/12, `tests/bilan.py`, essayé seulement sur des sorties inventées).
 
 ## Déménagement vers app.bpierrard.fr, puis dépôt privé
 - État : en attente de Benoît

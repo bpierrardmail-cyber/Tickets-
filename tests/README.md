@@ -18,6 +18,16 @@ python3 tests/perf.py      # fluidité : temps de chaque écran avec un grand fo
 
 `run.sh` refuse de démarrer si `beta/index.html` n'est pas l'assemblage de `src/` (lancer `python3 outils/build.py`). Les tests qui utilisent le relais local (foyer) passent l'un après l'autre, à la fin.
 
+## Bilan pour SUIVI.pdf
+
+À la fin, `run.sh` écrit un bilan (`tests/bilan.py`, format : § 3 de `N:\00_SYSTEME\SPEC-SUIVI.md`) dans `tests/resultats/`, ignoré par git, même si des tests échouent :
+
+- `sh tests/run.sh` (suite complète, environ 45 min) → `resultats/bilan.json`, que `/cloture` copie dans `docs/banc.json` ;
+- `sh tests/run.sh unit` (rapide) → `resultats/bilan-rapide.json`, jamais copié ;
+- une sélection (`sh tests/run.sh t94 t95`) n'écrit pas de bilan.
+
+Une suite par fichier de tests rapides (`unit/calculs`…) et par test d'écran (`t70`…) : `OK` ou `ÉCHEC`, réussis / total (lignes `OK` et `FAIL`), raison de l'échec (délai dépassé, erreur Python, premiers `FAIL`). Le commit testé est suivi de `+modifs` si un fichier couvert n'est pas commité. Fichiers couverts (`FICHIERS` dans `bilan.py`, pour l'alerte « banc non relancé ») : `src/`, `relais/`, `outils/build.py`, `beta/lib/`, `wrangler.jsonc`.
+
 ## Deux niveaux
 
 - **Tests rapides** (`tests/unit/`, 20/11) : les fonctions de l'appli appelées directement, sans l'écran. `run.py` fabrique une copie de test (`outils/build.py --test beta/_unit.html`, jamais servie ni versionnée) qui expose `window.__tkEval` ; chaque fichier `NOM.js` est exécuté **dans** l'appli (il voit `parseTicket`, `provBalance`, `fraisCommuns`…), page neuve à chaque fichier, avec les données de `NOM.json` s'il existe. On écrit `T("ce qui est vérifié", function(){ return eq(obtenu, attendu); })` (`near` pour un montant). Fichiers : `lecture` (montants tapés, ML Kit, les tickets inventés, factures), `calculs` (comptes, commun, espèces, provisions), `donnees` (forme des sauvegardes, migrations). À compléter à chaque nouvelle règle de calcul ou de lecture.
