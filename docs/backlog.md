@@ -13,7 +13,7 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Ouvert le 05/12/2026 (NOTES-COWORK du 04/12 17:30 ; décisions de Benoît du 03/12). Plan du 27/11 : `N:\10_PROJETS\Tickets\Tickets — Déménagement vers app.bpierrard.fr.md`.
 - L'appli quitte GitHub Pages pour Cloudflare Pages (app.bpierrard.fr) ; seule l'appli Perso et la version navigateur sont touchées ; données déménagées par sauvegarde complète puis restauration. Ensuite le dépôt passe en privé (il reste sur GitHub pour compiler et signer les APK). Couvre aussi l'avis du 09/11, S4.
 - Étapes 1 et 4 (Claude, après « tu peux intégrer ») : `build.py` copie le service worker dans `beta/`, `beta/_headers`, nouvel APK Perso ; étapes 2, 3, 5, 6 : Benoît (Cloudflare Pages, ligne `app` chez IONOS, données, fermeture de l'ancienne adresse).
-- Benoît lance `/planifier`. Avant : remplir « qui utilise quoi » (téléphone de Sylvette : Perso ou Store ?).
+- Benoît lance `/planifier`. Avant : remplir « qui utilise quoi » (téléphone de Sylvette : appli Store, rien à y déménager, dit le 22/12 ; reste à demander à Benoît pour ses navigateurs).
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
 
 ## Sécurité : comptes du projet
@@ -22,11 +22,15 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Priorité : urgent
 - Source : avis du 09/11, S2 ; détail sur N:. Action de Benoît.
 
-## Banc : t154 n'ouvre plus la fiche du ticket de test
+## Travail au téléphone et reprise sur le PC
 - État : prêt
-- Catégorie : Test
+- Catégorie : Technique
 - Priorité : urgent (proposée)
-- Ouvert le 05/12/2026 (premier passage du banc dans WSL). « ouverture du ticket piégé : Locator.click: Timeout 3000ms exceeded » (13 sur 14), identique en relançant t154 seul ; le contrôle « aucun code piégé exécuté » passe. À voir : chemin de navigation du test (Opérations › Tickets) peut-être dépassé depuis la refonte.
+- Ouvert le 22/12/2026 (NOTES-COWORK du 22/12 05:11). À faire après le passage du dépôt en privé.
+- Clôture allégée dans le `.claude/` du dépôt (les commandes de `%USERPROFILE%\.claude` n'existent pas dans le cloud) : journal, REPRISE, backlog, compte rendu, push ; ni PDF ni bundle.
+- Rattrapage du PC en une seule action, sans limite de durée (trois semaines de travail au téléphone reprises en quelques minutes) : `git fetch`, avance de `main` sans réécriture, liste des branches non fusionnées, puis PDF et bundle une seule fois pour l'état final ; arrêt clair si le PC a un travail non commité ou des commits absents de GitHub.
+- Essai à faire : au moins 20 séances et 100 commits de retard simulés sur une copie, durée relevée par `date` (cible : 5 minutes au plus).
+- `CLAUDE.md`, « Fin de séance » : retirer `git push nas` seulement quand la tâche DSM est essayée.
 
 ## Domaine définitif du relais, foyers en Europe
 - État : en attente de Benoît

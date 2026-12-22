@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-05T11:42:52+01:00",
-  "commit": "d42968f",
+  "date": "2026-12-22T06:07:20+01:00",
+  "commit": "067e27d",
   "mode": "complet",
   "fichiers": [
     "src/",
@@ -544,10 +544,10 @@
     },
     {
       "nom": "t154",
-      "etat": "ÉCHEC",
-      "reussis": 13,
+      "etat": "OK",
+      "reussis": 14,
       "total": 14,
-      "detail": "1 échec(s) : ouverture du ticket piégé : Locator.click: Timeout 3000ms exceeded."
+      "detail": ""
     },
     {
       "nom": "t155",
