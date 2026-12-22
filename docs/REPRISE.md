@@ -2,7 +2,7 @@
 Mis à jour : 2026-12-22 (clôture) · d'après le journal du 22/12/2026 · branche : main
 
 ## Objectif en cours
-Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent). Le banc est au vert (84 suites sur 84). L'appli n'a pas changé depuis le 29/11.
+Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), découpé le 22/12 en six tickets (`docs/tickets/SPEC-demenagement.md`, ADR-0001). L'appli n'a pas changé depuis le 29/11.
 
 ## Où on en est
 - **Deux APK Android** compilés à chaque changement (release `apk-beta`) : Perso (avec la Bourse, charge l'appli en ligne et en garde une copie) et Store (tout dans l'APK, fonctions ✦ Plus, achat pas encore branché).
@@ -12,11 +12,10 @@ Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent). 
 - **Sauvegardes du dépôt** à chaque clôture : push origin, nas `--all` et `--tags`, bundle OneDrive vérifié (`CLAUDE.md`, « Fin de séance »).
 
 ## Prochaine action
-1. Dans une conversation neuve ouverte sur ce dépôt, Benoît lance `/planifier` pour le ticket « Déménagement vers app.bpierrard.fr, puis dépôt privé ». « Qui utilise quoi » : Sylvette a l'appli Store ; lui demander pour ses navigateurs.
+1. Quand Benoît dit « tu peux intégrer » : faire le ticket « Déménagement 1/6 » (`docs/tickets/DEM-1-dossier-publie.md`), de préférence dans une conversation neuve ; son étape 7 (fins de ligne) se fait dans l'ordre écrit.
 
 ## À décider par Benoît
 - Priorité du ticket « Travail au téléphone et reprise sur le PC » : urgent (proposée).
-- Ses navigateurs : lesquels utilisent l'appli (pour le déménagement) ?
 - **Factures d'eau en photos** (31/10) : réimportées ? Détail : `docs/journal/archive-2026-JOURNAL.md`, « En cours ».
 - **Provisions reliées** (01/11) : vérifiées sur tes données, sans doublon ? Même endroit.
 
@@ -27,6 +26,7 @@ Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent). 
 ## Pièges connus
 - On modifie `src/`, jamais `beta/index.html` ; `python3 outils/build.py --stamp` avant chaque commit qui touche l'appli.
 - Banc : dans le clone `~/tickets` de WSL (jamais modifié, `git pull` avant chaque passage), pas sur `/mnt/d` (CRLF). Contrôle du clone par contenu (`git diff --quiet HEAD`).
+- Ne jamais commiter `D:\atelier\dev\tickets` depuis WSL : son git y voit les fins de ligne Windows comme des modifications (22/12) et les enregistrerait.
 - Tests du foyer : ils suivent la vraie heure ; les données inventées sont datées d'octobre 2026.
 - Code Android vérifié seulement par la compilation GitHub (`apk-beta.yml`) : suivre `gh run list`.
 - Dépôt public : jamais de vraies données, ni la clé de signature, ni d'adresse mail personnelle ; tickets Sécurité en une ligne neutre.

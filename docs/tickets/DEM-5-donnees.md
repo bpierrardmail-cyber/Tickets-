@@ -1,0 +1,24 @@
+# Déménagement 5/6 : déménager les données
+
+Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md`.
+
+- Taille : S · Domaine : données de Benoît · Risque : élevé (données réelles)
+- Profil : Benoît seul sur son téléphone ; Claude Code répond aux questions et n'ouvre aucune sauvegarde
+- Dépend de : ticket 4
+
+## À faire
+Étape 5 du plan du 27/11, plus la liste des réglages à refaire sortie du ticket 2. Un seul appareil : le téléphone de Benoît (APK Perso). Sylvette a l'appli Store : rien à faire.
+
+Ordre à respecter : code de secours noté, sauvegarde complète chiffrée copiée hors du téléphone, **ensuite seulement** installation du nouvel APK par-dessus l'ancien, sans désinstaller.
+
+Essai sans réseau, **avant de restaurer** : ouvrir la nouvelle appli (vide) avec internet, attendre qu'elle soit affichée, la fermer, passer en mode avion, la rouvrir. Si elle ne se rouvre pas : s'arrêter là et le dire à Claude Code ; les anciennes données sont intactes.
+
+## Critères d'acceptation
+- [ ] Mode avion, avant la restauration : la nouvelle appli se rouvre, vide, avec l'étiquette de version en ligne (pas celle de l'ancienne copie).
+- [ ] Avant : nombre de tickets, solde de chaque compte et total d'épargne notés par Benoît (hors du dépôt). Après : identiques.
+- [ ] Photos, Bourse, foyer et membres présents ; un ticket ajouté arrive chez Sylvette, et un ticket de Sylvette arrive chez Benoît.
+- [ ] Sauvegarde Drive réactivée et « Vérifier » réussi ; widgets et rappels justes.
+- [ ] Mode avion, après la restauration : l'appli Perso se rouvre avec ses données.
+
+## Hors périmètre
+Effacer les anciennes données (après le ticket 6), désinstaller l'ancienne appli.

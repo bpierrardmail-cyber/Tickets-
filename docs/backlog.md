@@ -13,8 +13,50 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Ouvert le 05/12/2026 (NOTES-COWORK du 04/12 17:30 ; décisions de Benoît du 03/12). Plan du 27/11 : `N:\10_PROJETS\Tickets\Tickets — Déménagement vers app.bpierrard.fr.md`.
 - L'appli quitte GitHub Pages pour Cloudflare Pages (app.bpierrard.fr) ; seule l'appli Perso et la version navigateur sont touchées ; données déménagées par sauvegarde complète puis restauration. Ensuite le dépôt passe en privé (il reste sur GitHub pour compiler et signer les APK). Couvre aussi l'avis du 09/11, S4.
 - Étapes 1 et 4 (Claude, après « tu peux intégrer ») : `build.py` copie le service worker dans `beta/`, `beta/_headers`, nouvel APK Perso ; étapes 2, 3, 5, 6 : Benoît (Cloudflare Pages, ligne `app` chez IONOS, données, fermeture de l'ancienne adresse).
-- Benoît lance `/planifier`. Avant : remplir « qui utilise quoi » (téléphone de Sylvette : appli Store, rien à y déménager, dit le 22/12 ; reste à demander à Benoît pour ses navigateurs).
+- Découpé le 22/12 en six tickets (1/6 à 6/6, ci-dessous). « Qui utilise quoi » : seul le téléphone de Benoît (APK Perso) est à déménager ; Sylvette a l'appli Store, aucun navigateur n'est utilisé.
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
+
+## Déménagement 1/6 : préparer le dossier publié
+- État : prêt
+- Catégorie : Technique
+- Priorité : très urgent
+- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-1-dossier-publie.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
+- Claude Code, taille M. Surtout : l'APK Perso doit se rouvrir sans réseau à la nouvelle adresse malgré la redirection de `index.html` ; en-têtes, page 404 et service worker dans `beta/`, tous trois exclus de l'APK Store. Attend « tu peux intégrer ».
+
+## Déménagement 2/6 : répétition à blanc, sauvegarde puis restauration
+- État : prêt
+- Catégorie : Test
+- Priorité : très urgent
+- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-2-repetition-a-blanc.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
+- Claude Code, taille S. Données inventées, d'une adresse à l'autre ; donne la liste des réglages à refaire. Après 1/6.
+
+## Déménagement 3/6 : site Cloudflare Pages et app.bpierrard.fr
+- État : prêt
+- Catégorie : Technique
+- Priorité : très urgent
+- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-3-site-cloudflare.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
+- Benoît (Cloudflare, IONOS), vérifié par Claude Code, taille S. Après 1/6, en même temps que 2/6 si voulu.
+
+## Déménagement 4/6 : APK Perso vers app.bpierrard.fr
+- État : prêt
+- Catégorie : Technique
+- Priorité : très urgent
+- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-4-apk-perso.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
+- Claude Code, taille S. Ne pas installer l'APK avant la sauvegarde de 5/6. Après 2/6 et 3/6.
+
+## Déménagement 5/6 : déménager les données
+- État : prêt
+- Catégorie : Technique
+- Priorité : très urgent
+- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-5-donnees.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
+- Benoît, taille S. Son téléphone seulement (APK Perso), avec un essai en mode avion avant la restauration. Après 4/6.
+
+## Déménagement 6/6 : fermer l'ancienne adresse, dépôt privé
+- État : prêt
+- Catégorie : Technique
+- Priorité : très urgent
+- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-6-fermeture-depot-prive.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
+- Benoît puis Claude Code, taille M. Après 5/6 et quelques jours sans souci.
 
 ## Sécurité : comptes du projet
 - État : en attente de Benoît
