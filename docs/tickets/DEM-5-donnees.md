@@ -11,12 +11,12 @@ Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md
 
 Ordre à respecter : code de secours noté, sauvegarde complète chiffrée copiée hors du téléphone, **ensuite seulement** installation du nouvel APK par-dessus l'ancien, sans désinstaller.
 
-Essai sans réseau, **avant de restaurer** : ouvrir la nouvelle appli (vide) avec internet, attendre qu'elle soit affichée, la fermer, passer en mode avion, la rouvrir. Si elle ne se rouvre pas : s'arrêter là et le dire à Claude Code ; les anciennes données sont intactes.
+Essai sans réseau, **avant de restaurer** : ouvrir la nouvelle appli (vide) avec internet, attendre qu'elle soit affichée, la fermer, passer en mode avion, la rouvrir. Si elle se rouvre, c'est la nouvelle copie : depuis le ticket 4, l'ancienne n'est jamais servie à la nouvelle adresse. L'étiquette de version ne suffit pas comme preuve (elle peut être la même aux deux adresses). Si elle ne se rouvre pas : s'arrêter là et le dire à Claude Code ; les anciennes données sont intactes.
 
 Retour en arrière après la restauration : les tickets saisis à la nouvelle adresse ne sont pas à l'ancienne. Faire d'abord une sauvegarde complète à la nouvelle adresse, copiée hors du téléphone, puis revenir à l'ancienne adresse et la restaurer (voir « Retour en arrière » de la spec).
 
 ## Critères d'acceptation
-- [ ] Mode avion, avant la restauration : la nouvelle appli se rouvre, vide, avec l'étiquette de version en ligne (pas celle de l'ancienne copie).
+- [ ] Mode avion, avant la restauration : la nouvelle appli, d'abord ouverte avec internet, se rouvre, vide.
 - [ ] Avant : nombre de tickets, solde de chaque compte et total d'épargne notés par Benoît (hors du dépôt). Après : identiques.
 - [ ] Photos, Bourse, foyer et membres présents ; un ticket ajouté arrive chez Sylvette, et un ticket de Sylvette arrive chez Benoît.
 - [ ] Sauvegarde Drive réactivée et « Vérifier » réussi ; widgets et rappels justes.

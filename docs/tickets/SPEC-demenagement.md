@@ -42,7 +42,7 @@ L'appli Store (tout est dans l'APK), le relais et son adresse, les identifiants 
 - C'est `TkOfflineClient` qui garde la page, pas le service worker : avec `TkOff/1` dans son identifiant, l'appli retire tout service worker au démarrage (`60-sauvegarde-sur-google-drive.js`).
 - L'appli s'ouvre par `server.url`, donc par `/` : la redirection de `/index.html` ne devrait pas intervenir, à condition que l'adresse finisse par `/`. `isAppPage` accepte `/` et `/index.html`.
 - La copie n'est enregistrée que si la réponse finale est un code 200 avec l'étiquette `build`. Si Android ne suit pas la redirection de `/index.html`, `fetch` rend « rien » : la copie déjà gardée sert, sans être mise à jour.
-- La copie de l'ancienne adresse (`tk-offline-page.html`) reste dans le téléphone après l'installation du nouvel APK : l'ouverture sans réseau peut donc sembler réussie avec l'ancienne page. L'essai doit vérifier l'étiquette de version.
+- La copie de l'ancienne adresse (`tk-offline-page.html`) reste dans le téléphone après l'installation du nouvel APK : avec le même nom de fichier, l'ouverture sans réseau pourrait sembler réussie avec l'ancienne page, et l'étiquette de version ne les distingue pas (même page aux deux adresses). → ticket 4 : nom de la copie tiré de l'adresse, l'ancienne copie n'est jamais servie à la nouvelle adresse ; elle est gardée pour le retour en arrière, puis effacée au ticket 6. L'essai du ticket 5 : ouvrir avec internet, puis en mode avion ; si l'appli se rouvre, c'est la nouvelle copie.
 
 Limites de l'offre gratuite ([Limits](https://developers.cloudflare.com/pages/platform/limits/)) : 25 Mio par fichier, 20 000 fichiers, 500 publications par mois. `beta/` au 22/12 : 29 fichiers, 36 Mo, aucun fichier de plus de 5 Mo.
 
@@ -50,6 +50,6 @@ Limites de l'offre gratuite ([Limits](https://developers.cloudflare.com/pages/pl
 `docs/decisions/ADR-0001-hebergement-et-depot.md`, acceptée par Benoît le 22/12.
 
 ## Retour en arrière
-Jusqu'au ticket 5 : remettre l'ancienne adresse dans `capacitor.config.json` et compiler un nouvel APK (le numéro de version suit celui de la compilation : un ancien APK ne s'installe pas par-dessus un plus récent). Les données d'avant sont restées dans le téléphone tant que l'appli n'est pas désinstallée.
+Jusqu'au ticket 5 : remettre l'ancienne adresse dans `capacitor.config.json` et compiler un nouvel APK (le numéro de version suit celui de la compilation : un ancien APK ne s'installe pas par-dessus un plus récent). Remettre aussi `TkOfflineClient.java` d'avant le ticket 4 : l'appli retrouve ainsi l'ancienne copie hors ligne `tk-offline-page.html`. Les données d'avant sont restées dans le téléphone tant que l'appli n'est pas désinstallée.
 
 Après la restauration (ticket 5), les tickets saisis à la nouvelle adresse ne sont pas à l'ancienne : avant de revenir en arrière, faire une sauvegarde complète à la nouvelle adresse, puis la restaurer à l'ancienne.
