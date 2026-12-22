@@ -1,5 +1,5 @@
 # REPRISE : Tickets
-Mis à jour : 2026-12-22 (clôture) · d'après le journal du 22/12/2026 · branche : main
+Mis à jour : 2026-12-22 (clôture de la séance de 10:40) · d'après le journal du 22/12/2026 · branche : main
 
 ## Objectif en cours
 Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), découpé le 22/12 en six tickets (`docs/tickets/SPEC-demenagement.md`, ADR-0001). Le code de l'appli (`src/`) n'a pas changé depuis le 29/11 ; le 22/12 : service worker, manifeste, fichiers du site et copie hors ligne Android. La répétition à blanc (2/6, test t162) est faite : sauvegarde puis restauration d'une adresse à l'autre sans perte dans les comptes, photos et foyer. Le site (3/6) est en ligne et contrôlé : `https://app.bpierrard.fr`, vide ; le téléphone de Benoît utilise encore l'ancienne adresse.
@@ -7,7 +7,7 @@ Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), 
 ## Où on en est
 - **Deux APK Android** compilés à chaque changement (release `apk-beta`) : Perso (avec la Bourse, charge l'appli en ligne et en garde une copie) et Store (tout dans l'APK, fonctions ✦ Plus, achat pas encore branché).
 - **Suivi** : `docs/backlog.md`, `docs/journal/`, `docs/seances/`, `docs/decisions/DECISIONS-2026.md`. Détail du code et des règles : `CLAUDE.md`.
-- **Banc** : dans WSL (Ubuntu 24.04), clone `~/tickets` réservé au banc ; marche à suivre : `tests/README.md`, « Sur le PC de Benoît ». Dernier bilan : ad5e993 (22/12, 85 suites, 0 échec ; `docs/banc.json` le reprend à `/cloture`) ; environ 20 min avec `run.sh`.
+- **Banc** : dans WSL (Ubuntu 24.04), clone `~/tickets` réservé au banc ; marche à suivre : `tests/README.md`, « Sur le PC de Benoît ». Dernier bilan : ad5e993 (`docs/banc.json`, 22/12, 85 suites, 0 échec) ; environ 20 min avec `run.sh`.
 - **GitHub dépôt principal, NAS en sauvegarde** : décidé, mais en vigueur seulement après les essais ; d'ici là, fin de séance inchangée.
 - **Sauvegardes du dépôt** à chaque clôture : push origin, nas `--all` et `--tags`, bundle OneDrive vérifié (`CLAUDE.md`, « Fin de séance »).
 
