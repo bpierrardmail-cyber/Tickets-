@@ -1,20 +1,19 @@
 # REPRISE : Tickets
-Mis à jour : 2026-12-22 (clôture du cloud, séance de 20:31) · d'après le journal du 22/12/2026 · branche : claude/gracious-davinci-igj0vr
+Mis à jour : 2026-12-22 (clôture du PC, séance de 21:00) · d'après le journal du 22/12/2026 · branche : main
 
 ## Objectif en cours
-Déménagement vers app.bpierrard.fr puis dépôt privé (très urgent, `docs/tickets/SPEC-demenagement.md`) : 1/6 à 5/6 faits. Travail au téléphone (très urgent) : une séance faite dans le vrai cloud, fusionnée et rattrapée le 22/12 ; deux conversations à la suite faites, reste leur fusion par le raccourci du PC.
+Déménagement vers app.bpierrard.fr puis dépôt privé (très urgent, `docs/tickets/SPEC-demenagement.md`) : 1/6 à 5/6 faits, reste 6/6, pas avant le 29/12/2026. Travail au téléphone : terminé le 22/12 (vrai essai réussi, ticket fermé).
 
 ## Où on en est
 - **Appli** : le téléphone de Benoît est à `https://app.bpierrard.fr` (APK Perso beta-159). Deux APK (Perso, Store) dans la release `apk-beta`.
-- **Cloud** : `/cloture-cloud`, règles dans `CLAUDE.md` (« Dans le cloud »), `outils/cloud-installation.sh` et `outils/banc-cloud.sh`. Conversations à la suite, puis une seule fusion : raccourci « Rattrapage Tickets » du PC (`outils/rattrapage.mjs`, fiche puis O ou N ; essayé sur des dépôts temporaires, `tests/README.md`).
+- **Cloud** : `/cloture-cloud`, règles dans `CLAUDE.md` (« Dans le cloud »), `outils/cloud-installation.sh` et `outils/banc-cloud.sh`. Conversations à la suite, puis une seule fusion : raccourci « Rattrapage Tickets » du PC (`outils/rattrapage.mjs`, fiche puis O ou N), réussi en vrai le 22/12 à 20:46.
 - **Banc** : 5db9fca (cloud), 85 suites, 0 en échec (`docs/banc.json`). L'échec de t154 du 22/12 15:21 reste inexpliqué ; le test affiche maintenant l'erreur du faux membre. Dans le cloud : `sh outils/banc-cloud.sh`, sans variable à régler (corrigé le 22/12, tests rapides sans échec). Sur le PC : WSL, clone `~/tickets` (`tests/README.md`).
 - **Suivi** : `docs/backlog.md`, `docs/journal/`, `docs/seances/`, `docs/decisions/`. Détail : `CLAUDE.md`.
 - **Sauvegardes** à chaque clôture du PC : push origin, nas `--all` et `--tags`, bundle OneDrive vérifié.
 
 ## Prochaine action
-1. Benoît : fusionner la branche `claude/gracious-davinci-igj0vr` (raccourci « Rattrapage Tickets » du PC, sans travail en cours dessus). Elle contient les deux conversations du téléphone : lire la fiche (une seule question attendue), répondre O, puis coller le résumé à Claude Code (ticket « Travail au téléphone et reprise sur le PC »).
+1. À partir du 29/12/2026 : ticket « Déménagement 6/6 » (`docs/tickets/DEM-6-fermeture-depot-prive.md`), si l'appli marche sans souci à la nouvelle adresse. Plus tôt seulement si Benoît le décide.
 2. Si t154 échoue de nouveau : lire la fin de sa ligne FAIL (code de sortie et erreur du faux membre), puis corriger la cause.
-- Ticket 6/6 : pas avant le 29/12/2026, sauf décision contraire de Benoît.
 - Fichier sans chiffrement du déménagement : Benoît le supprime du téléphone et du PC. Si l'échange de tickets avec Sylvette ne marche pas : ouvrir un ticket Bug.
 - Séance `claude-commun` à voir : étendre à tous les projets « demander avant d'enregistrer un fichier venant d'Internet ».
 

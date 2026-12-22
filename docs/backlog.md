@@ -23,23 +23,13 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-6-fermeture-depot-prive.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
 - **Pas avant le 29/12/2026**, sauf décision contraire de Benoît (22/12, 13:18).
 - Benoît puis Claude Code, taille M. Après 5/6 (fermé le 22/12) et quelques jours sans souci.
+- `CLAUDE.md`, « Fin de séance » : retirer `git push nas` seulement quand la tâche DSM est essayée ; d'ici là, le PC pousse origin et nas. (repris le 22/12 du ticket « Travail au téléphone et reprise sur le PC », fermé.)
 
 ## Sécurité : comptes du projet
 - État : en attente de Benoît
 - Catégorie : Sécurité
 - Priorité : urgent
 - Source : avis du 09/11, S2 ; détail sur N:. Action de Benoît.
-
-## Travail au téléphone et reprise sur le PC
-- État : en attente de Benoît
-- Catégorie : Technique
-- Priorité : très urgent
-- Ouvert le 22/12/2026 (NOTES-COWORK du 22/12 05:11). Décision de Benoît (22/12, 13:18) : à faire maintenant, sans attendre le dépôt privé ni la tâche DSM.
-- Fait le 22/12 : clôture allégée `/cloture-cloud` (`.claude/skills/`), règles du cloud dans `CLAUDE.md`, script d'installation du banc (`outils/cloud-installation.sh`, lancement `outils/banc-cloud.sh`), rattrapage du PC (`outils/rattrapage.mjs`), essayé sur une copie : 21 séances et 121 commits de retard repris en quelques secondes (cible : 5 minutes au plus).
-- Reste, Benoît : créer l'environnement cloud (`tests/README.md`, « Dans le cloud »), puis une première séance courte au téléphone : banc complet, `/cloture-cloud`, fusion, et rattrapage sur le PC.
-- Essayé dans le vrai cloud le 22/12 : installation 43 s, tests rapides sans échec, envoi de la branche ; banc complet 24 min 13 s, 85 suites, 1 en échec (t154, réussi relancé seul). `outils/banc-cloud.sh` gardait le `PLAYWRIGHT_BROWSERS_PATH` du cloud et s'arrêtait : corrigé le 22/12 (20:28), tests rapides sans échec sans régler la variable. Échec de t154 non expliqué ; depuis le 22/12 (20:31), le test affiche l'erreur du faux membre, et le banc complet passe (85 suites, 0 en échec). `/cloture-cloud` lancée le 22/12. Pas encore essayés : fusion, rattrapage sur le PC.
-- Fait le 22/12 (suite) : fusion sur GitHub et rattrapage réussis sur le vrai PC (16:07, 17 s) ; `outils/rattrapage.mjs` propose maintenant lui-même les séances closes (O ou N) et `CLAUDE.md` fait repartir chaque conversation du cloud de la fin de la précédente. Essayé sur des dépôts temporaires seulement ; les deux conversations de suite au téléphone sont faites (20:28 et 20:31, la seconde est bien repartie de la première) ; reste, Benoît : le raccourci « Rattrapage Tickets ».
-- `CLAUDE.md`, « Fin de séance » : retirer `git push nas` seulement quand la tâche DSM est essayée ; d'ici là, le PC pousse origin et nas.
 
 ## Domaine définitif du relais, foyers en Europe
 - État : en attente de Benoît
