@@ -221,7 +221,8 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 ## Restauration : la corbeille et des réglages ne reviennent pas
 - État : prêt
 - Catégorie : Bug
-- Priorité : normal (proposée)
+- Priorité : normal
+- **À corriger avant la sortie Store**, d'abord la corbeille ; les choix d'affichage sont secondaires (Benoît, 22/12 09:25).
 - Ouvert le 22/12/2026 (ticket « Déménagement 2/6 », test t162). Rien n'est corrigé, à la demande de Benoît.
 - La sauvegarde (fichier, ZIP ou Drive : même liste, `backupDump`) ne contient pas : la **corbeille** (tickets supprimés depuis moins de 30 jours, perdus pour de bon) ; « Annuler le dernier import » et « Annuler la restauration » Drive ; le code de Drive s'il diffère de celui du foyer (rare) ; les choix d'affichage (filtre par personne, dernier graphique ouvert, périodes de l'Analyse avancée et du Foyer, sections dépliées du Foyer). Le plan du 27/11 ne le dit pas.
 - Déjà prévus par le plan, à refaire à la main : code et empreinte, Écran privé, Rappels, Affichage, Google Drive.
