@@ -2,22 +2,25 @@
 // Depuis PowerShell (lancé depuis Git Bash, Edge ne produit pas les PDF) :
 //   node outils/rattrapage.mjs
 // 1. s'arrête, sans rien changer, si le PC n'est pas sur main, a un travail non commité ou des commits absents de GitHub ;
-// 2. avance main jusqu'à GitHub, sans réécriture (avance rapide seulement), et liste les branches non fusionnées ;
-// 3. une seule fois, pour l'état final : SUIVI.pdf, SEANCES.pdf, envoi au NAS, copie de secours (bundle), SUIVI-PROJETS.pdf.
-// Rien n'est commité, jamais de --force. Se relance sans risque : tout est refait pour l'état du moment.
+// 2. propose les séances closes du téléphone (branches claude/*) : une fiche, puis O ou N, une seule fois pour des branches qui se
+//    suivent ; si oui, vrai commit de fusion envoyé sur GitHub, puis suppression des claude/* entièrement dans main ;
+// 3. avance main jusqu'à GitHub, sans réécriture (avance rapide seulement), et liste les branches non fusionnées ;
+// 4. une seule fois, pour l'état final : SUIVI.pdf, SEANCES.pdf, envoi au NAS, copie de secours (bundle), SUIVI-PROJETS.pdf.
+// Seuls commits : ces fusions. Jamais de --force. Sans clavier, la réponse est non. Se relance sans risque : tout est refait pour l'état du moment.
 // Seule modification acceptée au départ : l'entrée « sauvegarde de la clôture » du journal, que /cloture laisse
 // toujours non commitée ; elle est gardée, et remise à la fin du fichier si le journal a aussi changé sur GitHub.
-// Options (essai sur une copie : outils/essai_rattrapage.mjs) : --projet= --projets= --depots= --bundle= --scripts=
-// Codes de sortie : 0 = tout est fait ; 1 = arrêt, rien n'a changé ; 3 = main avancée, mais une étape a échoué (voir le résumé).
+// Options (essai sur une copie : outils/essai_rattrapage.mjs) : --projet= --projets= --depots= --bundle= --scripts= --reponses=
+// Codes de sortie : 0 = tout est fait ; 1 = arrêt, le PC n'a pas changé (le message dit si une fusion est déjà sur GitHub) ; 3 = main avancée, mais une étape a échoué (voir le résumé).
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import readline from "node:readline";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const DEPOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const opt = { projet: "N:\\10_PROJETS\\Tickets", projets: "N:\\10_PROJETS\\SUIVI-PROJETS.pdf", depots: "N:\\70_DEPOTS",
-  bundle: path.join(os.homedir(), "OneDrive", "Sauvegardes-git", "tickets.bundle"), scripts: path.join(os.homedir(), ".claude", "skills", "cloture") };
+  bundle: path.join(os.homedir(), "OneDrive", "Sauvegardes-git", "tickets.bundle"), scripts: path.join(os.homedir(), ".claude", "skills", "cloture"), reponses: "" };
 for (const a of process.argv.slice(2)) {
   const m = a.match(/^--(\w+)=(.+)$/);
   if (!m || !(m[1] in opt)) { console.error("Option inconnue : " + a); process.exit(1); }
@@ -31,7 +34,12 @@ const lignes = t => t.split("\n").filter(Boolean);
 const heure = () => new Date().toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour12: false });
 const debut = Date.now(), hDebut = heure(), resume = []; let incidents = 0;
 const dit = t => { console.log(t); resume.push(t); };
-const arret = t => { console.error("\nARRÊT, rien n'a changé : " + t); process.exit(1); };
+const envois = []; let incertain = false;      // fusions déjà reçues par GitHub ; envoi dont l'arrivée n'est pas connue
+const arret = t => {
+  console.error("\nARRÊT, " + (envois.length ? "le PC n'a pas changé, mais GitHub a déjà reçu la fusion de " + envois.join(", ") : incertain ? "le PC n'a pas changé" : "rien n'a changé") + " : " + t);
+  if (resume.length) console.error("\nÀ garder pour le journal :\n" + resume.join("\n"));
+  process.exit(1);
+};
 
 // ---------- 1. Le PC est-il propre ? ----------
 if (process.platform !== "win32") arret("ce script est celui du PC (Windows) ; dans le cloud, la commande est /cloture-cloud.");
@@ -57,11 +65,132 @@ const f = essaie("git", ["fetch", "origin"]);
 if (!f.ok) arret("GitHub injoignable ou refusé :\n" + f.tout);
 const absents = lignes(git("log", "--branches", "--not", "--remotes=origin", "--format=%h %ci %s"));
 if (absents.length) arret(absents.length + " commit(s) du PC absents de GitHub :\n  " + absents.slice(0, 10).join("\n  ") + "\nLes pousser d'abord ; si l'envoi est refusé, le dire à Claude Code (jamais de --force).");
-const avant = git("rev-parse", "HEAD"), cible = git("rev-parse", "origin/main");
+const avant = git("rev-parse", "HEAD"); let cible = git("rev-parse", "origin/main");
 if (!essaie("git", ["merge-base", "--is-ancestor", avant, cible]).ok) arret("main de GitHub ne contient pas la main du PC : historique réécrit ? Le dire à Claude Code.");
 
-// ---------- 2. Avancer main ----------
+// ---------- 2. Fusionner les séances du téléphone ----------
+// Rien n'est touché sur le PC : le commit de fusion est fabriqué à part (merge-tree, commit-tree : deux parents, comme --no-ff),
+// envoyé sans forcer, et main n'avance qu'ensuite (étape 3). Un arrêt n'a donc rien à défaire.
+const distant = () => { const r = essaie("git", ["ls-remote", "--heads", "origin"]); return r.ok ? new Map(lignes(r.out).map(x => x.split("\trefs/heads/").reverse())) : null; };
+const contient = (grand, petit) => essaie("git", ["merge-base", "--is-ancestor", petit, grand]).ok;
+const net = t => t.replace(/[\x00-\x1f\x7f-\x9f]/g, " ").trim();
+const CR = /^docs\/seances\/\d{4}-\d\d-\d\d-\d{4}\.md$/, OUTIL = /^- Outil : Claude Code \(cloud\)\s*$/m;
+function compteRendu(c) {              // compte rendu du cloud ajouté par le commit c (rien pour un commit de fusion)
+  for (const f of lignes(git("diff-tree", "--root", "--no-commit-id", "-r", "--name-only", "--diff-filter=A", c, "--", "docs/seances/")).filter(f => CR.test(f))) {
+    const t = lf(git("show", c + ":" + f)); if (OUTIL.test(t)) return { nom: path.basename(f, ".md"), t };
+  }
+  return null;
+}
+function seancesDe(depuis, tete) {     // les séances d'une chaîne : chacune finit au commit qui ajoute son compte rendu
+  const l = []; let debut = git("merge-base", depuis, tete), commits = [];
+  for (const c of lignes(git("rev-list", "--reverse", "--topo-order", depuis + ".." + tete))) {
+    commits.push(c); const cr = compteRendu(c); if (!cr) continue;
+    l.push({ ...cr, commits, fin: c, fichiers: lignes(git("diff", "--name-only", debut, c)) }); debut = c; commits = [];
+  }
+  return l;
+}
+function lisBanc(c) { try { const j = JSON.parse(git("show", c + ":docs/banc.json")); return Array.isArray(j.suites) && Array.isArray(j.fichiers) ? j : null; } catch (e) { return null; } }
+function texteBanc(j) {
+  const ko = j.suites.filter(s => s.etat !== "OK");
+  return net((ko.length ? `*** ${ko.length} EN ÉCHEC *** : ${ko.map(s => `${s.nom} (${s.reussis} sur ${s.total})`).join(", ")} ; ` : "0 échec, ") + `${j.suites.length} suites, mode ${j.mode}, commit testé ${j.commit}`);
+}
+function fiche(b, depuis, essaiF, rang) {
+  const L = [], S = b.seances, touche = lignes(git("diff", "--name-only", depuis + "..." + b.sha)), va = (...d) => touche.some(f => d.some(x => f.startsWith(x)));
+  L.push("", "=".repeat(78), `BRANCHE ${b.noms.join(" = ")}${rang} : ${S.length} séance(s), ${git("rev-list", "--count", depuis + ".." + b.sha)} commit(s)`, "=".repeat(78));
+  let dernier = null;
+  S.forEach((s, i) => {
+    const dit1 = k => net((s.t.match(new RegExp("^" + k + " : (.*)$", "m")) || [, "pas indiqué"])[1]);
+    L.push("", `[${i + 1}/${S.length}] ${net(s.t.split("\n")[0].replace(/^#\s*/, ""))}`, "  Objectif : " + dit1("Objectif"), "  Résultat : " + dit1("Résultat"), `  Commits (${s.commits.length}) :`);
+    for (const c of s.commits) L.push("    " + net(git("log", "-1", "--format=%h %s", c)));
+    L.push(`  Fichiers (${s.fichiers.length}) :`); for (const f of s.fichiers.slice(0, 25)) L.push("    " + net(f));
+    if (s.fichiers.length > 25) L.push(`    … et ${s.fichiers.length - 25} autres`);
+    const j = s.fichiers.includes("docs/banc.json") ? lisBanc(s.fin) : null; if (j) dernier = j;
+    L.push("  Banc : " + (j ? texteBanc(j) : "pas de bilan complet dans cette séance"));
+  });
+  const ref = dernier || lisBanc(depuis), testes = ref ? ref.fichiers.map(String) : ["src/", "relais/"];
+  L.push("", "POUR LA FUSION");
+  if (!dernier) L.push("  Banc : *** PAS LANCÉ *** dans ces séances" + (va(...testes) ? ", alors que du code testé a changé" : " ; aucun fichier testé n'a changé"));
+  else {
+    const connu = /^[0-9a-f]{7,40}$/.test(dernier.commit) && essaie("git", ["cat-file", "-e", dernier.commit + "^{commit}"]).ok;
+    const apres = connu ? lignes(git("diff", "--name-only", dernier.commit, b.sha, "--", ...testes)) : [];
+    L.push("  Dernier banc : " + texteBanc(dernier), "  Code testé : " + (!connu ? "*** commit testé introuvable, impossible à vérifier ***" : apres.length ? `*** ${apres.length} fichier(s) MODIFIÉ(S) APRÈS LE BANC *** : ${net(apres.slice(0, 5).join(", "))}` : "inchangé depuis ce banc"));
+  }
+  const parti = git("merge-base", depuis, b.sha);
+  if (parti !== depuis && testes.length && git("diff", "--name-only", parti, depuis, "--", ...testes)) L.push("  *** Du code testé a aussi changé dans main depuis le début de ces séances : l'ensemble n'a pas passé le banc ***");
+  const oui = (nom, c, effet) => L.push(`  ${nom} : ${c ? "*** CHANGE *** " + effet : "ne change pas"}`);
+  oui("beta/", va("beta/"), "l'appli sera publiée sur app.bpierrard.fr et les APK compilés");
+  oui("relais/", va("relais/"), "le relais sera mis en ligne"); oui("wrangler.jsonc", va("wrangler.jsonc"), "les réglages du relais seront mis en ligne");
+  oui("app-android/", va("app-android/"), "les APK seront compilés");
+  L.push("  Conflit avec main : " + (essaiF.conflits.length ? "*** OUI *** (répondre O arrêtera tout) : " + net(essaiF.conflits.join(", ")) : "aucun"), "");
+  console.log(L.join("\n"));
+}
+function essaiFusion(depuis, tete) {
+  const r = essaie("git", ["merge-tree", "--write-tree", "--name-only", "--no-messages", depuis, tete]);
+  if (r.code !== 0 && r.code !== 1) arret("fusion impossible à préparer :\n" + r.tout);
+  const l = lignes(r.out); return { arbre: l[0], conflits: r.code === 1 ? [...new Set(l.slice(1))] : [] };
+}
+let simule = null;                     // réponses de l'essai : refusées si GitHub n'est pas un dossier de ce PC
+if (opt.reponses) {
+  for (const a of [[], ["--push"]]) if (!fs.existsSync(git("remote", "get-url", ...a, "origin"))) arret("--reponses ne sert qu'à l'essai sur une copie.");
+  simule = (await import(pathToFileURL(opt.reponses))).default;
+}
+const clavier = !!simule || !!process.stdin.isTTY;
+const demande = (q, nom) => simule ? simule(nom) : new Promise(fin => {      // Entrée seule, fin de saisie : non ; Ctrl+C : arrêt
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout }); let t = "";
+  rl.on("SIGINT", () => arret("interrompu par Ctrl+C.")); rl.on("close", () => fin(t)); rl.question(q, x => { t = x; rl.close(); });
+});
+
 console.log("Rattrapage du PC, début " + hDebut);
+let gh = distant(); if (!gh) arret("GitHub injoignable : liste des branches illisible.");
+const vues = new Map();                // claude/* encore sur GitHub et non fusionnées ; deux noms au même commit = une seule
+for (const x of lignes(git("for-each-ref", "--no-merged=" + cible, "--sort=committerdate", "--format=%(objectname) %(refname)", "refs/remotes/origin/claude/"))) {
+  const [sha, ref] = x.split(" "), nom = ref.slice("refs/remotes/origin/".length);
+  if (gh.has(nom)) vues.set(sha, [...(vues.get(sha) || []), nom]);
+}
+const tetes = [...vues.keys()].filter(s => ![...vues.keys()].some(o => o !== s && contient(o, s)));      // la dernière de chaque chaîne
+const aProposer = [];
+for (const sha of tetes) {
+  const noms = vues.get(sha), avantElle = [...vues].filter(([s]) => s !== sha && contient(sha, s)).flatMap(([, n]) => n);
+  const suite = avantElle.length ? ` (elle contient ${avantElle.join(", ")})` : "", e = essaiFusion(cible, sha);
+  if (!e.conflits.length && e.arbre === git("rev-parse", cible + "^{tree}")) dit(`- ${noms.join(" = ")} : contenu déjà dans main, pas proposée.`);
+  else if (!compteRendu(sha)) dit(`- ${noms.join(" = ")} : SÉANCE PAS CLOSE, rien n'est fusionné${suite}. Son dernier commit (${net(git("log", "-1", "--format=%h « %s »", sha))}) n'ajoute pas de compte rendu « Claude Code (cloud) » : la finir au téléphone par /cloture-cloud.`);
+  else aProposer.push({ sha, noms, suite });
+}
+let i = 0;
+for (const b of aProposer) {
+  const nom = b.noms[0], e = essaiFusion(cible, b.sha); b.seances = seancesDe(cible, b.sha);
+  const quoi = `${b.noms.join(" = ")}${b.suite}, ${b.seances.length} séance(s) : ${b.seances.map(s => s.nom).join(", ")}`;
+  fiche(b, cible, e, aProposer.length > 1 ? ` (${++i} sur ${aProposer.length}, elles ne se suivent pas)` : "");
+  if (!clavier) { dit(`- Pas fusionnée (pas de clavier pour répondre) : ${quoi}.`); continue; }
+  const rep = String(await demande(`Fusionner ${nom} dans main et publier ? O ou N (Entrée = non) : `, nom)).trim();
+  if (!/^o$/i.test(rep)) { dit(`- Pas fusionnée (réponse : non) : ${quoi}.`); continue; }
+  if (e.conflits.length) arret(`${nom} est en conflit avec main (${e.conflits.join(", ")}). Le dire à Claude Code.`);
+  gh = distant(); if (!gh) arret("GitHub injoignable avant l'envoi.");
+  if (gh.get("main") !== cible) arret("main a bougé sur GitHub pendant la question. Relancer le rattrapage.");
+  if (b.noms.some(n => gh.get(n) !== b.sha)) arret(`${nom} a changé sur GitHub pendant la question. Relancer le rattrapage.`);
+  const c = git("commit-tree", e.arbre, "-p", cible, "-p", b.sha, "-m", `Fusion de ${nom}\n\nSéances : ${b.seances.map(s => s.nom).join(", ")}`);
+  const envoi = essaie("git", ["push", "origin", c + ":refs/heads/main"]);
+  gh = distant();
+  if (!gh) { incertain = true; arret("envoi lancé, mais GitHub ne répond plus : impossible de savoir si la fusion est arrivée. Relancer le rattrapage plus tard.\n" + envoi.tout); }
+  if (gh.get("main") !== c) {
+    if (envoi.ok) envois.push(nom);
+    arret(envoi.ok ? "main a encore bougé juste après l'envoi. Relancer le rattrapage." : "envoi refusé par GitHub ou main qui a bougé (jamais de --force) :\n" + envoi.tout);
+  }
+  envois.push(nom); cible = c;
+  dit(`- Fusion envoyée sur GitHub (${git("rev-parse", "--short", c)}) : ${quoi}.`);
+  if (git("rev-parse", "origin/main") !== c) essaie("git", ["fetch", "origin"]);
+  const parties = [], restees = [];
+  for (const n of [...gh.keys()].filter(n => n.startsWith("claude/"))) {      // relue juste avant : un commit arrivé entre-temps la garde
+    const g2 = distant(), s = g2 && g2.get(n); if (g2 && !s) continue;
+    if (!s) { restees.push(n + " (GitHub injoignable)"); continue; }
+    if (!essaie("git", ["cat-file", "-e", s + "^{commit}"]).ok || !contient(c, s)) continue;
+    const r = essaie("git", ["push", "origin", "--delete", "refs/heads/" + n]); (r.ok ? parties : restees).push(n);
+  }
+  if (parties.length) dit("- Supprimée(s) de GitHub, entièrement dans main : " + parties.join(", ") + ".");
+  if (restees.length) { incidents++; dit("- ÉCHEC : pas supprimée(s) de GitHub, à supprimer à la main : " + restees.join(", ") + "."); }
+}
+
+// ---------- 3. Avancer main ----------
 const n = Number(git("rev-list", "--count", avant + ".." + cible));
 if (n) {
   const touches = new Set(lignes(git("diff", "--name-only", avant, cible)));
@@ -99,7 +228,7 @@ const nonF = lignes(git("for-each-ref", "--no-merged=HEAD", "--sort=-committerda
 });
 dit(nonF.length ? `- Branches non fusionnées (${nonF.length}), à fusionner ou à laisser par Benoît :\n` + nonF.join("\n") : "- Branches non fusionnées : aucune.");
 
-// ---------- 3. PDF, NAS, copie de secours : une fois, pour l'état final ----------
+// ---------- 4. PDF, NAS, copie de secours : une fois, pour l'état final ----------
 function etape(nom, fn) {
   const t = Date.now(); let r;
   try { r = fn(); } catch (e) { r = { ok: false, tout: String(e && e.message || e) }; }

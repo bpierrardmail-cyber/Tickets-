@@ -94,6 +94,21 @@ Dans l'environnement cloud (claude.ai/code, sélecteur d'environnement, « New e
 
 Puis `sh outils/banc-cloud.sh` (complet, en arrière-plan), `sh outils/banc-cloud.sh unit` ou `sh outils/banc-cloud.sh t94 t95` : il vérifie l'installation et passe par `run.sh`. Mesuré dans le vrai cloud le 22/12 (4 processeurs, 15 Go) : installation 43 s ; tests rapides 5 s, 0 échec ; banc complet 24 min 13 s, 85 suites, 1 en échec (t154, réussi deux fois sur deux relancé seul, 33 s). Pour l'instant, mettre `PLAYWRIGHT_BROWSERS_PATH=/opt/tickets-navigateurs` devant la commande : le cloud règle déjà cette variable sur son propre dossier (`/opt/pw-browsers`) et, sans cela, `banc-cloud.sh` s'arrête avec « Chromium ne démarre pas ».
 
+## Le rattrapage du PC (`outils/essai_rattrapage.mjs`)
+
+Pas dans le banc : à lancer depuis PowerShell (jamais Git Bash) quand `outils/rattrapage.mjs` change. Tout se passe dans des dépôts temporaires, jamais sur GitHub, `N:` ni la vraie copie de secours :
+
+```
+node outils/essai_rattrapage.mjs                  # tout, l'un après l'autre
+node outils/essai_rattrapage.mjs --part=1/4       # une partie sur quatre : lancer 1/4 à 4/4 en même temps
+```
+
+- **Rattrapage** (partie 1) : 21 séances et 121 commits de retard, les arrêts (travail non commité, commit absent de GitHub, autre branche), PDF, NAS absent ou qui refuse, copie de secours.
+- **Fusion**, un petit monde par cas : O, N, réponse vide, pas de clavier ; fiche (banc en échec, pas lancé, code modifié après) ; séance pas close, autre outil, autre nom de branche ; chaîne de trois séances, chaîne dont la dernière n'est pas close, deux séances sur la même branche, branches séparées ; conflit, envoi refusé, `main` ou branche qui bouge pendant la question ou l'envoi, suppression refusée, déjà fusionnée sur GitHub.
+- **Départ d'une conversation du cloud** : les commandes de `CLAUDE.md`, « Suite des conversations ».
+
+Les réponses y sont données par `--reponses=<module>`, refusé par `rattrapage.mjs` si GitHub n'est pas un dossier de ce PC. Pas couvert : la vraie frappe au clavier et le vrai GitHub.
+
 ## Le relais local (`relais-local/`)
 
 `server.mjs` fait tourner le vrai code du relais (`relais/cours-worker.js` et `relais/foyer.js`) sur `http://localhost:8787`, avec SQLite en mémoire. Les tests du foyer y envoient l'appli par la clé `foyerApi`.
