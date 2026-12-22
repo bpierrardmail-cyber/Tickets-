@@ -16,13 +16,6 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Découpé le 22/12 en six tickets (1/6 à 6/6, ci-dessous). « Qui utilise quoi » : seul le téléphone de Benoît (APK Perso) est à déménager ; Sylvette a l'appli Store, aucun navigateur n'est utilisé.
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
 
-## Déménagement 1/6 : préparer le dossier publié
-- État : en cours
-- Catégorie : Technique
-- Priorité : très urgent
-- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-1-dossier-publie.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Claude Code, taille M. Surtout : l'APK Perso doit se rouvrir sans réseau à la nouvelle adresse malgré la redirection de `index.html` ; en-têtes, page 404 et service worker dans `beta/`, tous trois exclus de l'APK Store. Attend « tu peux intégrer ».
-
 ## Déménagement 2/6 : répétition à blanc, sauvegarde puis restauration
 - État : prêt
 - Catégorie : Test
