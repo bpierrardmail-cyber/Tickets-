@@ -2,17 +2,19 @@
 Mis à jour : 2026-12-22 (clôture) · d'après le journal du 22/12/2026 · branche : main
 
 ## Objectif en cours
-Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), découpé le 22/12 en six tickets (`docs/tickets/SPEC-demenagement.md`, ADR-0001). L'appli n'a pas changé depuis le 29/11.
+Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), découpé le 22/12 en six tickets (`docs/tickets/SPEC-demenagement.md`, ADR-0001). Le code de l'appli (`src/`) n'a pas changé depuis le 29/11 ; le 22/12 : service worker, manifeste, fichiers du site et copie hors ligne Android.
 
 ## Où on en est
 - **Deux APK Android** compilés à chaque changement (release `apk-beta`) : Perso (avec la Bourse, charge l'appli en ligne et en garde une copie) et Store (tout dans l'APK, fonctions ✦ Plus, achat pas encore branché).
 - **Suivi** : `docs/backlog.md`, `docs/journal/`, `docs/seances/`, `docs/decisions/DECISIONS-2026.md`. Détail du code et des règles : `CLAUDE.md`.
-- **Banc** : dans WSL (Ubuntu 24.04), clone `~/tickets` réservé au banc ; marche à suivre : `tests/README.md`, « Sur le PC de Benoît ». Dernier bilan : `docs/banc.json` (067e27d, 22/12), 18 min.
+- **Banc** : dans WSL (Ubuntu 24.04), clone `~/tickets` réservé au banc ; marche à suivre : `tests/README.md`, « Sur le PC de Benoît ». Dernier bilan : `docs/banc.json` (e727c06, 22/12) ; 18 min avec `run.sh`, moins de 5 min le 22/12 avec les tests du foyer en parallèle (script non gardé dans le dépôt).
 - **GitHub dépôt principal, NAS en sauvegarde** : décidé, mais en vigueur seulement après les essais ; d'ici là, fin de séance inchangée.
 - **Sauvegardes du dépôt** à chaque clôture : push origin, nas `--all` et `--tags`, bundle OneDrive vérifié (`CLAUDE.md`, « Fin de séance »).
 
 ## Prochaine action
-1. Quand Benoît dit « tu peux intégrer » : faire le ticket « Déménagement 1/6 » (`docs/tickets/DEM-1-dossier-publie.md`), de préférence dans une conversation neuve ; son étape 7 (fins de ligne) se fait dans l'ordre écrit.
+1. Quand Benoît le demande : ticket « Déménagement 2/6 » (`docs/tickets/DEM-2-repetition-a-blanc.md`), répétition à blanc avec des données inventées, dans une conversation neuve.
+2. En parallèle, Benoît : ticket 3/6 (`docs/tickets/DEM-3-site-cloudflare.md`), site Cloudflare Pages et `app.bpierrard.fr`.
+- Le ticket 1/6 est fait (dossier `beta/` prêt à publier, APK version 158). Ne pas commencer 4/6 avant 2/6 et 3/6.
 
 ## À décider par Benoît
 - Priorité du ticket « Travail au téléphone et reprise sur le PC » : urgent (proposée).

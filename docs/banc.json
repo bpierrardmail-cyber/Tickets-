@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-22T06:07:20+01:00",
-  "commit": "067e27d",
+  "date": "2026-12-22T07:59:16+01:00",
+  "commit": "e727c06",
   "mode": "complet",
   "fichiers": [
     "src/",
@@ -111,8 +111,8 @@
     {
       "nom": "t90",
       "etat": "OK",
-      "reussis": 21,
-      "total": 21,
+      "reussis": 56,
+      "total": 56,
       "detail": ""
     },
     {
