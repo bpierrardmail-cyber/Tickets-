@@ -3,10 +3,11 @@
 #   sh outils/banc-cloud.sh            banc complet (en arrière-plan : il dépasse les 10 minutes d'une commande)
 #   sh outils/banc-cloud.sh unit       tests rapides ; sh outils/banc-cloud.sh t94 t95 : seulement ceux-là
 # Tout passe par tests/run.sh (un seul relais local). Sur le PC, le banc reste dans WSL (tests/README.md).
-# Essai ailleurs que dans le cloud : TK_VENV=… et PLAYWRIGHT_BROWSERS_PATH=… donnent les dossiers à prendre.
+# Essai ailleurs que dans le cloud : TK_VENV=… et TK_NAVIGATEURS=… donnent les dossiers à prendre.
 cd "$(dirname "$0")/.." || exit 1
 V=${TK_VENV:-/opt/tickets-banc}
-export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/opt/tickets-navigateurs}"
+# le cloud règle déjà PLAYWRIGHT_BROWSERS_PATH, vers un Chromium d'une autre version que celle des tests : ne pas la reprendre
+export PLAYWRIGHT_BROWSERS_PATH="${TK_NAVIGATEURS:-/opt/tickets-navigateurs}"
 non(){ echo "Banc pas lancé : $1"; [ -f /opt/tickets-installation.log ] && grep -E 'ÉCHEC|ATTENTION' /opt/tickets-installation.log; exit 2; }
 [ -x "$V/bin/python3" ] || non "rien d'installé dans $V (script d'installation de l'environnement absent ou en échec ; à défaut : bash outils/cloud-installation.sh)"
 [ -x /opt/node24/bin/node ] && PATH="/opt/node24/bin:$PATH"
