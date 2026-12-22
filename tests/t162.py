@@ -48,7 +48,7 @@ GARDEES={
   "soldeInit":{"lea":{"2026-09":150},"Benoit":{"2026-09":1000},"marie":{"2026-09":420}}, "argentMois":{}, "liquideMois":{"Benoit":{M:50}},
   "bourse":[{"id":501,"nom":"PEA inventé","vals":{"2026-10":{"capital":1000,"valeur":1200},M:{"capital":1100,"valeur":1345.67,"cash":25}}},{"id":502,"nom":"Compte-titres inventé","vals":{M:{"capital":300,"valeur":280.5}}}],
   "bourseHist":[{"t":1790000000000,"v":1200}],
-  "budgets":{"Alimentation":400}, "budgetsP":{"Léa":{"Loisirs":30}}, "communParts":{"Benoit":50,"Marie":50,"Léa":0}, "comProd":{}, "commRemb":[{"id":601,"month":"2026-10","from":"Marie","to":"Benoit","montant":100,"date":"2026-10-20"}], "commBalFrom":"2026-10",
+  "budgets":{"Alimentation":400}, "budgetsP":{"Léa":{"Loisirs":30}}, "communParts":{"Benoit":50,"Marie":50,"Léa":0}, "comProd":False, "commRemb":[{"id":601,"month":"2026-10","from":"Marie","to":"Benoit","montant":100,"date":"2026-10-20"}], "commBalFrom":"2026-10",
   "groupes":[{"id":651,"nom":"Week-end inventé","membres":["Benoit","Marie"],"dep":[{"id":1,"date":"2026-10-10","label":"Gîte","montant":90,"payePar":"Benoit"}],"rembs":[]}],
   "releve":[{"d":"2026-10-05","n":"EPICERIE INVENTEE","a":-42.5,"k":"Benoit","c":1,"i":1}], "appris":{"Benoit":{"pates":"Pâtes"}}, "tkAppris":{"epicerie inventee":{"amt":{"a":["total"]}}}, "tkMag":{"t:0100000000":"Épicerie inventée"},
   "photoKeep":5, "simThreshold":20, "cptChartDef":"solde", "comChartDef":"rep", "anChartDef":"cat", "artChartDef":"prod", "bView":"mois", "bChartMode":"val", "cptRange":"12", "adRange":"12", "compteSel":"marie", "homeScope":"moi", "cptLiq":False, "anFrais":True, "ocrKey":"inventee", "offlineReady":True,
@@ -86,7 +86,7 @@ def menu_sauv(pg): pg.locator("#hmenu").click(); pg.wait_for_timeout(400); pg.lo
 
 with sync_playwright() as p:
     # le relais local remplace le vrai, public : sans cette option, Chromium interdit à ces deux adresses de joindre localhost
-    b=p.chromium.launch(args=["--disable-features=LocalNetworkAccessChecks"]); errs=[]; natif=[]; dehors=[]
+    b=p.chromium.launch(args=["--disable-features=LocalNetworkAccessChecks"]); errs=[]; natif=[]; dehors=[]; msgs=[]
     urllib.request.urlopen(API+"/__test/reset").read()
     ctx=b.new_context(viewport={'width':412,'height':900}, accept_downloads=True, user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile TicketsApp/perso TkOff/1")
     ctx.expose_function("__natif", lambda k, o, v: natif.append((k, o, v))); ctx.add_init_script(NATIF)
@@ -101,8 +101,12 @@ with sync_playwright() as p:
         ct={".html":"text/html; charset=utf-8",".js":"application/javascript",".jpg":"image/jpeg"}.get(os.path.splitext(f)[1], "application/octet-stream")
         r.fulfill(status=200, body=open(f,"rb").read(), headers={"Content-Type":ct})
     ctx.route("**/*", sert)
+    def restauree(pg, tag, d):   # aucune clé laissée de côté, et le réglage « Articles partagés » désactivé reste désactivé
+        m=[x for t, x in msgs if t==tag and "Sauvegarde restaurée" in x]
+        check(len(m)==1 and "laissé de côté" not in m[0], tag+" : restaurée sans « Illisible, laissé de côté »"+("" if len(m)==1 and "laissé de côté" not in m[0] else " : %s"%m))
+        check(d.get("comProd") is False and pg.evaluate("()=>window.__tkEval('commProdOn()')") is False, tag+" : « Articles partagés » revient désactivé")
     def tel(url, tag, c=None):
-        pg=(c or ctx).new_page(); pg.on('pageerror', lambda e: errs.append(tag+": "+str(e))); pg.on('dialog', lambda d: d.accept()); pg.goto(url); pg.wait_for_timeout(1500); return pg
+        pg=(c or ctx).new_page(); pg.on('pageerror', lambda e: errs.append(tag+": "+str(e))); pg.on('dialog', lambda d: (msgs.append((tag, d.message)), d.accept())); pg.goto(url); pg.wait_for_timeout(1500); return pg
     # ---------- 1. ancienne adresse
     O=tel(OLD, "ancienne")
     O.evaluate("d=>{ localStorage.clear(); for(const k in d) localStorage.setItem(k, JSON.stringify(d[k])); }", dict(GARDEES, askName=False, foyerApi=API)); O.reload(); O.wait_for_timeout(1500)
@@ -154,6 +158,7 @@ with sync_playwright() as p:
     check({k:len(v) for k,v in phA["orig"].items()}=={"101":2,"104":1} and cA["photos"]==cB["photos"] and phA["mini"]==phB["mini"] and phA["orig"]==phB["orig"], "mêmes photos : 3 pages d'origine octet pour octet, petites photos présentes"+("" if phA==phB else " : %s / %s"%(phA, phB)))
     check(cA["soldes"]==cB["soldes"] and len(cA["soldes"])==6, "mêmes soldes des 3 comptes, en octobre et ce mois-ci"+("" if cA["soldes"]==cB["soldes"] else " : %s / %s"%(cA["soldes"], cB["soldes"])))
     check(cA["epargne"]==cB["epargne"], "même total d'épargne %s"%cB["epargne"]); check(cA["bourse"]==cB["bourse"] and abs(cB["bourse"]-1651.17)<0.01, "même valeur de la Bourse (%s)"%cB["bourse"])
+    restauree(N, "nouvelle", B)
     # clés
     perdues=[k for k in A if k not in B]; chg=[k for k in A if k in B and A[k]!=B[k]]
     print("  clés avant : %d · perdues : %s"%(len(A), ", ".join(sorted(perdues)))); print("  différentes : "+", ".join(sorted(chg))); print("  nouvelles : "+", ".join(sorted(k for k in B if k not in A)))
@@ -186,6 +191,7 @@ with sync_playwright() as p:
     S.locator(".sheet-overlay input").last.fill(code); S.locator('.sheet-overlay button[type="submit"]').last.click(); setup_lock(S); S.wait_for_timeout(2500)
     D=S.evaluate(TOUT); phD=S.evaluate(LIT_PHOTOS); cD=S.evaluate("c=>window.__tkEval(c)", CHIFFRES); fc2=D.get("fyCfg") or {}
     check(cD==cA and D["entries"]==A["entries"], "sans chiffrement : mêmes tickets, soldes, épargne et Bourse"+("" if cD==cA else " : %s / %s"%(cA, cD)))
+    restauree(S, "secours", D)
     check(phD["orig"]==phA["orig"] and phD["mini"]==phA["mini"], "sans chiffrement : mêmes photos d'origine, octet pour octet")
     check(fc2.get("role")=="owner" and fc2.get("fid")==A["fyCfg"]["fid"] and ((fc2.get("members") or {}).get(mid) or {}).get("km")==km, "avec le code du foyer : même foyer, Marie avec la même clé")
     p2=[k for k in A if k not in D]; check(set(p2)==set(PERDUES)-refaites, "sans chiffrement : mêmes clés perdues"+"".join(" · "+k for k in set(p2)^(set(PERDUES)-refaites)))

@@ -6,11 +6,11 @@
        Scripts (08/11) : seul le script de la page s'exécute, reconnu par son empreinte (mise par python3 outils/build.py à l'assemblage).
        Le relais et les cours (Perso) ; les librairies (Tesseract, pdf.js) sont dans l'appli ; localhost = relais imité des tests (rien ne sort du téléphone).
        Toute nouvelle connexion doit être ajoutée ici (et justifiée, voir CLAUDE.md). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iFMsUzcObjWowPB3r4SAtoqNlfSgKyCnVmDsm8k2X7A=' 'wasm-unsafe-eval' blob:; script-src-attr 'none'; worker-src 'self' blob:; connect-src 'self' blob: data: https://tickets.bpierrard-mail.workers.dev https://api.coingecko.com https://api.frankfurter.dev https://stooq.com http://localhost:*; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VdLKFCXGdz5cDE8SIQCWADIB603Hf1Iv7TcKZPgwFhE=' 'wasm-unsafe-eval' blob:; script-src-attr 'none'; worker-src 'self' blob:; connect-src 'self' blob: data: https://tickets.bpierrard-mail.workers.dev https://api.coingecko.com https://api.frankfurter.dev https://stooq.com http://localhost:*; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#13151b" />
   <title>Tickets β</title>
-  <meta name="build" content="29/11 11:12" />
+  <meta name="build" content="22/12 12:11" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root{
@@ -1787,13 +1787,14 @@
       epargne:"fiches", bourse:"fiches", commRemb:"fiches", groupes:"fiches", comptes:"fiches", personnes:"fiches", releve:"liste",
       cats:"liste", familles:"liste", produits:"liste", bourseHist:"liste",
       catParent:"objet", familleDe:"objet", appris:"objet", argentMois:"objet", liquideMois:"objet", budgets:"objet", budgetsP:"objet",
-      soldeInit:"objet", factAlias:"objet", factAppris:"objet", tkAppris:"objet", tkMag:"objet", communParts:"objet", comProd:"objet"
+      soldeInit:"objet", factAlias:"objet", factAppris:"objet", tkAppris:"objet", tkMag:"objet", communParts:"objet", comProd:"ouinon"
     };
     function dataIsObj(v){ return !!v && typeof v==="object" && !Array.isArray(v); }
     // rend la valeur à écrire, ou undefined si elle n'a pas la forme attendue
     function dataClean(k, v){
       var sh=DATA_SHAPE[k];
       if(v===null || !sh) return v;   // null = « pas de valeur » ; clé sans forme connue (réglages simples) : telle quelle
+      if(sh==="ouinon") return typeof v==="boolean" ? v : undefined;   // réglage activé / désactivé
       if(sh==="objet") return dataIsObj(v) ? v : undefined;
       if(!Array.isArray(v)) return undefined;
       if(sh==="liste") return v;

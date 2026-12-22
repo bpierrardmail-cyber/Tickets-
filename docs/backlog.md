@@ -17,11 +17,12 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
 
 ## Déménagement 5/6 : déménager les données
-- État : prêt
+- État : en attente de Benoît
 - Catégorie : Technique
 - Priorité : très urgent
 - Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-5-donnees.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
 - Benoît, taille S. Son téléphone seulement (APK Perso), avec un essai en mode avion avant la restauration. Une seule sauvegarde complète, sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative). APK Perso à installer : beta-159 ; ne plus utiliser beta-158.
+- Fait par Benoît le 22/12 (beta-159) : restauration conforme (tickets, comptes, épargne, Bourse), widgets justes, mode avion réussi, Drive réactivé et vérifié. Reste à confirmer : l'échange de tickets avec Sylvette (22/12 au soir) et les points listés en bas du ticket.
 
 ## Déménagement 6/6 : fermer l'ancienne adresse, dépôt privé
 - État : prêt
@@ -213,6 +214,13 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - La sauvegarde (fichier, ZIP ou Drive : même liste, `backupDump`) ne contient pas : la **corbeille** (tickets supprimés depuis moins de 30 jours, perdus pour de bon) ; « Annuler le dernier import » et « Annuler la restauration » Drive ; le code de Drive s'il diffère de celui du foyer (rare) ; les choix d'affichage (filtre par personne, dernier graphique ouvert, périodes de l'Analyse avancée et du Foyer, sections dépliées du Foyer). Le plan du 27/11 ne le dit pas.
 - Déjà prévus par le plan, à refaire à la main : code et empreinte, Écran privé, Rappels, Affichage, Google Drive.
 - Pour le ticket 5/6, il suffit, avant la sauvegarde, de reprendre dans la corbeille les tickets à garder et de faire les annulations voulues (étape ajoutée au ticket). Une correction changerait aussi `PERDUES` dans `tests/t162.py`.
+
+## Restauration : « Articles partagés » laissé de côté (comProd)
+- État : en cours
+- Catégorie : Bug
+- Priorité : normal
+- Ouvert le 22/12/2026, validé par Benoît (vu à la restauration du ticket 5/6 : « Illisible, laissé de côté : comProd »).
+- `DATA_SHAPE` (`src/js/01a-donnees.js`) attendait un objet alors que le bouton « Articles partagés » enregistre oui ou non : le réglage revenait à « activé », ce qui peut changer l'équilibre du commun. t162 ne le voyait pas (donnée de test `{}`).
 
 ## Ménage des documents claude.ai
 - État : en attente de Benoît

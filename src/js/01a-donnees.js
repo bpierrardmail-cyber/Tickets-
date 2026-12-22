@@ -7,13 +7,14 @@
       epargne:"fiches", bourse:"fiches", commRemb:"fiches", groupes:"fiches", comptes:"fiches", personnes:"fiches", releve:"liste",
       cats:"liste", familles:"liste", produits:"liste", bourseHist:"liste",
       catParent:"objet", familleDe:"objet", appris:"objet", argentMois:"objet", liquideMois:"objet", budgets:"objet", budgetsP:"objet",
-      soldeInit:"objet", factAlias:"objet", factAppris:"objet", tkAppris:"objet", tkMag:"objet", communParts:"objet", comProd:"objet"
+      soldeInit:"objet", factAlias:"objet", factAppris:"objet", tkAppris:"objet", tkMag:"objet", communParts:"objet", comProd:"ouinon"
     };
     function dataIsObj(v){ return !!v && typeof v==="object" && !Array.isArray(v); }
     // rend la valeur à écrire, ou undefined si elle n'a pas la forme attendue
     function dataClean(k, v){
       var sh=DATA_SHAPE[k];
       if(v===null || !sh) return v;   // null = « pas de valeur » ; clé sans forme connue (réglages simples) : telle quelle
+      if(sh==="ouinon") return typeof v==="boolean" ? v : undefined;   // réglage activé / désactivé
       if(sh==="objet") return dataIsObj(v) ? v : undefined;
       if(!Array.isArray(v)) return undefined;
       if(sh==="liste") return v;
