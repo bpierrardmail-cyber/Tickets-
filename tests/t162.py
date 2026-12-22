@@ -5,8 +5,10 @@
 # 2. nouvelle adresse vide : aucune sauvegarde Drive (driveStage) avant la restauration, même en quittant l'appli ;
 # 3. restauration : mêmes tickets, photos d'origine (octet pour octet ; les petites sont refaites), soldes, épargne et Bourse ; toutes les clés comparées à PERDUES ;
 # 4. foyer revenu avec le code de secours : Marie, sans nouveau QR code, reçoit un ticket ajouté, et le sien arrive.
+# 5. secours : sauvegarde complète « Sans chiffrement », code de Drive différent de celui du foyer, restaurée sur une autre appli vide :
+#    aucun code pour l'ouvrir ; pour le foyer, le code de Drive est refusé, celui du foyer accepté.
 # Une clé perdue qui n'est pas dans PERDUES fait échouer le test (parmi celles posées ici ou créées par l'appli : une nouvelle clé est à ajouter aux données). Données inventées, relais local.
-import sys, os, json, hashlib, subprocess, tempfile, urllib.request
+import sys, os, json, hashlib, subprocess, tempfile, urllib.request, zipfile
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 SP=(sys.argv[1] if len(sys.argv)>1 else HERE)
 src=open(os.path.join(HERE,'foyer_base.py'),encoding='utf-8').read()
@@ -99,8 +101,8 @@ with sync_playwright() as p:
         ct={".html":"text/html; charset=utf-8",".js":"application/javascript",".jpg":"image/jpeg"}.get(os.path.splitext(f)[1], "application/octet-stream")
         r.fulfill(status=200, body=open(f,"rb").read(), headers={"Content-Type":ct})
     ctx.route("**/*", sert)
-    def tel(url, tag):
-        pg=ctx.new_page(); pg.on('pageerror', lambda e: errs.append(tag+": "+str(e))); pg.on('dialog', lambda d: d.accept()); pg.goto(url); pg.wait_for_timeout(1500); return pg
+    def tel(url, tag, c=None):
+        pg=(c or ctx).new_page(); pg.on('pageerror', lambda e: errs.append(tag+": "+str(e))); pg.on('dialog', lambda d: d.accept()); pg.goto(url); pg.wait_for_timeout(1500); return pg
     # ---------- 1. ancienne adresse
     O=tel(OLD, "ancienne")
     O.evaluate("d=>{ localStorage.clear(); for(const k in d) localStorage.setItem(k, JSON.stringify(d[k])); }", dict(GARDEES, askName=False, foyerApi=API)); O.reload(); O.wait_for_timeout(1500)
@@ -125,6 +127,12 @@ with sync_playwright() as p:
     ZIP=os.path.join(TMP, dl.value.suggested_filename); dl.value.save_as(ZIP); O.wait_for_timeout(1000)
     A=O.evaluate(TOUT); phA=O.evaluate(LIT_PHOTOS); cA=O.evaluate("c=>window.__tkEval(c)", CHIFFRES)
     check(ZIP.endswith("-chiffree.zip") and cA["tickets"]==6 and cA["photos"]==3, "sauvegarde complète chiffrée faite : 6 tickets, 3 tickets avec photo")
+    # 2e sauvegarde, sans chiffrement, avec un autre code pour Drive (activé avec le code d'anciennes sauvegardes)
+    SEC2=bytes(range(1, 17)); CODE2=base64.b32encode(SEC2).decode().rstrip("="); put(O, "driveSec", base64.urlsafe_b64encode(SEC2).decode().rstrip("="))
+    menu_sauv(O); O.locator(".mn-pg .dr-row", has_text="Sauvegarde complète").first.click(); O.wait_for_timeout(500)
+    with O.expect_download(timeout=30000) as dl: O.locator(".sheet-overlay button", has_text="Sans chiffrement").first.click()
+    CLAIR=os.path.join(TMP, "clair-"+dl.value.suggested_filename); dl.value.save_as(CLAIR); O.wait_for_timeout(500)
+    dj=json.loads(zipfile.ZipFile(CLAIR).read("data.json")); check(not dj.get("_enc") and len(dj["data"]["entries"])==6 and "driveSec" not in dj["data"], "2e sauvegarde complète, sans chiffrement : lisible, sans le code de Drive")
     O.close()   # le nouvel APK remplace l'ancien : l'ancienne adresse ne s'ouvre plus
     # ---------- 2. nouvelle adresse, vide
     n0=len(natif); N=tel(NEW, "nouvelle")
@@ -164,6 +172,23 @@ with sync_playwright() as p:
     quitte(N); check(not [x for x in natif[n0:] if x[0]=="stage"], "après la restauration, Drive reste arrêtée : à réactiver à la main (plan, étape 5, point 8)")
     N.evaluate("()=>window.Capacitor.Plugins.TicketsNative.driveStage({ n:0 })"); N.wait_for_timeout(300)
     check([x for x in natif[n0:] if x[0]=="stage" and x[1] in NEW], "témoin : un envoi Drive à la nouvelle adresse aurait bien été vu")
+    # ---------- 5. secours : la sauvegarde sans chiffrement
+    N.close(); c2=b.new_context(viewport={'width':412,'height':900}, user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile TicketsApp/perso TkOff/1")
+    c2.expose_function("__natif", lambda k, o, v: natif.append((k, o, v))); c2.add_init_script(NATIF); c2.route("**/*", sert); S=tel(NEW, "secours", c2)
+    S.evaluate("a=>localStorage.setItem('foyerApi', JSON.stringify(a))", API); S.reload(); S.wait_for_timeout(1500)
+    btn(S, "Je commence"); S.locator(".sheet-overlay input").last.fill("Benoit"); S.locator('.sheet-overlay button[type="submit"]').last.click(); S.wait_for_timeout(1500); S.reload(); S.wait_for_timeout(1500)
+    menu_sauv(S)
+    with S.expect_file_chooser() as fc: S.locator('.mn-pg .dr-row[data-k="restore"]').click()
+    fc.value.set_files(CLAIR); S.wait_for_timeout(3000); t=sheet(S)
+    check("ton foyer partagé" in t.lower() and "Sauvegarde chiffrée" not in t, "sans chiffrement : aucun code pour l'ouvrir, un code seulement pour le foyer")
+    S.locator(".sheet-overlay input").last.fill(CODE2); S.locator('.sheet-overlay button[type="submit"]').last.click(); S.wait_for_timeout(1200)
+    check("n'ouvre pas ce foyer" in sheet(S), "le code de Drive, différent, est refusé pour le foyer")
+    S.locator(".sheet-overlay input").last.fill(code); S.locator('.sheet-overlay button[type="submit"]').last.click(); setup_lock(S); S.wait_for_timeout(2500)
+    D=S.evaluate(TOUT); phD=S.evaluate(LIT_PHOTOS); cD=S.evaluate("c=>window.__tkEval(c)", CHIFFRES); fc2=D.get("fyCfg") or {}
+    check(cD==cA and D["entries"]==A["entries"], "sans chiffrement : mêmes tickets, soldes, épargne et Bourse"+("" if cD==cA else " : %s / %s"%(cA, cD)))
+    check(phD["orig"]==phA["orig"] and phD["mini"]==phA["mini"], "sans chiffrement : mêmes photos d'origine, octet pour octet")
+    check(fc2.get("role")=="owner" and fc2.get("fid")==A["fyCfg"]["fid"] and ((fc2.get("members") or {}).get(mid) or {}).get("km")==km, "avec le code du foyer : même foyer, Marie avec la même clé")
+    p2=[k for k in A if k not in D]; check(set(p2)==set(PERDUES)-refaites, "sans chiffrement : mêmes clés perdues"+"".join(" · "+k for k in set(p2)^(set(PERDUES)-refaites)))
     errs=[e for e in errs if "Failed to load resource" not in e and "URL scheme \"file\"" not in e and "ERR_FAILED" not in e]
     check(not errs, "pas d'erreur %s"%errs[:3]); print("  adresses bloquées :", sorted(set(dehors)))
     b.close()

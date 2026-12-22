@@ -9,13 +9,18 @@ Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md
 ## À faire
 Étape 5 du plan du 27/11, plus la liste ci-dessous, sortie du ticket 2. Un seul appareil : le téléphone de Benoît (APK Perso). Sylvette a l'appli Store : rien à faire.
 
-Ordre à respecter : code de secours noté, sauvegarde complète chiffrée copiée hors du téléphone, **ensuite seulement** installation du nouvel APK par-dessus l'ancien, sans désinstaller.
+Ordre à respecter : code de secours noté, deux sauvegardes complètes (ci-dessous) copiées hors du téléphone, **ensuite seulement** installation du nouvel APK par-dessus l'ancien, sans désinstaller.
 
 **Avant la sauvegarde** (ce qu'elle ne garde pas : ticket 2, test t162) :
 - [ ] Menu › Gérer › Corbeille : reprendre les tickets à garder, elle ne suit pas.
 - [ ] Noter le code du foyer (Menu › Sauvegarde › Voir mon code de secours) **et le code de Drive s'il est différent**. Cas rare : Drive activé en tapant le code d'anciennes sauvegardes. Le menu n'affiche alors que celui du foyer, mais c'est celui de Drive qui chiffre et ouvre le ZIP ; l'appli demande ensuite celui du foyer. En cas de doute : s'arrêter avant d'installer le nouvel APK et le dire à Claude Code.
 - [ ] Annuler le dernier import ou la dernière restauration Drive, si besoin : impossible ensuite.
+- [ ] Benoît a son code de secours (dit le 22/12). Noter aussi le code du foyer affiché dans le menu, s'il est différent.
+- [ ] Avant d'installer le nouvel APK, **deux sauvegardes complètes** : une chiffrée, et une « Sans chiffrement » en secours.
+- [ ] Le fichier **sans chiffrement** : « Sur le téléphone », puis copié sur le PC **par câble**. Jamais par mail, Drive, OneDrive ni `N:` (sur le PC : un dossier que OneDrive ne synchronise pas).
 - [ ] Noter ses réglages actuels : Rappels (heure et choix), Affichage, Écran privé.
+
+**Restauration** : d'abord la sauvegarde chiffrée. Si le code est refusé, prendre celle sans chiffrement, puis taper le code du foyer quand l'appli le demande (parcours vérifié par t162).
 
 **Après la restauration**, réglages à refaire :
 - [ ] Code à 6 chiffres et empreinte (demandés à l'ouverture, sinon Menu › Réglages).
@@ -23,6 +28,8 @@ Ordre à respecter : code de secours noté, sauvegarde complète chiffrée copi�
 - [ ] Google Drive : le réactiver avec son code, puis « Vérifier ». Rien ne part avant.
 - [ ] Widgets : vérifier les chiffres.
 - [ ] Secondaire, d'un toucher sur l'écran : filtre par personne, derniers graphiques ouverts, périodes de l'Analyse avancée et du Foyer, regroupement de l'Analyse, affichage des Articles, sections dépliées du Foyer.
+
+Une fois tout réussi : supprimer **partout** le fichier sans chiffrement (téléphone et PC, corbeilles comprises).
 
 Reviennent seuls : monnaie, comptes, budgets, graphiques par défaut (★), durée de garde des photos.
 
