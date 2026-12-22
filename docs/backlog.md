@@ -16,19 +16,12 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Découpé le 22/12 en six tickets (1/6 à 6/6, ci-dessous). « Qui utilise quoi » : seul le téléphone de Benoît (APK Perso) est à déménager ; Sylvette a l'appli Store, aucun navigateur n'est utilisé.
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
 
-## Déménagement 4/6 : APK Perso vers app.bpierrard.fr
-- État : prêt
-- Catégorie : Technique
-- Priorité : très urgent
-- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-4-apk-perso.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Claude Code, taille S. Ne pas installer l'APK avant la sauvegarde de 5/6. Après 2/6 et 3/6. Code écrit et relu le 22/12 ; reste : banc, compilation, signature.
-
 ## Déménagement 5/6 : déménager les données
 - État : prêt
 - Catégorie : Technique
 - Priorité : très urgent
 - Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-5-donnees.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Benoît, taille S. Son téléphone seulement (APK Perso), avec un essai en mode avion avant la restauration. Une seule sauvegarde complète, sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative). Après 4/6.
+- Benoît, taille S. Son téléphone seulement (APK Perso), avec un essai en mode avion avant la restauration. Une seule sauvegarde complète, sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative). APK Perso à installer : beta-159 ; ne plus utiliser beta-158.
 
 ## Déménagement 6/6 : fermer l'ancienne adresse, dépôt privé
 - État : prêt

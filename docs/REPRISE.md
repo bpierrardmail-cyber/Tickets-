@@ -7,14 +7,14 @@ Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), 
 ## Où on en est
 - **Deux APK Android** compilés à chaque changement (release `apk-beta`) : Perso (avec la Bourse, charge l'appli en ligne et en garde une copie) et Store (tout dans l'APK, fonctions ✦ Plus, achat pas encore branché).
 - **Suivi** : `docs/backlog.md`, `docs/journal/`, `docs/seances/`, `docs/decisions/DECISIONS-2026.md`. Détail du code et des règles : `CLAUDE.md`.
-- **Banc** : dans WSL (Ubuntu 24.04), clone `~/tickets` réservé au banc ; marche à suivre : `tests/README.md`, « Sur le PC de Benoît ». Dernier bilan : `docs/banc.json` (e727c06, 22/12) ; 18 min avec `run.sh`, moins de 5 min le 22/12 avec les tests du foyer en parallèle (script non gardé dans le dépôt). t162 ajouté et t90 corrigé après ce bilan : passés seuls (22/12).
+- **Banc** : dans WSL (Ubuntu 24.04), clone `~/tickets` réservé au banc ; marche à suivre : `tests/README.md`, « Sur le PC de Benoît ». Dernier bilan : ad5e993 (22/12, 85 suites, 0 échec ; `docs/banc.json` le reprend à `/cloture`) ; environ 20 min avec `run.sh`.
 - **GitHub dépôt principal, NAS en sauvegarde** : décidé, mais en vigueur seulement après les essais ; d'ici là, fin de séance inchangée.
 - **Sauvegardes du dépôt** à chaque clôture : push origin, nas `--all` et `--tags`, bundle OneDrive vérifié (`CLAUDE.md`, « Fin de séance »).
 
 ## Prochaine action
-1. Claude Code, quand Benoît dit « tu peux intégrer » : ticket « Déménagement 4/6 » (`docs/tickets/DEM-4-apk-perso.md`), APK Perso vers `app.bpierrard.fr`. Benoît n'installe pas cet APK avant ses sauvegardes (5/6).
-2. Puis Benoît : ticket 5/6, les données.
-- Faits : 1/6, 2/6 et 3/6. Le 5/6 (`docs/tickets/DEM-5-donnees.md`) a ses listes avant et après : corbeille, code du foyer, une seule sauvegarde complète (ZIP) sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative).
+1. Benoît : ticket « Déménagement 5/6 », les données (`docs/tickets/DEM-5-donnees.md`). Sauvegarde d'abord, puis APK Perso **beta-159** ; ne plus utiliser beta-158 et avant.
+2. Puis, après quelques jours sans souci : ticket 6/6.
+- Faits : 1/6 à 4/6. Le 5/6 (`docs/tickets/DEM-5-donnees.md`) a ses listes avant et après : corbeille, code du foyer, une seule sauvegarde complète (ZIP) sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative).
 - Bug « Restauration : la corbeille et des réglages ne reviennent pas » : normal, à corriger avant la sortie Store.
 - Séance `claude-commun` à voir : étendre à tous les projets « demander avant d'enregistrer un fichier venant d'Internet ».
 

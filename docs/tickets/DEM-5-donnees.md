@@ -11,6 +11,8 @@ Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md
 
 Ordre à respecter : code du foyer noté, **une** sauvegarde complète (ZIP) sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble, **ensuite seulement** installation du nouvel APK par-dessus l'ancien, sans désinstaller (décision du 22/12, 10:40). Rien n'est saisi dans l'appli entre cette sauvegarde et l'installation.
 
+APK Perso à installer : **beta-159** (`Tickets-perso.apk` de la release `apk-beta`, 22/12). À ne plus utiliser : **beta-158** et avant (ancienne adresse).
+
 **Avant la sauvegarde** (ce qu'elle ne garde pas : ticket 2, test t162) :
 - [ ] Menu › Gérer › Corbeille : reprendre les tickets à garder, elle ne suit pas.
 - [ ] Noter le code du foyer (Menu › Sauvegarde › Voir mon code de secours) : l'appli le demande à la restauration pour retrouver le foyer. Le code de Drive, s'il est différent (cas rare : Drive activé en tapant le code d'anciennes sauvegardes), n'ouvre pas le foyer et ne sert pas pour ce ZIP ; le garder pour les anciennes sauvegardes Drive.
