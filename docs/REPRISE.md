@@ -1,5 +1,5 @@
 # REPRISE : Tickets
-Mis à jour : 2026-12-22 (clôture, séance de 16:17) · d'après le journal du 22/12/2026 · branche : main
+Mis à jour : 2026-12-22 (clôture du cloud, séance de 20:28) · d'après le journal du 22/12/2026 · branche : claude/tender-tesla-x0scp2
 
 ## Objectif en cours
 Déménagement vers app.bpierrard.fr puis dépôt privé (très urgent, `docs/tickets/SPEC-demenagement.md`) : 1/6 à 5/6 faits. Travail au téléphone (très urgent) : une séance faite dans le vrai cloud, fusionnée et rattrapée le 22/12 ; reste le vrai essai de deux conversations à la suite.
@@ -7,14 +7,15 @@ Déménagement vers app.bpierrard.fr puis dépôt privé (très urgent, `docs/ti
 ## Où on en est
 - **Appli** : le téléphone de Benoît est à `https://app.bpierrard.fr` (APK Perso beta-159). Deux APK (Perso, Store) dans la release `apk-beta`.
 - **Cloud** : `/cloture-cloud`, règles dans `CLAUDE.md` (« Dans le cloud »), `outils/cloud-installation.sh` et `outils/banc-cloud.sh`. Conversations à la suite, puis une seule fusion : raccourci « Rattrapage Tickets » du PC (`outils/rattrapage.mjs`, fiche puis O ou N ; essayé sur des dépôts temporaires, `tests/README.md`).
-- **Banc** : e4a00a4 (cloud), 85 suites, 1 en échec (t154, réussi deux fois relancé seul ; `docs/banc.json`). Dans le cloud : `PLAYWRIGHT_BROWSERS_PATH=/opt/tickets-navigateurs sh outils/banc-cloud.sh`. Sur le PC : WSL, clone `~/tickets` (`tests/README.md`).
+- **Banc** : e4a00a4 (cloud), 85 suites, 1 en échec (t154, réussi deux fois relancé seul ; `docs/banc.json`). Dans le cloud : `sh outils/banc-cloud.sh`, sans variable à régler (corrigé le 22/12, tests rapides sans échec). Sur le PC : WSL, clone `~/tickets` (`tests/README.md`).
 - **Suivi** : `docs/backlog.md`, `docs/journal/`, `docs/seances/`, `docs/decisions/`. Détail : `CLAUDE.md`.
 - **Sauvegardes** à chaque clôture du PC : push origin, nas `--all` et `--tags`, bundle OneDrive vérifié.
 
 ## Prochaine action
-1. Benoît, au téléphone : deux conversations courtes à la suite, chacune finie par `/cloture-cloud` ; la seconde doit dire qu'elle repart de la branche de la première.
-2. Benoît, sur le PC, sans travail en cours dessus : double-clic sur « Rattrapage Tickets », lire la fiche (deux séances, une seule question), répondre O, puis coller le résumé à Claude Code (ticket « Travail au téléphone et reprise sur le PC »).
-3. Si Benoît le demande : corriger `outils/banc-cloud.sh` (dossier des navigateurs) et faire garder à t154 l'erreur du faux membre.
+1. Benoît : fusionner la branche `claude/tender-tesla-x0scp2` (raccourci « Rattrapage Tickets » du PC). Elle est close et peut servir de première conversation à l'essai des deux à la suite : dans ce cas, faire d'abord le point 2.
+2. Benoît, au téléphone : une seconde conversation courte, finie par `/cloture-cloud` ; elle doit dire qu'elle repart de `claude/tender-tesla-x0scp2`.
+3. Benoît, sur le PC, sans travail en cours dessus : double-clic sur « Rattrapage Tickets », lire la fiche (une seule question), répondre O, puis coller le résumé à Claude Code (ticket « Travail au téléphone et reprise sur le PC »).
+4. Si Benoît le demande : faire garder à t154 l'erreur du faux membre.
 - Ticket 6/6 : pas avant le 29/12/2026, sauf décision contraire de Benoît.
 - Fichier sans chiffrement du déménagement : Benoît le supprime du téléphone et du PC. Si l'échange de tickets avec Sylvette ne marche pas : ouvrir un ticket Bug.
 - Séance `claude-commun` à voir : étendre à tous les projets « demander avant d'enregistrer un fichier venant d'Internet ».
