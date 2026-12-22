@@ -13,6 +13,8 @@ Ordre à respecter : code de secours noté, sauvegarde complète chiffrée copi�
 
 Essai sans réseau, **avant de restaurer** : ouvrir la nouvelle appli (vide) avec internet, attendre qu'elle soit affichée, la fermer, passer en mode avion, la rouvrir. Si elle ne se rouvre pas : s'arrêter là et le dire à Claude Code ; les anciennes données sont intactes.
 
+Retour en arrière après la restauration : les tickets saisis à la nouvelle adresse ne sont pas à l'ancienne. Faire d'abord une sauvegarde complète à la nouvelle adresse, copiée hors du téléphone, puis revenir à l'ancienne adresse et la restaurer (voir « Retour en arrière » de la spec).
+
 ## Critères d'acceptation
 - [ ] Mode avion, avant la restauration : la nouvelle appli se rouvre, vide, avec l'étiquette de version en ligne (pas celle de l'ancienne copie).
 - [ ] Avant : nombre de tickets, solde de chaque compte et total d'épargne notés par Benoît (hors du dépôt). Après : identiques.

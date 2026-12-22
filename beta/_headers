@@ -1,0 +1,6 @@
+# En-têtes du site Cloudflare Pages (app.bpierrard.fr). Retiré de l'APK Store (apk-beta.yml) ; sans effet sur GitHub Pages.
+# HTTPS obligatoire pour cette adresse seulement (pas de includeSubDomains : les autres sites du domaine ne sont pas concernés).
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Robots-Tag: noindex

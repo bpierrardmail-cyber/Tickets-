@@ -113,18 +113,15 @@ public class TkOfflineClient extends BridgeWebViewClient {
         }
     }
 
-    private void save(byte[] b) {
+    /** Enregistre la page ; si l'écriture échoue, la copie d'avant reste en place. Une écriture à la fois. */
+    private synchronized void save(byte[] b) {
         try {
             File dir = ctx.getFilesDir(), tmp = new File(dir, FILE + ".tmp"), f = new File(dir, FILE);
             FileOutputStream o = new FileOutputStream(tmp);
             o.write(b);
             o.getFD().sync();
             o.close();
-            if (!tmp.renameTo(f)) {
-                f.delete();
-                tmp.renameTo(f);
-            }
-            saved = true;
+            if (tmp.renameTo(f)) saved = true;   // remplace la copie d'un seul coup
         } catch (Exception ignored) {}
     }
 

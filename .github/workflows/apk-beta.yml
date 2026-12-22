@@ -102,6 +102,7 @@ jobs:
         run: |
           rm -rf www && mkdir -p www/pdfjs
           cp -r ../beta/. www/
+          rm -f www/_headers www/404.html www/sw.js   # fichiers du site seulement (Cloudflare Pages) : inutiles dans l'APK
           rm -rf www/lib/tesseract   # lecture des tickets dans un navigateur seulement : l'appli utilise ML Kit
           # lecteur de PDF des factures : celui de la β (beta/pdfjs, copié par le workflow deps), sinon pris à la même version
           if [ ! -f www/pdfjs/pdf.min.mjs ]; then

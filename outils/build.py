@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 # Assemble l'appli : src/page.html + src/app.css + src/js/*.js (dans l'ordre des numéros) → beta/index.html,
-# puis met l'empreinte du script dans la CSP.
-#   python3 outils/build.py            assemble beta/index.html
+# puis met l'empreinte du script dans la CSP. Copie aussi sw.js (racine) → beta/sw.js : seul beta/ est publié à la nouvelle adresse.
+#   python3 outils/build.py            assemble beta/index.html et copie beta/sw.js
 #   python3 outils/build.py --stamp    met d'abord l'étiquette de version (heure de Paris) dans src/page.html (avant chaque commit)
 #   python3 outils/build.py --test F   écrit en plus une copie de test dans F (jamais servie) : à la fin du script,
 #                                      window.__tkEval(code) exécute du code DANS l'appli (tests/unit appelle ses fonctions)
 #   python3 outils/build.py --check    vérifie que beta/index.html est bien l'assemblage de src/ (code de sortie 1 sinon :
-#                                      quelqu'un a modifié beta/index.html directement, ou oublié d'assembler)
+#                                      quelqu'un a modifié beta/index.html directement, ou oublié d'assembler) et que beta/sw.js est la copie de sw.js
 # On ne modifie JAMAIS beta/index.html à la main : on modifie src/, puis on assemble.
 import os, re, sys, glob, hashlib, base64, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "beta", "index.html")
+SW, SW_OUT = os.path.join(ROOT, "sw.js"), os.path.join(ROOT, "beta", "sw.js")   # on modifie sw.js à la racine, jamais la copie
 def rd(p): return open(p, encoding="utf-8").read()
 HOOK = "    window.__tkEval=function(code){ return eval(code); };   // copie de test seulement (outils/build.py --test)\n"
 def assemble(test=False):
@@ -36,6 +37,9 @@ if "--test" in sys.argv:
 if "--check" in sys.argv:
     ok = os.path.exists(OUT) and rd(OUT) == s
     print("beta/index.html : " + ("à jour" if ok else "PAS à jour (lancer python3 outils/build.py ; ne pas modifier beta/index.html à la main)"))
-    sys.exit(0 if ok else 1)
+    ok_sw = os.path.exists(SW_OUT) and rd(SW_OUT) == rd(SW)
+    print("beta/sw.js : " + ("à jour" if ok_sw else "différent de sw.js (lancer python3 outils/build.py ; ne pas modifier beta/sw.js à la main)"))
+    sys.exit(0 if ok and ok_sw else 1)
 open(OUT, "w", encoding="utf-8").write(s)
-print("beta/index.html assemblé (%d lignes)" % (s.count("\n") + 1))
+open(SW_OUT, "w", encoding="utf-8").write(rd(SW))
+print("beta/index.html assemblé (%d lignes), beta/sw.js copié" % (s.count("\n") + 1))

@@ -17,7 +17,7 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
 
 ## Déménagement 1/6 : préparer le dossier publié
-- État : prêt
+- État : en cours
 - Catégorie : Technique
 - Priorité : très urgent
 - Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-1-dossier-publie.md` ; spec : `docs/tickets/SPEC-demenagement.md`.

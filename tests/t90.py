@@ -1,6 +1,8 @@
 # Hors ligne : appli Store complète (servie en https://localhost, aucune requête ailleurs), appli Perso (pas de service worker
-# avec TkOff), navigateur (service worker + ménage des index.html?v=), Tesseract seulement à la demande
-import sys, os, json, re, shutil, mimetypes
+# avec TkOff), navigateur (service worker + ménage des index.html?v=), Tesseract seulement à la demande ; déménagement : APK sans
+# les fichiers du site, copie beta/sw.js, puis l'appli à l'ancienne adresse (/Tickets-/beta/) et à la racine d'un site imité
+import sys, os, json, re, shutil, mimetypes, subprocess, tempfile, threading, time, urllib.parse
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 from playwright.sync_api import sync_playwright
 import horloge
@@ -16,6 +18,20 @@ def norm(t): return t.replace(" "," ").replace("\xa0"," ")
 W=os.path.join(SP,"offline","www"); shutil.rmtree(W, ignore_errors=True); os.makedirs(W+"/pdfjs")
 shutil.copytree(BETA, W, dirs_exist_ok=True)   # comme l'APK : tout le dossier beta (captures de vitrine/ comprises)
 for f in ["pdf.min.mjs","pdf.worker.min.mjs"]: shutil.copy(PJ+f, W+"/pdfjs/")
+# les fichiers du site retirés par la compilation : la ligne « rm -f » est lue dans le workflow
+YML=open(ROOT+'/.github/workflows/apk-beta.yml', encoding="utf-8").read().splitlines()
+SITE=["_headers","404.html","sw.js"]
+cp=[i for i,l in enumerate(YML) if l.strip().startswith("cp -r ../beta/. www/")]
+rm=[(i,l.split("#")[0].split()[2:]) for i,l in enumerate(YML) if l.strip().startswith("rm -f www/")]
+rm=[(i,a) for i,a in rm if all("www/"+f in a for f in SITE)]
+check(len(cp)==1 and len(rm)==1, "APK Store : apk-beta.yml retire _headers, 404.html et sw.js de www %s"%[a for _,a in rm])
+check(len(cp)==1 and len(rm)==1 and rm[0][0]>cp[0], "APK Store : ils sont retirés après la copie de beta/")
+absent=[f for f in SITE if not os.path.isfile(os.path.join(W,f))]
+check(not absent, "APK Store : les trois fichiers étaient dans la copie de beta/ (manquants : %s)"%absent)
+for f in (rm[0][1] if rm else []):
+    if f.startswith("www/") and os.path.isfile(os.path.join(W,f[4:])): os.remove(os.path.join(W,f[4:]))
+left=[f for f in SITE if os.path.exists(os.path.join(W,f))]
+check(not left, "APK Store : l'imitation de www ne contient plus ces fichiers %s"%left)
 series=[{"m":"2025-%02d"%m,"v":120+m*0.1} for m in range(9,13)]+[{"m":"2026-%02d"%m,"v":121.5+m*0.1} for m in range(1,10)]
 json.dump({"ok":True,"yoy":1.2,"last":"2026-09","title":"IPC","series":series}, open(W+"/insee.json","w"))
 
@@ -46,6 +62,70 @@ def serve_from(root, base):
             return r.fulfill(status=404, body="")
         return None
     return h
+
+# Deux vrais serveurs locaux (Playwright n'intercepte pas les requêtes d'un service worker) :
+# « ancienne » = le dépôt sous /Tickets-/ comme GitHub Pages ; « nouvelle » = beta/ à la racine comme Cloudflare Pages
+def site_headers():   # règle /* de beta/_headers
+    h=[]; rule=None
+    if os.path.isfile(BETA+"_headers"):
+        for l in open(BETA+"_headers", encoding="utf-8").read().splitlines():
+            if not l.strip() or l.lstrip().startswith("#"): continue
+            if not l[0].isspace(): rule=l.strip()
+            elif rule=="/*": k,v=l.strip().split(":",1); h.append((k,v.strip()))
+    return h
+
+class Site(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send(self, code, body=b"", ct="text/html; charset=utf-8", loc=None):
+        s=self.server; s.log.append((self.path, code))
+        self.send_response(code)
+        for k,v in s.headers_: self.send_header(k,v)
+        if loc: self.send_header("Location", loc)
+        self.send_header("Content-Type", ct); self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "public, max-age=0, must-revalidate")
+        self.end_headers(); self.wfile.write(body)
+    def file(self, fp, code=200):
+        body=open(fp,'rb').read()
+        if self.server.label and fp.endswith("index.html"):
+            body=re.sub(rb'<meta name="build" content="[^"]*"', ('<meta name="build" content="%s"'%self.server.label).encode(), body, count=1)
+        ct="text/javascript" if fp.endswith((".js",".mjs")) else "application/manifest+json" if fp.endswith(".webmanifest") else (mimetypes.guess_type(fp)[0] or "application/octet-stream")
+        self.send(code, body, ct)
+    def do_GET(self):
+        s=self.server
+        if s.cut:   # « pas de réseau » : la connexion est fermée sans réponse
+            s.log.append((self.path, 0)); self.close_connection=True; return
+        u=urllib.parse.urlsplit(self.path); path=urllib.parse.unquote(u.path); q="?"+u.query if u.query else ""
+        if not path.startswith(s.prefix) or ".." in path: return self.send(404, b"404")
+        rel=path[len(s.prefix):]; fp=os.path.join(s.root, rel)
+        if not s.pages:   # GitHub Pages
+            if rel=="" or rel.endswith("/"): fp=os.path.join(fp,"index.html")
+            return self.file(fp) if os.path.isfile(fp) else self.send(404, b"404")
+        # Cloudflare Pages : …/index.html → son dossier, autre …html → sans l'extension, absent → 404.html
+        if rel=="index.html" or rel.endswith("/index.html"): return self.send(308, loc=path[:-len("index.html")]+q)
+        if rel.endswith(".html"): return self.send(308, loc=path[:-len(".html")]+q)
+        if rel=="" or rel.endswith("/"): fp=os.path.join(fp,"index.html")
+        if rel not in ("_headers","404"):
+            if os.path.isfile(fp): return self.file(fp)
+            if os.path.isfile(fp+".html"): return self.file(fp+".html")
+        nf=os.path.join(s.root,"404.html")
+        return self.file(nf, 404) if os.path.isfile(nf) else self.send(404, b"404")
+
+def serveur(root, prefix, pages):
+    s=ThreadingHTTPServer(("127.0.0.1",0), Site); s.daemon_threads=True
+    s.root=root; s.prefix=prefix; s.pages=pages; s.log=[]; s.cut=False; s.label=None
+    s.headers_=site_headers() if pages else []
+    s.origin="http://localhost:%d"%s.server_address[1]
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s
+
+def attendre(pg, cond, delai=20):   # cond() vraie avant « delai » secondes ? (la page continue pendant ce temps)
+    fin=time.time()+delai
+    while time.time()<fin:
+        try:
+            if cond(): return True
+        except Exception: pass   # la page est en train de se recharger
+        pg.wait_for_timeout(200)
+    return False
 
 with sync_playwright() as p:
     b=p.chromium.launch()
@@ -156,5 +236,103 @@ with sync_playwright() as p:
     check(pg.locator("#app").inner_text()!="" and not errs, "Navigateur : la fiche s'ouvre malgré le lecteur absent %s"%errs[:3])
     ctx.close()
     b.close()
+
+    # ---------- 5. assemblage : --check voit une copie beta/sw.js différente de sw.js ----------
+    with tempfile.TemporaryDirectory() as T:
+        for f in ["outils/build.py","sw.js","beta/index.html","beta/sw.js"]:
+            os.makedirs(os.path.dirname(os.path.join(T,f)), exist_ok=True); shutil.copy(os.path.join(ROOT,f), os.path.join(T,f))
+        shutil.copytree(os.path.join(ROOT,"src"), os.path.join(T,"src"))
+        def verif(): return subprocess.run([sys.executable, os.path.join(T,"outils","build.py"), "--check"], capture_output=True, text=True)
+        r=verif()
+        check(r.returncode==0, "build.py --check : réussit sur le dépôt tel quel (code %d) %s"%(r.returncode, r.stdout.strip().replace("\n"," | ")))
+        with open(os.path.join(T,"beta","sw.js"),"a",encoding="utf-8") as f: f.write("\n// copie modifiée\n")
+        r=verif()
+        check(r.returncode==1 and "beta/sw.js : différent" in r.stdout, "build.py --check : échoue si beta/sw.js diffère de sw.js (code %d) %s"%(r.returncode, r.stdout.strip().replace("\n"," | ")))
+
+    old=serveur(ROOT, "/Tickets-/", False); new=serveur(BETA, "/", True)
+    b=p.chromium.launch(args=["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost"])   # aucune requête ne sort
+    NAVS="()=>document.querySelectorAll('#nav .navi').length"
+    INJECT="d=>{localStorage.clear(); for(const k in d) localStorage.setItem(k, JSON.stringify(d[k]));}"
+    BUILD="()=>(document.querySelector('meta[name=build]')||{}).content"
+
+    # ---------- 6. Perso (TkOff) à la nouvelle adresse : version lue à travers la redirection, pas de boucle ----------
+    ctx=b.new_context(viewport={'width':412,'height':900}, user_agent=UA_BASE+" TicketsApp/perso TkOff/1")
+    ctx.add_init_script(CAP); ctx.add_init_script(SPY)
+    pg=ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(new.origin+"/"); pg.wait_for_selector("#nav .navi")
+    pg.evaluate(INJECT, data)
+    n0=len(new.log); pg.reload(); pg.wait_for_selector("#nav .navi")
+    def pages(): return [u for u,c in new.log[n0:] if u=="/" or (u.startswith("/?") and not u.startswith("/?v="))]   # ouvertures de la page
+    def verifs(code, debut): return [u for u,c in new.log[n0:] if u.startswith(debut) and c==code]
+    ok=attendre(pg, lambda: verifs(200,"/?v="), 30)
+    check(ok and verifs(308,"/index.html?v="), "Perso nouvelle adresse : index.html?v=… redirigé (308) puis lu (200) %s"%new.log[n0:][-4:])
+    pg.evaluate("()=>{ window.__meme=1; }"); pg.wait_for_timeout(4000)
+    check(len(pages())==1 and pg.evaluate("()=>window.__meme")==1, "Perso nouvelle adresse : même étiquette, aucun rechargement %s"%pages())
+    def revenir():   # plus d'une minute après, retour dans l'appli : nouvelle vérification
+        k=len(verifs(200,"/?v=")); pg.clock.fast_forward("01:05"); pg.evaluate("()=>window.dispatchEvent(new Event('focus'))")
+        return k
+    avant=pg.evaluate(BUILD); new.label="31/12 23:59"; revenir()
+    ok=attendre(pg, lambda: pg.evaluate(BUILD)==new.label and not pg.evaluate("()=>window.__meme||0") and pg.evaluate(NAVS)>0)
+    check(ok and len(pages())==2, "Perso nouvelle adresse : nouvelle étiquette (%s → %s), un rechargement %s"%(avant, new.label, pages()))
+    k=len(verifs(200,"/?v="))
+    pg.evaluate("()=>{ window.__meme=2; }")
+    ok=attendre(pg, lambda: len(verifs(200,"/?v="))>k, 30)   # celle de 8 s après le rechargement
+    k=revenir(); ok2=attendre(pg, lambda: len(verifs(200,"/?v="))>k)
+    pg.wait_for_timeout(4000)
+    check(ok and ok2 and len(pages())==2 and pg.evaluate("()=>window.__meme")==2, "Perso nouvelle adresse : deux vérifications de plus, aucun autre rechargement %s"%pages())
+    sw=pg.evaluate("()=>window.__sw")
+    check(sw["reg"]==0 and not ctx.service_workers and not any(u.startswith("/sw.js") for u,c in new.log), "Perso nouvelle adresse : aucun service worker enregistré %s"%sw)
+    check(not errs, "Perso nouvelle adresse : pas d'erreur %s"%errs[:3])
+    ctx.close(); new.label=None
+
+    # ---------- 7. le site : en-têtes et page introuvable ----------
+    ctx=b.new_context(viewport={'width':412,'height':900}, user_agent=UA_BASE)
+    pg=ctx.new_page()
+    h=pg.goto(new.origin+"/").headers
+    hsts=h.get("strict-transport-security","")
+    check(hsts.startswith("max-age=") and int(re.match(r"max-age=(\d+)",hsts).group(1))>0 and "includesubdomains" not in hsts.lower(), "Site : HTTPS obligatoire sans includeSubDomains (%s)"%hsts)
+    check("frame-ancestors 'none'" in h.get("content-security-policy",""), "Site : pas d'affichage dans le cadre d'un autre site (%s)"%h.get("content-security-policy"))
+    check("noindex" in h.get("x-robots-tag",""), "Site : pas d'indexation (%s)"%h.get("x-robots-tag"))
+    r=pg.goto(new.origin+"/fichier-invente.txt"); html=r.text()
+    check(os.path.isfile(BETA+"404.html") and r.status==404 and "Page introuvable" in html, "Site : fichier absent → 404.html avec le code 404 (%d)"%r.status)
+    check('name="build"' not in html and "<script" not in html.lower(), "Site : la page 404 n'est pas l'appli et n'a pas de script")
+    ctx.close()
+
+    # ---------- 8. navigateur, vrai service worker : ouverture et réouverture sans réseau aux deux adresses ----------
+    start=json.load(open(BETA+"manifest.webmanifest", encoding="utf-8"))["start_url"]
+    for nom, srv, base in [("ancienne adresse", old, old.origin+"/Tickets-/beta/"), ("nouvelle adresse", new, new.origin+"/")]:
+        ctx=b.new_context(viewport={'width':412,'height':900}, user_agent=UA_BASE)
+        ctx.add_init_script("try{ sessionStorage.setItem('ouvertures', +sessionStorage.getItem('ouvertures')+1); }catch(e){}")   # la fausse horloge masque performance.getEntries
+        pg=ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(base)
+        # à la première visite, la prise en main par le service worker recharge la page
+        ok=attendre(pg, lambda: pg.evaluate("()=>!!navigator.serviceWorker.controller && +sessionStorage.getItem('ouvertures')>=2 && document.querySelectorAll('#nav .navi').length>0"), 30)
+        check(ok, "Navigateur, %s : service worker actif et appli rechargée"%nom)
+        pg.evaluate(INJECT, data); pg.reload(); pg.wait_for_selector("#nav .navi")
+        attendre(pg, lambda: pg.evaluate("async()=>!!(await caches.match(location.href))"), 10)
+        lire="""async()=>{ const out=[]; for(const n of await caches.keys()){ const c=await caches.open(n); for(const k of await c.keys()){ const r=await c.match(k); out.push([new URL(k.url).pathname, r.redirected]); } } return out; }"""
+        cache=pg.evaluate(lire)
+        check(cache and not [u for u,red in cache if red], "Navigateur, %s : aucune réponse redirigée dans la copie %s"%(nom, cache))
+        srv.cut=True; k=len(srv.log)
+        check(pg.evaluate("()=>fetch('./absent-de-la-copie.txt').then(()=>false, ()=>true)"), "Navigateur, %s : le réseau est bien coupé"%nom)
+        start_url=urllib.parse.urljoin(base+"manifest.webmanifest", start)
+        for quoi, go in [("rechargement", lambda: pg.reload()), ("start_url du manifeste (%s)"%start, lambda: pg.goto(start_url)), ("index.html", lambda: pg.goto(base+"index.html"))]:
+            vu=None
+            try:
+                pg.evaluate("()=>{ window.__vieux=1; }"); go()
+                pg.wait_for_selector("#nav .navi", timeout=10000)
+                vu=pg.evaluate("()=>({neuf:!window.__vieux, tabs:document.querySelectorAll('#nav .navi').length, n:(JSON.parse(localStorage.getItem('entries')||'[]')).length})")
+            except Exception as e: vu=str(e).split("\n")[0]
+            check(isinstance(vu,dict) and vu["neuf"] and vu["tabs"]>=5 and vu["n"]==2, "Navigateur, %s : sans réseau, %s rouvre l'appli et ses données %s"%(nom, quoi, vu))
+        # ancienne installation : seule …/index.html est dans la copie (la start_url d'avant le 22/12)
+        pg.evaluate("""async(b)=>{ for(const n of await caches.keys()){ const c=await caches.open(n), r=await c.match(b); if(r){ await c.put(b+'index.html', r); await c.delete(b); } } }""", base)
+        try: pg.evaluate("()=>{ window.__vieux=1; }"); pg.goto(base); pg.wait_for_selector("#nav .navi", timeout=10000); vu=pg.evaluate("()=>!window.__vieux")
+        except Exception as e: vu=str(e).split("\n")[0]
+        check(vu is True, "Navigateur, %s : sans réseau, copie d'index.html seule, l'adresse du dossier s'ouvre %s"%(nom, vu))
+        check(any(c==0 for u,c in srv.log[k:]), "Navigateur, %s : le serveur a bien refusé les requêtes"%nom)
+        check(not errs, "Navigateur, %s : pas d'erreur %s"%(nom, errs[:3]))
+        ctx.close(); srv.cut=False
+    b.close()
+    old.shutdown(); new.shutdown()
 print("\n%d échec(s)"%len(fails))
 for f in fails: print(" -", f)

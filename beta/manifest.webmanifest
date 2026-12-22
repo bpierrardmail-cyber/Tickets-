@@ -3,7 +3,7 @@
   "name": "Tickets β — nouvelle version",
   "short_name": "Tickets β",
   "description": "Version d'essai de Tickets : budgets, échéances, objectifs, bilan PDF",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#13151b",

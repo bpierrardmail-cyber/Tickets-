@@ -51,3 +51,5 @@ Limites de l'offre gratuite ([Limits](https://developers.cloudflare.com/pages/pl
 
 ## Retour en arrière
 Jusqu'au ticket 5 : remettre l'ancienne adresse dans `capacitor.config.json` et compiler un nouvel APK (le numéro de version suit celui de la compilation : un ancien APK ne s'installe pas par-dessus un plus récent). Les données d'avant sont restées dans le téléphone tant que l'appli n'est pas désinstallée.
+
+Après la restauration (ticket 5), les tickets saisis à la nouvelle adresse ne sont pas à l'ancienne : avant de revenir en arrière, faire une sauvegarde complète à la nouvelle adresse, puis la restaurer à l'ancienne.

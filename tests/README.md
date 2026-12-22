@@ -109,7 +109,7 @@ node tests/relais-local/server.mjs relais
 | t83 | Ticket : articles comparés au montant, question à l'enregistrement, photo en vignette. |
 | t84 | Produit d'un article : vide = orange ; sinon rempli avec le dernier produit de la personne, chacun le sien. |
 | t85 | Appui long sur un ticket : Ouvrir / Supprimer, avec « Annuler ». |
-| t90 | Hors ligne : l'appli Store servie en `https://localhost` sans aucune requête ailleurs ; l'appli Perso sans service worker. |
+| t90 | Hors ligne : l'appli Store servie en `https://localhost` sans aucune requête ailleurs ; l'appli Perso sans service worker. Déménagement : fichiers du site retirés de l'APK, `--check` sur `beta/sw.js` ; sur deux serveurs locaux (ancienne adresse `/Tickets-/beta/`, racine imitant Cloudflare Pages) : version de l'appli Perso lue à travers la redirection sans boucle, en-têtes et page 404, réouverture sans réseau par le service worker. |
 | t92 | Onglet À venir : 12 mois · Frais fixes · Provisions · Factures, et Store sans Plus. Utilise `donnees/edf_fictif.json`. |
 | t93 | Foyer : droits sur l'onglet À venir, selon Commun ou À venir. Utilise `foyer_base.py` (relais local, verrou, invitation par QR code). |
 | t94 | Compte : 3 sous-onglets (Opérations · Épargne · Graphiques), « ＋ Ajouter » (virement reçu ou envoyé, frais fixe, ticket), roue du compte, graphiques touchables. |
