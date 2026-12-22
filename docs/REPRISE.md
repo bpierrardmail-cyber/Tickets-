@@ -1,20 +1,21 @@
 # REPRISE : Tickets
-Mis à jour : 2026-12-22 (clôture de la séance de 13:18) · d'après le journal du 22/12/2026 · branche : main
+**Benoît : fusionner la branche `claude/charming-noether-pdi0cl`** (sur GitHub, « Create a merge commit »).
+Mis à jour : 2026-12-22 (clôture du cloud, séance de 14:55) · d'après le journal du 22/12/2026 · branche : claude/charming-noether-pdi0cl
 
 ## Objectif en cours
-Déménagement vers app.bpierrard.fr puis dépôt privé (très urgent, `docs/tickets/SPEC-demenagement.md`) : 1/6 à 5/6 faits. Travail au téléphone (très urgent) : préparé, pas encore essayé dans le vrai cloud.
+Déménagement vers app.bpierrard.fr puis dépôt privé (très urgent, `docs/tickets/SPEC-demenagement.md`) : 1/6 à 5/6 faits. Travail au téléphone (très urgent) : essayé dans le vrai cloud le 22/12 ; restent la fusion et le rattrapage sur le PC.
 
 ## Où on en est
 - **Appli** : le téléphone de Benoît est à `https://app.bpierrard.fr` (APK Perso beta-159). Deux APK (Perso, Store) dans la release `apk-beta`.
 - **Cloud** : `/cloture-cloud`, règles dans `CLAUDE.md` (« Dans le cloud »), `outils/cloud-installation.sh` et `outils/banc-cloud.sh`. Rattrapage du PC : `node outils/rattrapage.mjs` (essayé sur une copie).
-- **Banc** : 5bdd257, 85 suites, 0 échec (`docs/banc.json`). Sur le PC : WSL, clone `~/tickets` (`tests/README.md`).
+- **Banc** : e4a00a4 (cloud), 85 suites, 1 en échec (t154, réussi deux fois relancé seul ; `docs/banc.json`). Dans le cloud : `PLAYWRIGHT_BROWSERS_PATH=/opt/tickets-navigateurs sh outils/banc-cloud.sh`. Sur le PC : WSL, clone `~/tickets` (`tests/README.md`).
 - **Suivi** : `docs/backlog.md`, `docs/journal/`, `docs/seances/`, `docs/decisions/`. Détail : `CLAUDE.md`.
 - **Sauvegardes** à chaque clôture du PC : push origin, nas `--all` et `--tags`, bundle OneDrive vérifié.
 
 ## Prochaine action
-1. Benoît, sur claude.ai/code : créer un environnement (réglages et script : `tests/README.md`, « Dans le cloud »).
-2. Benoît, première séance courte au téléphone : banc complet (`sh outils/banc-cloud.sh`), `/cloture-cloud`, fusion sur GitHub avec « Create a merge commit ».
-3. Sur le PC, dans PowerShell : `node outils/rattrapage.mjs`, puis dire le résultat à Claude Code (ticket « Travail au téléphone et reprise sur le PC »).
+1. Benoît, sur GitHub : fusionner `claude/charming-noether-pdi0cl` avec « Create a merge commit ».
+2. Sur le PC, dans PowerShell : `node outils/rattrapage.mjs`, puis dire le résultat à Claude Code (ticket « Travail au téléphone et reprise sur le PC »).
+3. Si Benoît le demande : corriger `outils/banc-cloud.sh` (dossier des navigateurs) et faire garder à t154 l'erreur du faux membre.
 - Ticket 6/6 : pas avant le 29/12/2026, sauf décision contraire de Benoît.
 - Fichier sans chiffrement du déménagement : Benoît le supprime du téléphone et du PC. Si l'échange de tickets avec Sylvette ne marche pas : ouvrir un ticket Bug.
 - Séance `claude-commun` à voir : étendre à tous les projets « demander avant d'enregistrer un fichier venant d'Internet ».
@@ -24,8 +25,7 @@ Déménagement vers app.bpierrard.fr puis dépôt privé (très urgent, `docs/ti
 - **Provisions reliées** (01/11) : vérifiées sur tes données, sans doublon ? Même endroit.
 
 ## Reprendre ailleurs
-- Claude Code ouvert sur le dépôt : `CLAUDE.md` est lu tout seul et renvoie ici.
-- Autre conversation Claude : lui joindre `docs/REPRISE.md` et `CLAUDE.md`.
+- Claude Code : `CLAUDE.md` renvoie ici. Autre conversation Claude : lui joindre `docs/REPRISE.md` et `CLAUDE.md`.
 
 ## Pièges connus
 - On modifie `src/`, jamais `beta/index.html` ; `python3 outils/build.py --stamp` avant chaque commit qui touche l'appli.

@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-22T13:27:26+01:00",
-  "commit": "5bdd257",
+  "date": "2026-12-22T14:55:41+01:00",
+  "commit": "e4a00a4",
   "mode": "complet",
   "fichiers": [
     "src/",
@@ -544,10 +544,10 @@
     },
     {
       "nom": "t154",
-      "etat": "OK",
-      "reussis": 14,
+      "etat": "ÉCHEC",
+      "reussis": 9,
       "total": 14,
-      "detail": ""
+      "detail": "5 échec(s) : envois du faux membre déposés () ; C2 : ticket gardé, photo piégée retirée ; M4 : virement normal de Léa accepté"
     },
     {
       "nom": "t155",
