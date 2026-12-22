@@ -1,8 +1,8 @@
 # REPRISE : Tickets
-Mis à jour : 2026-12-22 (clôture) · d'après le journal du 22/12/2026 · branche : main
+Mis à jour : 2026-12-22 (ticket 3/6 fermé) · d'après le journal du 22/12/2026 · branche : main
 
 ## Objectif en cours
-Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), découpé le 22/12 en six tickets (`docs/tickets/SPEC-demenagement.md`, ADR-0001). Le code de l'appli (`src/`) n'a pas changé depuis le 29/11 ; le 22/12 : service worker, manifeste, fichiers du site et copie hors ligne Android. La répétition à blanc (2/6, test t162) est faite : sauvegarde puis restauration d'une adresse à l'autre sans perte dans les comptes, photos et foyer.
+Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), découpé le 22/12 en six tickets (`docs/tickets/SPEC-demenagement.md`, ADR-0001). Le code de l'appli (`src/`) n'a pas changé depuis le 29/11 ; le 22/12 : service worker, manifeste, fichiers du site et copie hors ligne Android. La répétition à blanc (2/6, test t162) est faite : sauvegarde puis restauration d'une adresse à l'autre sans perte dans les comptes, photos et foyer. Le site (3/6) est en ligne et contrôlé : `https://app.bpierrard.fr`, vide ; le téléphone de Benoît utilise encore l'ancienne adresse.
 
 ## Où on en est
 - **Deux APK Android** compilés à chaque changement (release `apk-beta`) : Perso (avec la Bourse, charge l'appli en ligne et en garde une copie) et Store (tout dans l'APK, fonctions ✦ Plus, achat pas encore branché).
@@ -12,9 +12,9 @@ Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), 
 - **Sauvegardes du dépôt** à chaque clôture : push origin, nas `--all` et `--tags`, bundle OneDrive vérifié (`CLAUDE.md`, « Fin de séance »).
 
 ## Prochaine action
-1. Benoît : ticket « Déménagement 3/6 » (`docs/tickets/DEM-3-site-cloudflare.md`), site Cloudflare Pages et `app.bpierrard.fr` ; vérifié ensuite par Claude Code.
-2. Puis, à sa demande : ticket 4/6 (`docs/tickets/DEM-4-apk-perso.md`). Pas avant que 3/6 soit fait.
-- Faits : 1/6 et 2/6. Le 5/6 (`docs/tickets/DEM-5-donnees.md`) a ses listes avant et après : corbeille, codes, deux sauvegardes complètes dont une sans chiffrement.
+1. Claude Code, quand Benoît dit « tu peux intégrer » : ticket « Déménagement 4/6 » (`docs/tickets/DEM-4-apk-perso.md`), APK Perso vers `app.bpierrard.fr`. Benoît n'installe pas cet APK avant ses sauvegardes (5/6).
+2. Puis Benoît : ticket 5/6, les données.
+- Faits : 1/6, 2/6 et 3/6. Le 5/6 (`docs/tickets/DEM-5-donnees.md`) a ses listes avant et après : corbeille, codes, deux sauvegardes complètes dont une sans chiffrement.
 - Bug « Restauration : la corbeille et des réglages ne reviennent pas » : normal, à corriger avant la sortie Store.
 - Séance `claude-commun` à voir : étendre à tous les projets « demander avant d'enregistrer un fichier venant d'Internet ».
 

@@ -14,13 +14,13 @@ Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md
 - IONOS : une ligne ajoutée, CNAME `app` vers `tickets-app-5se.pages.dev`, TTL 1 heure ; les 13 autres inchangées.
 - Contrôles de Claude Code sur `https://app.bpierrard.fr` : journal du 22/12.
 
-**Reste : l'essai de l'e-mail (Benoît). Le ticket se ferme sur son résultat.**
+**Fermé le 22/12 : tous les critères sont remplis.**
 
 ## Critères d'acceptation
 Benoît :
 - [x] `https://app.bpierrard.fr` ouvre l'appli, vide, avec le cadenas ; rien n'y est créé (vu dans le navigateur, 22/12).
 - [x] Le site `www.bpierrard.fr` s'affiche comme avant (vu dans le navigateur, 22/12).
-- [ ] Un e-mail envoyé à une adresse du domaine arrive.
+- [x] Un e-mail envoyé à une adresse du domaine arrive (essai de Benoît, 22/12).
 - [x] Publication limitée à `beta/*`, aperçus des autres branches coupés (réglé par Cowork, 22/12).
 
 Claude Code (`curl`) :

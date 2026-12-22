@@ -16,14 +16,6 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Découpé le 22/12 en six tickets (1/6 à 6/6, ci-dessous). « Qui utilise quoi » : seul le téléphone de Benoît (APK Perso) est à déménager ; Sylvette a l'appli Store, aucun navigateur n'est utilisé.
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
 
-## Déménagement 3/6 : site Cloudflare Pages et app.bpierrard.fr
-- État : en attente de Benoît
-- Catégorie : Technique
-- Priorité : très urgent
-- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-3-site-cloudflare.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Benoît (Cloudflare, IONOS), vérifié par Claude Code, taille S. Après 1/6, en même temps que 2/6 si voulu.
-- 22/12 : site en ligne et contrôlé ; reste l'essai de l'e-mail (Benoît) avant de fermer.
-
 ## Déménagement 4/6 : APK Perso vers app.bpierrard.fr
 - État : prêt
 - Catégorie : Technique
