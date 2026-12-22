@@ -3,6 +3,7 @@
 Une ligne par décision, datée, la plus récente en haut. Une nouvelle décision s'ajoute en haut ; une décision structurante fait aussi l'objet d'un ADR dans ce dossier (`ADR-NNNN-titre.md`), proposé par `/cloture`.
 Jusqu'au 03/12/2026, cette liste était la section « Décisions de Benoît » de `JOURNAL.md` (archivé dans `docs/journal/archive-2026-JOURNAL.md`) : reprise ici telle quelle.
 
+- **22/12 (09:01) · Fichiers venant d'Internet** : Claude Code demande à Benoît avant d'en enregistrer un, même dans un dossier temporaire (règle ajoutée à `CLAUDE.md`).
 - **22/12 (08:16) · Copie hors ligne de l'appli Perso** : son nom sera tiré de l'adresse de l'appli (ticket 4/6), pour que l'ancienne copie ne soit jamais servie à la nouvelle adresse ; l'ancienne est gardée pour un retour en arrière et effacée au ticket 6/6.
 - **22/12 (07:28) · Déménagement** : ADR-0001 acceptée (`ADR-0001-hebergement-et-depot.md` : Cloudflare Pages, dépôt privé, GitHub dépôt principal après les essais) ; priorité « très urgent » validée pour les six tickets ; un seul appareil à déménager, le téléphone de Benoît (APK Perso), aucun navigateur utilisé.
 - **22/12 (05:10) et 21/12 (10:41) · GitHub dépôt principal** : GitHub devient le seul dépôt où l'on pousse, le NAS devient une sauvegarde ; en vigueur seulement après les essais (d'ici là, « Fin de séance » ne change pas). Rapporté par NOTES-COWORK du 22/12.

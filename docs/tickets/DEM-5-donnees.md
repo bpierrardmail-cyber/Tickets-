@@ -7,9 +7,14 @@ Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md
 - Dépend de : ticket 4
 
 ## À faire
-Étape 5 du plan du 27/11, plus la liste des réglages à refaire sortie du ticket 2. Un seul appareil : le téléphone de Benoît (APK Perso). Sylvette a l'appli Store : rien à faire.
+Étape 5 du plan du 27/11, plus la liste ci-dessous, sortie du ticket 2. Un seul appareil : le téléphone de Benoît (APK Perso). Sylvette a l'appli Store : rien à faire.
 
 Ordre à respecter : code de secours noté, sauvegarde complète chiffrée copiée hors du téléphone, **ensuite seulement** installation du nouvel APK par-dessus l'ancien, sans désinstaller.
+
+Ce que la sauvegarde ne garde pas (ticket 2, test t162) :
+- **avant la sauvegarde** : Menu › Corbeille, reprendre les tickets à garder (la corbeille ne suit pas) ; annuler le dernier import ou la dernière restauration Drive si besoin (impossible ensuite) ; vérifier que le code de secours noté est celui du foyer (Drive peut en avoir un autre, rare : noter alors les deux) ;
+- **après la restauration**, à refaire : code et empreinte, Écran privé, Rappels, Affichage, Google Drive (rien ne part tant qu'il n'est pas réactivé) ;
+- se refont tout seuls ou d'un toucher : filtre par personne, derniers graphiques ouverts, périodes de l'Analyse avancée et du Foyer, sections dépliées.
 
 Essai sans réseau, **avant de restaurer** : ouvrir la nouvelle appli (vide) avec internet, attendre qu'elle soit affichée, la fermer, passer en mode avion, la rouvrir. Si elle se rouvre, c'est la nouvelle copie : depuis le ticket 4, l'ancienne n'est jamais servie à la nouvelle adresse. L'étiquette de version ne suffit pas comme preuve (elle peut être la même aux deux adresses). Si elle ne se rouvre pas : s'arrêter là et le dire à Claude Code ; les anciennes données sont intactes.
 

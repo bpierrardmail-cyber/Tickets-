@@ -16,13 +16,6 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Découpé le 22/12 en six tickets (1/6 à 6/6, ci-dessous). « Qui utilise quoi » : seul le téléphone de Benoît (APK Perso) est à déménager ; Sylvette a l'appli Store, aucun navigateur n'est utilisé.
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
 
-## Déménagement 2/6 : répétition à blanc, sauvegarde puis restauration
-- État : prêt
-- Catégorie : Test
-- Priorité : très urgent
-- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-2-repetition-a-blanc.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Claude Code, taille S. Données inventées, d'une adresse à l'autre ; donne la liste des réglages à refaire. Après 1/6.
-
 ## Déménagement 3/6 : site Cloudflare Pages et app.bpierrard.fr
 - État : prêt
 - Catégorie : Technique
@@ -224,6 +217,15 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Priorité : normal
 - Source : avis du 09/11, L3 ; `PLAN.md` (Google Cloud) ; « En cours » (reportés à la sortie Store, clé de signature) ; décisions du 02/11.
 - Paquet AAB signé (signature gérée par Google Play), envoyé à la main puis depuis GitHub ; écran Licences et « Source : INSEE » ; suppression du foyer ; fiche « Sécurité des données » (statistiques ML Kit) ; QR code lisible par l'appareil photo (lien Play Store + install referrer) ; Google Cloud : empreinte de la clé Google Play, nom définitif, écran de consentement « En production ».
+
+## Restauration : la corbeille et des réglages ne reviennent pas
+- État : prêt
+- Catégorie : Bug
+- Priorité : normal (proposée)
+- Ouvert le 22/12/2026 (ticket « Déménagement 2/6 », test t162). Rien n'est corrigé, à la demande de Benoît.
+- La sauvegarde (fichier, ZIP ou Drive : même liste, `backupDump`) ne contient pas : la **corbeille** (tickets supprimés depuis moins de 30 jours, perdus pour de bon) ; « Annuler le dernier import » et « Annuler la restauration » Drive ; le code de Drive s'il diffère de celui du foyer (rare) ; les choix d'affichage (filtre par personne, dernier graphique ouvert, périodes de l'Analyse avancée et du Foyer, sections dépliées du Foyer). Le plan du 27/11 ne le dit pas.
+- Déjà prévus par le plan, à refaire à la main : code et empreinte, Écran privé, Rappels, Affichage, Google Drive.
+- Pour le ticket 5/6, il suffit, avant la sauvegarde, de reprendre dans la corbeille les tickets à garder et de faire les annulations voulues (étape ajoutée au ticket). Une correction changerait aussi `PERDUES` dans `tests/t162.py`.
 
 ## Ménage des documents claude.ai
 - État : en attente de Benoît

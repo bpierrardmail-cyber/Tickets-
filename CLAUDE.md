@@ -13,6 +13,7 @@ Appli de suivi des dépenses d'un foyer (tickets de caisse, comptes, frais fixes
   - l'ancien `JOURNAL.md` (jusqu'au 03/12) est archivé entier dans `docs/journal/archive-2026-JOURNAL.md` : à lire seulement pour une recherche précise.
 - Tant que le dépôt est public : un ticket Sécurité tient en une ligne neutre, sans détail exploitable (détail sur `N:`).
 - Répondre **en français**, court et concret.
+- **Demander à Benoît avant d'enregistrer un fichier venant d'Internet** (22/12), même dans un dossier temporaire : nom, source, taille.
 - « Ne fais rien », « comment tu vois ça », « montre-moi » → donner un avis ou une maquette, **ne pas modifier l'appli**. Par défaut, montrer la proposition avant de modifier ; il dit « tu peux intégrer directement » quand il veut qu'on le fasse.
 - **On modifie `src/`, jamais `beta/index.html` directement** (20/11) : `src/page.html` (le HTML, avec `/*@CSS*/` et `/*@JS*/`), `src/app.css`, `src/js/NN-sujet.js` (le script, découpé par sections, assemblé dans l'ordre des numéros, dans une seule IIFE : `00-debut.js` l'ouvre, `60-…` la ferme). `python3 outils/build.py` assemble `beta/index.html` (servi tel quel) et y met l'empreinte CSP ; `--check` vérifie que `beta/index.html` est bien l'assemblage de `src/`. Le `index.html` à la racine renvoie vers la β.
 - Avant chaque commit : `python3 outils/build.py --stamp` (étiquette de version à l'heure de Paris dans `src/page.html`, assemblage, empreinte CSP). Sans assemblage, `beta/index.html` ne contient pas la modification ; une empreinte fausse empêche l'appli de démarrer.
