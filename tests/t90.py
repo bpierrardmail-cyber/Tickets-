@@ -65,6 +65,7 @@ def serve_from(root, base):
 
 # Deux vrais serveurs locaux (Playwright n'intercepte pas les requêtes d'un service worker) :
 # « ancienne » = le dépôt sous /Tickets-/ comme GitHub Pages ; « nouvelle » = beta/ à la racine comme Cloudflare Pages
+# (codes, adresses de redirection, types et en-têtes : ceux relevés par curl sur https://app.bpierrard.fr le 22/12/2026)
 def site_headers():   # règle /* de beta/_headers
     h=[]; rule=None
     if os.path.isfile(BETA+"_headers"):
@@ -80,15 +81,22 @@ class Site(BaseHTTPRequestHandler):
         s=self.server; s.log.append((self.path, code))
         self.send_response(code)
         for k,v in s.headers_: self.send_header(k,v)
+        if s.pages:   # ajoutés par Cloudflare Pages à toutes les réponses, nosniff sauf aux redirections
+            self.send_header("Access-Control-Allow-Origin", "*"); self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+            if not loc: self.send_header("X-Content-Type-Options", "nosniff")
         if loc: self.send_header("Location", loc)
-        self.send_header("Content-Type", ct); self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "public, max-age=0, must-revalidate")
+        if not (s.pages and loc): self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        if not s.pages: self.send_header("Cache-Control", "public, max-age=0, must-revalidate")
+        elif not loc: self.send_header("Cache-Control", "no-store" if code==404 else "public, max-age=0, must-revalidate")   # rien sur une redirection
         self.end_headers(); self.wfile.write(body)
     def file(self, fp, code=200):
         body=open(fp,'rb').read()
         if self.server.label and fp.endswith("index.html"):
             body=re.sub(rb'<meta name="build" content="[^"]*"', ('<meta name="build" content="%s"'%self.server.label).encode(), body, count=1)
         ct="text/javascript" if fp.endswith((".js",".mjs")) else "application/manifest+json" if fp.endswith(".webmanifest") else (mimetypes.guess_type(fp)[0] or "application/octet-stream")
+        if self.server.pages: ct={"text/javascript":"application/javascript", "text/html":"text/html; charset=utf-8", "text/plain":"text/plain; charset=utf-8"}.get(ct, ct)
+        if self.server.pages and fp.endswith(".gz"): ct="application/gzip"
         self.send(code, body, ct)
     def do_GET(self):
         s=self.server
@@ -100,11 +108,11 @@ class Site(BaseHTTPRequestHandler):
         if not s.pages:   # GitHub Pages
             if rel=="" or rel.endswith("/"): fp=os.path.join(fp,"index.html")
             return self.file(fp) if os.path.isfile(fp) else self.send(404, b"404")
-        # Cloudflare Pages : …/index.html → son dossier, autre …html → sans l'extension, absent → 404.html
+        # Cloudflare Pages : …/index.html → son dossier, autre …html → sans l'extension (/404 : la page, code 200), absent → 404.html
         if rel=="index.html" or rel.endswith("/index.html"): return self.send(308, loc=path[:-len("index.html")]+q)
         if rel.endswith(".html"): return self.send(308, loc=path[:-len(".html")]+q)
         if rel=="" or rel.endswith("/"): fp=os.path.join(fp,"index.html")
-        if rel not in ("_headers","404"):
+        if rel!="_headers":
             if os.path.isfile(fp): return self.file(fp)
             if os.path.isfile(fp+".html"): return self.file(fp+".html")
         nf=os.path.join(s.root,"404.html")

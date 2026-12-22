@@ -30,8 +30,16 @@ L'appli Store (tout est dans l'APK), le relais et son adresse, les identifiants 
 
 2 et 3 peuvent se faire en même temps.
 
+## Site en ligne (22/12)
+- Projet Pages `tickets-app`, adresse provisoire `tickets-app-5se.pages.dev` et non `tickets-app.pages.dev` : ce nom était déjà pris, **le plan du 27/11 est faux sur ce point**. Chez IONOS, le CNAME `app` pointe vers `tickets-app-5se.pages.dev`.
+- Réponses relevées par `curl` sur `https://app.bpierrard.fr`, imitées par t90 :
+  - `/` et `/?v=1` : 200, page identique à `beta/index.html` de `main` ;
+  - `/index.html` : 308 vers `/` ; `/index.html?v=1` : 308 vers `/?v=1` (paramètre gardé) ;
+  - fichier absent, `/_headers` et fichiers hors de `beta/` : 404 avec la page `404.html`, `Cache-Control: no-store` ; `/404.html` : 308 vers `/404`, qui répond 200 (sans conséquence) ;
+  - les trois en-têtes de `_headers` sur toutes les réponses ; Cloudflare ajoute `Access-Control-Allow-Origin: *`, `Referrer-Policy` et, hors redirections, `X-Content-Type-Options: nosniff`.
+
 ## Ce que le plan du 27/11 n'avait pas vu (relevé le 22/12 dans le code et la documentation de Cloudflare)
-1. **Pages redirige les adresses en `.html`** vers la même adresse sans extension ([Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/) ; le cas de `/index.html` à la racine n'y est pas nommé : à mesurer au ticket 3). Or l'appli utilise `index.html` à trois endroits : `start_url` de `beta/manifest.webmanifest`, la liste `SHELL` de `sw.js`, la vérification de version (`index.html?v=…`, `src/js/60-sauvegarde-sur-google-drive.js`). Dans un navigateur, une page gardée après une redirection peut être refusée sans réseau (secondaire). **Pour l'APK Perso**, le point à garantir est la réouverture sans réseau par `TkOfflineClient.java` : voir ci-dessous. → ticket 1.
+1. **Pages redirige les adresses en `.html`** vers la même adresse sans extension ([Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/) ; le cas de `/index.html` à la racine n'y est pas nommé ; mesuré le 22/12 : 308 vers `/`, voir « Site en ligne »). Or l'appli utilise `index.html` à trois endroits : `start_url` de `beta/manifest.webmanifest`, la liste `SHELL` de `sw.js`, la vérification de version (`index.html?v=…`, `src/js/60-sauvegarde-sur-google-drive.js`). Dans un navigateur, une page gardée après une redirection peut être refusée sans réseau (secondaire). **Pour l'APK Perso**, le point à garantir est la réouverture sans réseau par `TkOfflineClient.java` : voir ci-dessous. → ticket 1.
 2. **Un fichier absent renvoie la page d'accueil avec un code 200**, sauf si le dossier contient un `404.html` (même page). L'appli croirait alors avoir reçu le fichier demandé. → ticket 1. Les fichiers ajoutés à `beta/` pour le site (`_headers`, `404.html`, `sw.js`) sont tous les trois retirés de l'APK Store.
 3. **Le nouvel APK s'ouvre vide, mais la partie Android garde ses réglages** (widgets, rappels déjà programmés, Drive). Lu dans le code : sans le code de secours, l'appli vide ne peut pas envoyer de sauvegarde Drive (`drvPrep`). Confirmé au ticket 2 par le test t162 (Android imité).
 4. **Dès le commit du ticket 4, l'APK Perso de la release s'ouvre vide** : la sauvegarde se fait avant de l'installer. → tickets 4 et 5.
