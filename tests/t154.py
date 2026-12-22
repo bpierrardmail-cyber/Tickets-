@@ -45,8 +45,13 @@ with sync_playwright() as p:
       {"recs":[{"p":"entries"+S+"778","x":tk(778,"Dans le futur"),"t":now+3*86400000}]},
       {"recs":[{"p":"virements"+S+"890","x":{"id":890,"person":"lea","month":"2026-10","label":"Courses","montant":-20},"t":now}]},
     ]
-    out=subprocess.run(["node", os.path.join(HERE,"t154_membre.mjs"), inv, json.dumps(sends)], capture_output=True, text=True).stdout
-    check(out.count("inbox 200")==len(sends), "envois du faux membre déposés ("+out.replace(chr(10)," ")+")")
+    out=subprocess.run(["node", os.path.join(HERE,"t154_membre.mjs"), inv, json.dumps(sends)], capture_output=True, text=True)
+    ok=out.stdout.count("inbox 200")==len(sends); msg="envois du faux membre déposés ("+out.stdout.replace(chr(10)," ")+")"
+    # en échec : code de sortie et erreur du script sur la ligne FAIL (run.sh n'affiche que ces lignes) ; ses lignes « Error » d'abord, le bilan coupe à 160 caractères
+    if not ok:
+        err=[l.strip() for l in out.stderr.splitlines() if l.strip()]
+        msg+=" · code "+str(out.returncode)+" · erreur du script : "+(" ".join([l for l in err if "Error" in l]+["· en entier :"]+err) if err else "aucune")
+    check(ok, msg)
     reload(O, 5000)
     check(O.evaluate("()=>typeof ({}).intro==='undefined' && typeof ({}).x==='undefined'"), "C1 : rien n'est ajouté à tous les objets")
     E={str(e["id"]):e for e in ls(O,"entries")}
