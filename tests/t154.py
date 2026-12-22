@@ -76,8 +76,10 @@ with sync_playwright() as p:
     O.locator('#nav .navi[data-view="compte"]').click(); O.wait_for_timeout(400)
     try:
         O.locator('.cpsub[data-cp="tk"]').first.click(timeout=3000); O.wait_for_timeout(500)
-        if not O.get_by_text("Boulangerie piège").count():
-            O.get_by_text("‹", exact=True).first.click(timeout=3000); O.wait_for_timeout(500)
+        # le ticket est d'octobre 2026 et ce test suit la vraie heure (le relais la compare) : remonter jusqu'à ce mois
+        t=time.localtime()
+        for _ in range((t.tm_year-2026)*12+t.tm_mon-10):
+            O.locator("#mn-prev").click(timeout=3000); O.wait_for_timeout(300)
         O.get_by_text("Boulangerie piège").first.click(timeout=3000); O.wait_for_timeout(800)
         check(O.locator("#f-payer").count()>0, "fiche du ticket piégé ouverte")
     except Exception as e: check(False, "ouverture du ticket piégé : "+str(e)[:100])
