@@ -3,9 +3,9 @@
   "appName": "Tickets β",
   "webDir": "www",
   "server": {
-    "url": "https://bpierrardmail-cyber.github.io/Tickets-/beta/",
+    "url": "https://app.bpierrard.fr/",
     "androidScheme": "https",
-    "allowNavigation": ["bpierrardmail-cyber.github.io"],
+    "allowNavigation": ["app.bpierrard.fr"],
     "errorPath": "index.html"
   },
   "android": {

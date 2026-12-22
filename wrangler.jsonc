@@ -1,6 +1,6 @@
 {
   // Cloudflare : ce dépôt déploie le relais de l'app Tickets (cours de bourse et foyer partagé)
-  // (l'app elle-même reste publiée par GitHub Pages).
+  // (l'app elle-même est publiée par Cloudflare Pages, projet « tickets-app » : https://app.bpierrard.fr).
   "name": "tickets",
   "main": "relais/cours-worker.js",
   "compatibility_date": "2025-01-01",

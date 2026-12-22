@@ -21,7 +21,7 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Catégorie : Technique
 - Priorité : très urgent
 - Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-4-apk-perso.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Claude Code, taille S. Ne pas installer l'APK avant la sauvegarde de 5/6. Après 2/6 et 3/6.
+- Claude Code, taille S. Ne pas installer l'APK avant la sauvegarde de 5/6. Après 2/6 et 3/6. Code écrit et relu le 22/12 ; reste : banc, compilation, signature.
 
 ## Déménagement 5/6 : déménager les données
 - État : prêt

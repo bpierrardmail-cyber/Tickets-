@@ -22,6 +22,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -29,13 +30,16 @@ import java.util.Map;
  * et l'ouvre quand il n'y a pas de réseau, ou si le chargement échoue (réseau trop faible, site indisponible).
  * La copie est servie à la même adresse : mêmes données, mêmes réglages. Le pont Capacitor est ajouté
  * par le WebView au début de chaque page de cette adresse (DOCUMENT_START_SCRIPT), copie comprise.
+ * Le nom de la copie est tiré de l'adresse de l'appli : la copie d'une autre adresse n'est jamais servie.
  * L'appli Store, elle, est entièrement dans l'APK : cette classe ne sert pas.
  */
 public class TkOfflineClient extends BridgeWebViewClient {
 
-    private static final String FILE = "tk-offline-page.html";
     private final Context ctx;
     private final Uri app;
+    // La copie d'avant le 22/12 (tk-offline-page.html, page de l'ancienne adresse) n'est ni lue ni effacée ici :
+    // elle sert pour un retour en arrière, avec la version d'avant de cette classe (effacement : déménagement 6/6).
+    private final String file;
     private volatile boolean saved = false;
     private int retries = 0;
 
@@ -43,6 +47,13 @@ public class TkOfflineClient extends BridgeWebViewClient {
         super(bridge);
         this.ctx = ctx.getApplicationContext();
         this.app = Uri.parse(bridge.getAppUrl());
+        this.file = copyName(app);
+    }
+
+    /** Nom de la copie pour cette adresse : https://app.bpierrard.fr/ → tk-offline-app.bpierrard.fr.html */
+    private static String copyName(Uri u) {
+        String a = (u.getAuthority() == null ? "" : u.getAuthority()) + (u.getPath() == null ? "" : u.getPath());
+        return "tk-offline-" + a.toLowerCase(Locale.ROOT).replaceAll("/+$", "").replaceAll("[^a-z0-9.-]", "_") + ".html";
     }
 
     /** Seulement pour une appli chargée en ligne, avec un WebView qui ajoute lui-même le pont. */
@@ -65,7 +76,7 @@ public class TkOfflineClient extends BridgeWebViewClient {
     }
 
     public boolean hasCopy() {
-        File f = new File(ctx.getFilesDir(), FILE);
+        File f = new File(ctx.getFilesDir(), file);
         return f.exists() && f.length() > 10000;
     }
 
@@ -116,7 +127,7 @@ public class TkOfflineClient extends BridgeWebViewClient {
     /** Enregistre la page ; si l'écriture échoue, la copie d'avant reste en place. Une écriture à la fois. */
     private synchronized void save(byte[] b) {
         try {
-            File dir = ctx.getFilesDir(), tmp = new File(dir, FILE + ".tmp"), f = new File(dir, FILE);
+            File dir = ctx.getFilesDir(), tmp = new File(dir, file + ".tmp"), f = new File(dir, file);
             FileOutputStream o = new FileOutputStream(tmp);
             o.write(b);
             o.getFD().sync();
@@ -127,7 +138,7 @@ public class TkOfflineClient extends BridgeWebViewClient {
 
     private byte[] load() {
         try {
-            File f = new File(ctx.getFilesDir(), FILE);
+            File f = new File(ctx.getFilesDir(), file);
             if (!f.exists() || f.length() < 10000) return null;
             return readAll(new FileInputStream(f));
         } catch (Exception e) {
