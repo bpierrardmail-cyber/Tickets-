@@ -49,8 +49,7 @@ Les captures d'écran sont écrites dans `tests/` et ne sont pas versionnées. P
 
 ## Sur le PC de Benoît : le banc dans WSL (05/12/2026)
 
-Le banc ne tourne pas sous Windows (rien n'y est installé, décision de Benoît) : il tourne dans WSL (Ubuntu 24.04), **dans un clone à part, `~/tickets`**, pas sur `/mnt/d`. Sur `D:`, Git pour Windows met les fichiers en CRLF (`core.autocrlf`) : sous Linux, `run.sh` planterait sur les `
-` et `git status` y verrait des centaines de fichiers modifiés (bilan marqué `+modifs`). Le clone a les fichiers tels qu'ils sont commités, et le disque de WSL est bien plus rapide.
+Le banc ne tourne pas sous Windows (rien n'y est installé, décision de Benoît) : il tourne dans WSL (Ubuntu 24.04), **dans un clone à part, `~/tickets`**, pas sur `/mnt/d`. Sur `D:`, Git pour Windows met les fichiers en CRLF (`core.autocrlf`) : sous Linux, `run.sh` planterait sur les `` et `git status` y verrait des centaines de fichiers modifiés (bilan marqué `+modifs`). Le clone a les fichiers tels qu'ils sont commités, et le disque de WSL est bien plus rapide.
 
 **Règle** : `~/tickets` ne sert qu'au banc. Jamais de modification ni de commit dedans ; on y teste ce qui est **commité** sur `D:` (`git pull` avant chaque passage).
 
