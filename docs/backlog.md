@@ -215,13 +215,6 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Déjà prévus par le plan, à refaire à la main : code et empreinte, Écran privé, Rappels, Affichage, Google Drive.
 - Pour le ticket 5/6, il suffit, avant la sauvegarde, de reprendre dans la corbeille les tickets à garder et de faire les annulations voulues (étape ajoutée au ticket). Une correction changerait aussi `PERDUES` dans `tests/t162.py`.
 
-## Restauration : « Articles partagés » laissé de côté (comProd)
-- État : en cours
-- Catégorie : Bug
-- Priorité : normal
-- Ouvert le 22/12/2026, validé par Benoît (vu à la restauration du ticket 5/6 : « Illisible, laissé de côté : comProd »).
-- `DATA_SHAPE` (`src/js/01a-donnees.js`) attendait un objet alors que le bouton « Articles partagés » enregistre oui ou non : le réglage revenait à « activé », ce qui peut changer l'équilibre du commun. t162 ne le voyait pas (donnée de test `{}`).
-
 ## Ménage des documents claude.ai
 - État : en attente de Benoît
 - Catégorie : Documentation
