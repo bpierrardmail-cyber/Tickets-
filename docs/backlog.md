@@ -22,7 +22,7 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Priorité : très urgent
 - Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-5-donnees.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
 - Benoît, taille S. Son téléphone seulement (APK Perso), avec un essai en mode avion avant la restauration. Une seule sauvegarde complète, sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative). APK Perso à installer : beta-159 ; ne plus utiliser beta-158.
-- Fait par Benoît le 22/12 (beta-159) : restauration conforme (tickets, comptes, épargne, Bourse), widgets justes, mode avion réussi, Drive réactivé et vérifié. Reste à confirmer : l'échange de tickets avec Sylvette (22/12 au soir) et les points listés en bas du ticket.
+- Fait par Benoît le 22/12 (beta-159) : restauration conforme (tickets, comptes, épargne, Bourse), widgets justes, photos, foyer et membres présents, mode avion réussi après la restauration, Drive réactivé et vérifié. Reste à confirmer : l'échange de tickets avec Sylvette (22/12 au soir) et les points listés en bas du ticket.
 
 ## Déménagement 6/6 : fermer l'ancienne adresse, dépôt privé
 - État : prêt
@@ -238,6 +238,13 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Catégorie : Technique
 - Priorité : non urgent
 - Source : avis du 09/11, A3 ; « En cours » (Workers Paid, décision du 07/11 : seulement quand Plus rapportera). Calculer combien de foyers l'offre gratuite de Cloudflare supporte avant de devoir passer à l'offre payante.
+
+## Étiquette de version : une heure de moins sous Windows
+- État : prêt
+- Catégorie : Bug
+- Priorité : non urgent
+- Ouvert le 22/12/2026, validé par Benoît ; à ne pas corriger maintenant.
+- Lancé avec le Python de Windows, `build.py --stamp` met l'heure UTC (une heure de moins l'hiver) : il passe par la commande `date` avec `TZ=Europe/Paris`, fuseau que celle de Git Bash ne connaît pas. En attendant : lancer `--stamp` depuis WSL.
 
 ## « Lire avec mon IA »
 - État : Amélioration, évolution possible

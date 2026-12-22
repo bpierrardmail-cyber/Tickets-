@@ -26,8 +26,8 @@ APK Perso à installer : **beta-159** (`Tickets-perso.apk` de la release `apk-be
 **Restauration** : la sauvegarde sans chiffrement ; aucun code pour l'ouvrir, puis taper le code du foyer quand l'appli le demande (parcours vérifié par t162).
 
 **Après la restauration**, réglages à refaire :
-- [ ] Code à 6 chiffres et empreinte (demandés à l'ouverture, sinon Menu › Réglages).
-- [ ] Menu › Réglages : Écran privé, Rappels (heure et choix), Affichage (simple ou détaillé).
+- [x] Code à 6 chiffres et empreinte (demandés à l'ouverture, sinon Menu › Réglages).
+- [ ] Menu › Réglages : Écran privé, Rappels (heure et choix), Affichage (simple ou détaillé). (22/12 : Rappels et Affichage refaits, reste Écran privé)
 - [x] Google Drive : le réactiver avec son code, puis « Vérifier ». Rien ne part avant. (22/12 : envoyée à 12:02, « Sauvegarde lisible »)
 - [x] Widgets : vérifier les chiffres.
 - [ ] Secondaire, d'un toucher sur l'écran : filtre par personne, derniers graphiques ouverts, périodes de l'Analyse avancée et du Foyer, regroupement de l'Analyse, affichage des Articles, sections dépliées du Foyer.
@@ -41,17 +41,18 @@ Essai sans réseau, **avant de restaurer** : ouvrir la nouvelle appli (vide) ave
 Retour en arrière après la restauration : les tickets saisis à la nouvelle adresse ne sont pas à l'ancienne. Faire d'abord une sauvegarde complète à la nouvelle adresse, copiée hors du téléphone, puis revenir à l'ancienne adresse et la restaurer (voir « Retour en arrière » de la spec).
 
 ## Critères d'acceptation
-- [ ] Mode avion, avant la restauration : la nouvelle appli, d'abord ouverte avec internet, se rouvre, vide.
+- [ ] Mode avion, avant la restauration : la nouvelle appli, d'abord ouverte avec internet, se rouvre, vide. (pas essayé ; les données sont déjà restaurées)
 - [x] Avant : nombre de tickets, solde de chaque compte et total d'épargne notés par Benoît (hors du dépôt). Après : identiques.
 - [ ] Photos, Bourse, foyer et membres présents ; un ticket ajouté arrive chez Sylvette, et un ticket de Sylvette arrive chez Benoît.
 - [ ] Sauvegarde Drive réactivée et « Vérifier » réussi ; widgets et rappels justes.
-- [ ] Mode avion, après la restauration : l'appli Perso se rouvre avec ses données.
+- [x] Mode avion, après la restauration : l'appli Perso se rouvre avec ses données.
 
 ## Reste à confirmer (22/12)
 - L'échange de tickets avec Sylvette, dans les deux sens (prévu le 22/12 au soir).
-- Le mode avion est réussi, sans dire si c'est avant ou après la restauration : les deux critères restent ouverts.
-- Photos, foyer et membres présents ; rappels justes ; autres réglages refaits.
-- Suppression partout du fichier sans chiffrement, une fois tout réussi.
+- Écran privé : à refaire ; Benoît le dira le 22/12 au soir, avec l'essai de Sylvette (code et empreinte, Rappels, Affichage : refaits).
+- Mode avion avant la restauration : pas essayé (dit par Benoît) ; critère laissé ouvert. Après la restauration : réussi.
+- Suppression partout du fichier sans chiffrement, après l'échange avec Sylvette.
+- Confirmé le 22/12 : photos, foyer et membres présents (le critère reste ouvert jusqu'à l'échange avec Sylvette).
 - « Articles partagés » (Foyer) : revenu à « activé » à la restauration (bug comProd) ; à désactiver de nouveau si c'était le choix de Benoît.
 
 ## Hors périmètre
