@@ -36,7 +36,8 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Priorité : très urgent
 - Ouvert le 22/12/2026 (NOTES-COWORK du 22/12 05:11). Décision de Benoît (22/12, 13:18) : à faire maintenant, sans attendre le dépôt privé ni la tâche DSM.
 - Fait le 22/12 : clôture allégée `/cloture-cloud` (`.claude/skills/`), règles du cloud dans `CLAUDE.md`, script d'installation du banc (`outils/cloud-installation.sh`, lancement `outils/banc-cloud.sh`), rattrapage du PC (`outils/rattrapage.mjs`), essayé sur une copie : 21 séances et 121 commits de retard repris en quelques secondes (cible : 5 minutes au plus).
-- Reste, Benoît : créer l'environnement cloud (`tests/README.md`, « Dans le cloud »), puis une première séance courte au téléphone : banc complet, `/cloture-cloud`, fusion, et rattrapage sur le PC. Rien n'a été essayé dans le vrai cloud.
+- Reste, Benoît : créer l'environnement cloud (`tests/README.md`, « Dans le cloud »), puis une première séance courte au téléphone : banc complet, `/cloture-cloud`, fusion, et rattrapage sur le PC.
+- Essayé dans le vrai cloud le 22/12 : installation 43 s, tests rapides sans échec, envoi de la branche ; banc complet 24 min 13 s, 85 suites, 1 en échec (t154, réussi relancé seul). Pas corrigé : `outils/banc-cloud.sh` garde le `PLAYWRIGHT_BROWSERS_PATH` du cloud et s'arrête ; échec de t154 non expliqué. `/cloture-cloud` lancée le 22/12. Pas encore essayés : fusion, rattrapage sur le PC.
 - `CLAUDE.md`, « Fin de séance » : retirer `git push nas` seulement quand la tâche DSM est essayée ; d'ici là, le PC pousse origin et nas.
 
 ## Domaine définitif du relais, foyers en Europe

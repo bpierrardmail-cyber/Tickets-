@@ -92,7 +92,7 @@ Dans l'environnement cloud (claude.ai/code, sélecteur d'environnement, « New e
 - **Environment variables** : `TZ=Europe/Paris` ;
 - **Setup script** : le contenu de `outils/cloud-installation.sh` (versions à tenir égales à `requirements.txt`).
 
-Puis `sh outils/banc-cloud.sh` (complet, en arrière-plan), `sh outils/banc-cloud.sh unit` ou `sh outils/banc-cloud.sh t94 t95` : il vérifie l'installation et passe par `run.sh`. Installation pas encore essayée dans le vrai cloud (22/12).
+Puis `sh outils/banc-cloud.sh` (complet, en arrière-plan), `sh outils/banc-cloud.sh unit` ou `sh outils/banc-cloud.sh t94 t95` : il vérifie l'installation et passe par `run.sh`. Mesuré dans le vrai cloud le 22/12 (4 processeurs, 15 Go) : installation 43 s ; tests rapides 5 s, 0 échec ; banc complet 24 min 13 s, 85 suites, 1 en échec (t154, réussi deux fois sur deux relancé seul, 33 s). Pour l'instant, mettre `PLAYWRIGHT_BROWSERS_PATH=/opt/tickets-navigateurs` devant la commande : le cloud règle déjà cette variable sur son propre dossier (`/opt/pw-browsers`) et, sans cela, `banc-cloud.sh` s'arrête avec « Chromium ne démarre pas ».
 
 ## Le relais local (`relais-local/`)
 
