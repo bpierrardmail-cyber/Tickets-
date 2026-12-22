@@ -13,7 +13,7 @@ Un seul à déménager : le téléphone de Benoît (APK Perso). Sylvette a l'app
 L'appli Store (tout est dans l'APK), le relais et son adresse, les identifiants des applis, le nom de l'appli, le contenu des sauvegardes.
 
 ## Contraintes
-- Les données du téléphone sont liées à l'adresse : elles passent par une sauvegarde complète (ZIP), puis une restauration.
+- Les données du téléphone sont liées à l'adresse : elles passent par une sauvegarde complète (ZIP), puis une restauration. Une seule, sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble ; la chiffrée est facultative (décision du 22/12, 10:40 ; détail : ticket 5).
 - Rien n'est coupé avant que la nouvelle adresse soit vérifiée ; tout est réversible jusqu'au ticket 6.
 - Seul `beta/` est publié.
 

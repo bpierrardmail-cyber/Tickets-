@@ -14,7 +14,7 @@ Le déménagement vers app.bpierrard.fr, puis le dépôt privé (très urgent), 
 ## Prochaine action
 1. Claude Code, quand Benoît dit « tu peux intégrer » : ticket « Déménagement 4/6 » (`docs/tickets/DEM-4-apk-perso.md`), APK Perso vers `app.bpierrard.fr`. Benoît n'installe pas cet APK avant ses sauvegardes (5/6).
 2. Puis Benoît : ticket 5/6, les données.
-- Faits : 1/6, 2/6 et 3/6. Le 5/6 (`docs/tickets/DEM-5-donnees.md`) a ses listes avant et après : corbeille, codes, deux sauvegardes complètes dont une sans chiffrement.
+- Faits : 1/6, 2/6 et 3/6. Le 5/6 (`docs/tickets/DEM-5-donnees.md`) a ses listes avant et après : corbeille, code du foyer, une seule sauvegarde complète (ZIP) sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative).
 - Bug « Restauration : la corbeille et des réglages ne reviennent pas » : normal, à corriger avant la sortie Store.
 - Séance `claude-commun` à voir : étendre à tous les projets « demander avant d'enregistrer un fichier venant d'Internet ».
 

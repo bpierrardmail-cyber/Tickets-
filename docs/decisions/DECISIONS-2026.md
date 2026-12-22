@@ -3,6 +3,7 @@
 Une ligne par décision, datée, la plus récente en haut. Une nouvelle décision s'ajoute en haut ; une décision structurante fait aussi l'objet d'un ADR dans ce dossier (`ADR-NNNN-titre.md`), proposé par `/cloture`.
 Jusqu'au 03/12/2026, cette liste était la section « Décisions de Benoît » de `JOURNAL.md` (archivé dans `docs/journal/archive-2026-JOURNAL.md`) : reprise ici telle quelle.
 
+- **22/12 (10:40) · Déménagement des données** : une seule sauvegarde complète (ZIP), sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble ; la chiffrée devient facultative. Remplace les deux sauvegardes décidées à 09:38 ; le reste ne change pas (fichier sans chiffrement jamais par mail, Drive, OneDrive ni N:, supprimé partout après réussite) (ticket 5/6).
 - **22/12 (09:38) · Déménagement des données** : deux sauvegardes complètes avant le nouvel APK, une chiffrée et une sans chiffrement en secours ; celle-ci passe seulement par câble (téléphone et PC), jamais par mail, Drive, OneDrive ni N:, et est supprimée partout après réussite (ticket 5/6).
 - **22/12 (09:25) · Restauration incomplète** : ticket Bug « Restauration : la corbeille et des réglages ne reviennent pas » en priorité normale, à corriger avant la sortie Store ; d'abord la corbeille, les choix d'affichage sont secondaires.
 - **22/12 (09:01) · Fichiers venant d'Internet** : Claude Code demande à Benoît avant d'en enregistrer un, même dans un dossier temporaire (règle ajoutée à `CLAUDE.md`).

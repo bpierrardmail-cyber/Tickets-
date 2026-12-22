@@ -28,7 +28,7 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Catégorie : Technique
 - Priorité : très urgent
 - Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-5-donnees.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Benoît, taille S. Son téléphone seulement (APK Perso), avec un essai en mode avion avant la restauration. Après 4/6.
+- Benoît, taille S. Son téléphone seulement (APK Perso), avec un essai en mode avion avant la restauration. Une seule sauvegarde complète, sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative). Après 4/6.
 
 ## Déménagement 6/6 : fermer l'ancienne adresse, dépôt privé
 - État : prêt
