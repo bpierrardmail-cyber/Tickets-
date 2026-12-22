@@ -5,7 +5,7 @@ Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md
 - Taille : S · Domaine : données de Benoît · Risque : élevé (données réelles)
 - Profil : Benoît seul sur son téléphone ; Claude Code répond aux questions et n'ouvre aucune sauvegarde
 - Dépend de : ticket 4
-- Avancement (22/12, dit par Benoît) : seules les cases confirmées sont cochées ; reste à confirmer, voir « Reste à confirmer » en bas.
+- **Fermé le 22/12/2026 (13:18) sur décision de Benoît**, sans l'essai d'échange de tickets avec Sylvette. Seules les cases confirmées sont cochées ; voir « Fermeture » en bas.
 
 ## À faire
 Étape 5 du plan du 27/11, plus la liste ci-dessous, sortie du ticket 2. Un seul appareil : le téléphone de Benoît (APK Perso). Sylvette a l'appli Store : rien à faire.
@@ -27,7 +27,7 @@ APK Perso à installer : **beta-159** (`Tickets-perso.apk` de la release `apk-be
 
 **Après la restauration**, réglages à refaire :
 - [x] Code à 6 chiffres et empreinte (demandés à l'ouverture, sinon Menu › Réglages).
-- [ ] Menu › Réglages : Écran privé, Rappels (heure et choix), Affichage (simple ou détaillé). (22/12 : Rappels et Affichage refaits, reste Écran privé)
+- [x] Menu › Réglages : Écran privé, Rappels (heure et choix), Affichage (simple ou détaillé). (22/12 : Rappels et Affichage refaits ; Écran privé pas utilisé, rien à refaire)
 - [x] Google Drive : le réactiver avec son code, puis « Vérifier ». Rien ne part avant. (22/12 : envoyée à 12:02, « Sauvegarde lisible »)
 - [x] Widgets : vérifier les chiffres.
 - [ ] Secondaire, d'un toucher sur l'écran : filtre par personne, derniers graphiques ouverts, périodes de l'Analyse avancée et du Foyer, regroupement de l'Analyse, affichage des Articles, sections dépliées du Foyer.
@@ -41,19 +41,17 @@ Essai sans réseau, **avant de restaurer** : ouvrir la nouvelle appli (vide) ave
 Retour en arrière après la restauration : les tickets saisis à la nouvelle adresse ne sont pas à l'ancienne. Faire d'abord une sauvegarde complète à la nouvelle adresse, copiée hors du téléphone, puis revenir à l'ancienne adresse et la restaurer (voir « Retour en arrière » de la spec).
 
 ## Critères d'acceptation
-- [ ] Mode avion, avant la restauration : la nouvelle appli, d'abord ouverte avec internet, se rouvre, vide. (pas essayé ; les données sont déjà restaurées)
+- [ ] Mode avion, avant la restauration : la nouvelle appli, d'abord ouverte avec internet, se rouvre, vide. (**abandonné** par Benoît le 22/12 : l'essai d'après la restauration suffit)
 - [x] Avant : nombre de tickets, solde de chaque compte et total d'épargne notés par Benoît (hors du dépôt). Après : identiques.
-- [ ] Photos, Bourse, foyer et membres présents ; un ticket ajouté arrive chez Sylvette, et un ticket de Sylvette arrive chez Benoît.
-- [ ] Sauvegarde Drive réactivée et « Vérifier » réussi ; widgets et rappels justes.
+- [ ] Photos, Bourse, foyer et membres présents ; un ticket ajouté arrive chez Sylvette, et un ticket de Sylvette arrive chez Benoît. (photos, foyer et membres : présents ; échange de tickets : **pas essayé**)
+- [ ] Sauvegarde Drive réactivée et « Vérifier » réussi ; widgets et rappels justes. (Drive et widgets : oui ; rappels : refaits, aucun attendu en ce moment, donc pas encore vus arriver)
 - [x] Mode avion, après la restauration : l'appli Perso se rouvre avec ses données.
 
-## Reste à confirmer (22/12)
-- L'échange de tickets avec Sylvette, dans les deux sens (prévu le 22/12 au soir).
-- Écran privé : à refaire ; Benoît le dira le 22/12 au soir, avec l'essai de Sylvette (code et empreinte, Rappels, Affichage : refaits).
-- Mode avion avant la restauration : pas essayé (dit par Benoît) ; critère laissé ouvert. Après la restauration : réussi.
-- Suppression partout du fichier sans chiffrement, après l'échange avec Sylvette.
-- Confirmé le 22/12 : photos, foyer et membres présents (le critère reste ouvert jusqu'à l'échange avec Sylvette).
-- « Articles partagés » (Foyer) : revenu à « activé » à la restauration (bug comProd) ; à désactiver de nouveau si c'était le choix de Benoît.
+## Fermeture (décision de Benoît, 22/12, 13:18)
+- Échange de tickets avec Sylvette : pas encore essayé. Fermé sans cet essai ; si ça ne marche pas, Benoît ouvrira un ticket Bug.
+- Mode avion avant la restauration : critère abandonné, l'essai d'après la restauration suffit.
+- Écran privé : pas utilisé, rien à refaire. « Articles partagés » : activé, c'est son choix. Rappels : refaits, aucun attendu en ce moment.
+- Fichier sans chiffrement : Benoît le supprime lui-même du téléphone et du PC.
 
 ## Hors périmètre
 Effacer les anciennes données (après le ticket 6), désinstaller l'ancienne appli.

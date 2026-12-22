@@ -16,20 +16,13 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Découpé le 22/12 en six tickets (1/6 à 6/6, ci-dessous). « Qui utilise quoi » : seul le téléphone de Benoît (APK Perso) est à déménager ; Sylvette a l'appli Store, aucun navigateur n'est utilisé.
 - Après le passage en privé : `docs/REPRISE.md` et `CLAUDE.md` à revoir (accès au dépôt, téléchargement des APK).
 
-## Déménagement 5/6 : déménager les données
-- État : en attente de Benoît
-- Catégorie : Technique
-- Priorité : très urgent
-- Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-5-donnees.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Benoît, taille S. Son téléphone seulement (APK Perso), avec un essai en mode avion avant la restauration. Une seule sauvegarde complète, sans chiffrement, refaite juste avant d'installer le nouvel APK et copiée sur le PC par câble (chiffrée : facultative). APK Perso à installer : beta-159 ; ne plus utiliser beta-158.
-- Fait par Benoît le 22/12 (beta-159) : restauration conforme (tickets, comptes, épargne, Bourse), widgets justes, photos, foyer et membres présents, mode avion réussi après la restauration, Drive réactivé et vérifié. Reste à confirmer : l'échange de tickets avec Sylvette (22/12 au soir) et les points listés en bas du ticket.
-
 ## Déménagement 6/6 : fermer l'ancienne adresse, dépôt privé
 - État : prêt
 - Catégorie : Technique
 - Priorité : très urgent
 - Ouvert le 22/12/2026 (`/planifier`). Détail : `docs/tickets/DEM-6-fermeture-depot-prive.md` ; spec : `docs/tickets/SPEC-demenagement.md`.
-- Benoît puis Claude Code, taille M. Après 5/6 et quelques jours sans souci.
+- **Pas avant le 29/12/2026**, sauf décision contraire de Benoît (22/12, 13:18).
+- Benoît puis Claude Code, taille M. Après 5/6 (fermé le 22/12) et quelques jours sans souci.
 
 ## Sécurité : comptes du projet
 - État : en attente de Benoît
@@ -38,14 +31,13 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - Source : avis du 09/11, S2 ; détail sur N:. Action de Benoît.
 
 ## Travail au téléphone et reprise sur le PC
-- État : prêt
+- État : en attente de Benoît
 - Catégorie : Technique
-- Priorité : urgent (proposée)
-- Ouvert le 22/12/2026 (NOTES-COWORK du 22/12 05:11). À faire après le passage du dépôt en privé.
-- Clôture allégée dans le `.claude/` du dépôt (les commandes de `%USERPROFILE%\.claude` n'existent pas dans le cloud) : journal, REPRISE, backlog, compte rendu, push ; ni PDF ni bundle.
-- Rattrapage du PC en une seule action, sans limite de durée (trois semaines de travail au téléphone reprises en quelques minutes) : `git fetch`, avance de `main` sans réécriture, liste des branches non fusionnées, puis PDF et bundle une seule fois pour l'état final ; arrêt clair si le PC a un travail non commité ou des commits absents de GitHub.
-- Essai à faire : au moins 20 séances et 100 commits de retard simulés sur une copie, durée relevée par `date` (cible : 5 minutes au plus).
-- `CLAUDE.md`, « Fin de séance » : retirer `git push nas` seulement quand la tâche DSM est essayée.
+- Priorité : très urgent
+- Ouvert le 22/12/2026 (NOTES-COWORK du 22/12 05:11). Décision de Benoît (22/12, 13:18) : à faire maintenant, sans attendre le dépôt privé ni la tâche DSM.
+- Fait le 22/12 : clôture allégée `/cloture-cloud` (`.claude/skills/`), règles du cloud dans `CLAUDE.md`, script d'installation du banc (`outils/cloud-installation.sh`, lancement `outils/banc-cloud.sh`), rattrapage du PC (`outils/rattrapage.mjs`), essayé sur une copie : 21 séances et 121 commits de retard repris en quelques secondes (cible : 5 minutes au plus).
+- Reste, Benoît : créer l'environnement cloud (`tests/README.md`, « Dans le cloud »), puis une première séance courte au téléphone : banc complet, `/cloture-cloud`, fusion, et rattrapage sur le PC. Rien n'a été essayé dans le vrai cloud.
+- `CLAUDE.md`, « Fin de séance » : retirer `git push nas` seulement quand la tâche DSM est essayée ; d'ici là, le PC pousse origin et nas.
 
 ## Domaine définitif du relais, foyers en Europe
 - État : en attente de Benoît
@@ -214,6 +206,16 @@ Origine des tickets (05/12) : `PLAN.md` (archivé dans `docs/historique/`), l'av
 - La sauvegarde (fichier, ZIP ou Drive : même liste, `backupDump`) ne contient pas : la **corbeille** (tickets supprimés depuis moins de 30 jours, perdus pour de bon) ; « Annuler le dernier import » et « Annuler la restauration » Drive ; le code de Drive s'il diffère de celui du foyer (rare) ; les choix d'affichage (filtre par personne, dernier graphique ouvert, périodes de l'Analyse avancée et du Foyer, sections dépliées du Foyer). Le plan du 27/11 ne le dit pas.
 - Déjà prévus par le plan, à refaire à la main : code et empreinte, Écran privé, Rappels, Affichage, Google Drive.
 - Pour le ticket 5/6, il suffit, avant la sauvegarde, de reprendre dans la corbeille les tickets à garder et de faire les annulations voulues (étape ajoutée au ticket). Une correction changerait aussi `PERDUES` dans `tests/t162.py`.
+
+## Banc : un relais local planté doit donner un échec
+- État : prêt
+- Catégorie : Test
+- Priorité : normal
+- Ouvert le 22/12/2026, validé par Benoît ; à ne pas corriger maintenant.
+- Constat (22/12, 12:21) : quand le relais local plante au démarrage, le banc compte quand même t120 et t132 « OK ».
+- Cause du plantage : deux relais lancés ensemble réécrivent les mêmes fichiers `w_*.js` (`tests/relais-local/server.mjs`).
+- Attendu : un relais planté, ou qui ne répond pas, donne un échec dans la sortie et dans le bilan ; deux relais lancés ensemble n'écrivent plus les mêmes fichiers.
+- D'ici là, lancer le banc par `tests/run.sh` (un seul relais), jamais de front avec un relais par test.
 
 ## Ménage des documents claude.ai
 - État : en attente de Benoît

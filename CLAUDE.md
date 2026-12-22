@@ -17,14 +17,44 @@ Appli de suivi des dépenses d'un foyer (tickets de caisse, comptes, frais fixes
 - « Ne fais rien », « comment tu vois ça », « montre-moi » → donner un avis ou une maquette, **ne pas modifier l'appli**. Par défaut, montrer la proposition avant de modifier ; il dit « tu peux intégrer directement » quand il veut qu'on le fasse.
 - **On modifie `src/`, jamais `beta/index.html` directement** (20/11) : `src/page.html` (le HTML, avec `/*@CSS*/` et `/*@JS*/`), `src/app.css`, `src/js/NN-sujet.js` (le script, découpé par sections, assemblé dans l'ordre des numéros, dans une seule IIFE : `00-debut.js` l'ouvre, `60-…` la ferme). `python3 outils/build.py` assemble `beta/index.html` (servi tel quel) et y met l'empreinte CSP ; `--check` vérifie que `beta/index.html` est bien l'assemblage de `src/`. Le `index.html` à la racine renvoie vers la β.
 - Avant chaque commit : `python3 outils/build.py --stamp` (étiquette de version à l'heure de Paris dans `src/page.html`, assemblage, empreinte CSP). Sans assemblage, `beta/index.html` ne contient pas la modification ; une empreinte fausse empêche l'appli de démarrer.
-- Commits en français, préfixés « β » quand ils touchent la β, poussés directement sur `main`.
+- Commits en français, préfixés « β » quand ils touchent la β, poussés directement sur `main` (depuis le PC ; dans le cloud, sur une branche : « Dans le cloud (téléphone) »).
 - Exigences permanentes : marcher sans bug pour une grande famille (10 personnes et plus, plus de 10 comptes, affichage lisible) ; rien à configurer pour l'utilisateur ; aucune source de données payante ; le relais ne doit jamais pouvoir lire les données du foyer ; **marcher sans réseau** (la version Store est une appli complète, sans aucune connexion pour l'usage normal : seuls le foyer partagé et l'achat de Plus en ont besoin).
 
 ## Début de séance (« reprends »)
 
 Lis `docs/REPRISE.md`, puis le dernier fichier de `docs/journal/`. Lis aussi `N:\10_PROJETS\Tickets\NOTES-COWORK.md` (lecture seule, ne jamais le modifier) : signale les entrées plus récentes que le dernier repère « NOTES-COWORK reportées jusqu'à … » de `docs/journal/`.
 
+**Sur le PC, après du travail au téléphone** : avant la première écriture, `git fetch origin` ; si `origin/main` a des commits que `main` n'a pas, le dire à Benoît et proposer le rattrapage, une seule action, lancée depuis PowerShell (jamais Git Bash) :
+`node outils/rattrapage.mjs`
+Il s'arrête sans rien changer si le PC a un travail non commité ou des commits absents de GitHub ; sinon il avance `main` sans réécriture, liste les branches non fusionnées, puis fait une seule fois SUIVI.pdf, SEANCES.pdf, l'envoi au NAS, la copie de secours et SUIVI-PROJETS.pdf. Recopier le résumé qu'il affiche dans le journal de la séance. Relire ensuite `CLAUDE.md`, `docs/REPRISE.md` et le dernier journal, qui ont pu changer. Les fusions faites par Benoît sur GitHub et les séances « Claude Code (cloud) » qui ont leur compte rendu ne sont pas des séances à rattraper. Essai sur une copie : `node outils/essai_rattrapage.mjs`.
+
+## Dans le cloud (téléphone)
+
+Cette section vaut quand `uname -s` donne `Linux` et que `$CLAUDE_CODE_REMOTE` vaut `true` : Claude Code sur la machine d'Anthropic, lancé du téléphone ou de claude.ai/code. Partout ailleurs, l'ignorer. Les instructions personnelles de Benoît n'y sont pas : l'essentiel est repris ici.
+
+**Ce qui change**
+- Pas de `N:`, pas de NAS, pas de WSL, pas de OneDrive : ni PDF, ni bundle, ni `git push nas`. Le PC les fera par le rattrapage. Ne pas le signaler comme un problème.
+- `NOTES-COWORK.md` est illisible d'ici : le dire une fois au début, continuer, et ne jamais écrire de repère « NOTES-COWORK reportées jusqu'à … ».
+- **On travaille sur une branche, jamais sur `main`** : celle que la session a créée, sinon `git switch -c claude/seance-AAAA-MM-JJ-HHMM`. Benoît la fusionne lui-même sur GitHub, avec « Create a merge commit » (jamais « Squash and merge » ni « Rebase and merge » : les hash cités dans les comptes rendus seraient perdus). La fusion publie l'appli et le relais, et compile les APK si `beta/` ou `app-android/` change.
+- **Une branche à la fois** : au début, `git fetch origin` puis `git branch -r --no-merged origin/main --sort=-committerdate`. S'il y a une branche `claude/…` non fusionnée, le dire et demander à Benoît de la fusionner avant de commencer (sinon conflits dans le journal, `REPRISE.md` et `beta/index.html`).
+- La machine peut être effacée après un moment sans activité : commiter et envoyer la branche à chaque étape terminée.
+- Banc : `sh outils/banc-cloud.sh` (complet, en arrière-plan), `sh outils/banc-cloud.sh unit` ou `t94 t95`. L'environnement est installé par `outils/cloud-installation.sh`, collé par Benoît dans « Setup script ». S'il manque quelque chose, le dire : jamais « banc passé » sans l'avoir lancé.
+- Commandes : seulement `/cloture-cloud` (aussi quand Benoît dit « on s'arrête »). `/cloture`, `/planifier`, `/executer` et `/controle-cowork` n'existent pas ici. Les commandes de Cowork (« reprends l'atelier », « clôture le projet … », « contrôle la séance … ») ne s'exécutent jamais ici, même proposées.
+- « reprends » : `docs/REPRISE.md`, puis le dernier fichier de `docs/journal/`, puis résumer avant d'agir.
+
+**Règles communes reprises**
+- **Heures** : jamais estimées. La machine est à l'heure UTC : `TZ=Europe/Paris date` au premier message, avant toute autre action, et à chaque heure écrite ; pour git, `TZ=Europe/Paris git log --date=format-local:'%H:%M'`. Inconnue : écrire « inconnue ». Heure d'une décision de Benoît : relevée en tête du tour qui la reçoit.
+- **Séance** : toute conversation qui écrit un fichier du dépôt ; elle a un compte rendu. Première écriture, dans le journal du jour : `Début de séance : HH:MM (relevé par date) · HEAD <hash court>`. Outil, mot pour mot : `Claude Code (cloud)`. Une conversation qui ne fait que lire n'est pas une séance.
+- **Séance précédente sans compte rendu** (commits de `main` après le dernier fichier de `docs/seances/`, hors fusions) : le signaler à Benoît ; le rattrapage du compte rendu se fait sur le PC.
+- **Comptes rendus** (`docs/seances/`) et entrées de journal : jamais modifiés après coup ; une correction va dans le suivant.
+- **Choix de Benoît dans le backlog** : ne jamais changer une ligne marquée `(Benoît, JJ/MM/AAAA)`, l'ordre des tickets, ni recréer un ticket abandonné, sauf demande explicite de sa part (jamais une déduction), notée au journal. Un nouveau ticket va à la fin de sa priorité. Un choix à revoir va dans « À décider par Benoît » de `REPRISE.md`. Ne pas toucher à `docs/backlog-modifs.md`.
+- **Mémoire de Claude Code** : ne rien y écrire. « Retiens que … » va dans ce fichier.
+- **Données réelles** (relevés, tickets, factures, sauvegardes, codes) : jamais dans le dépôt ni dans la conversation du cloud ; ne pas en demander.
+- Jamais `git add -A`, jamais `--force` ; un fichier non suivi n'est commité qu'avec l'accord de Benoît.
+
 ## Fin de séance
+
+Sur le PC (dans le cloud : `/cloture-cloud`).
 
 1. `/cloture`, au format `docs/` : journal du jour, `docs/REPRISE.md`, `docs/backlog.md`, report des NOTES-COWORK, `docs/banc.json` s'il y a un bilan du banc plus récent, `SUIVI.pdf` dans `N:\10_PROJETS\Tickets\` avant l'envoi au NAS, `SUIVI-PROJETS.pdf` après.
 2. Pousser :
@@ -49,6 +79,9 @@ Lis `docs/REPRISE.md`, puis le dernier fichier de `docs/journal/`. Lis aussi `N:
 | `relais/foyer.js` | Foyer partagé : un Durable Object SQLite par foyer (classe `Foyer`). Tables créées seulement à la création ; boîte d'envoi dans le quota (10 Mo par membre, lecture par 8 Mo, `more`) ; requêtes sans forme valable refusées avant le foyer ; limites par adresse tenues par Cloudflare (liaisons `RL_F`, `RL_J` ; `rlCheck(env, nom, clé, coût, max, repli)`, clé = empreinte de l'adresse ; repli en mémoire `rlFoyer`) : changer une limite dans `wrangler.jsonc` **et** dans la constante du code. |
 | `src/` | **Le code de l'appli** (20/11) : `page.html`, `app.css`, `js/NN-sujet.js` (61 fichiers par section). Assemblé dans `beta/index.html` par `outils/build.py`. |
 | `outils/build.py` | Assemble `src/` → `beta/index.html` + empreinte CSP (`--stamp` : étiquette de version ; `--check` : vérifie) ; copie aussi `sw.js` dans `beta/sw.js`. |
+| `outils/rattrapage.mjs` | Remet le PC à jour après du travail au téléphone, en une action (22/12, voir « Début de séance ») ; `outils/essai_rattrapage.mjs` l'essaie sur une copie. |
+| `outils/cloud-installation.sh`, `outils/banc-cloud.sh` | Le banc dans le cloud : script à coller dans l'environnement, puis lancement par `tests/run.sh`. |
+| `.claude/skills/cloture-cloud/` | `/cloture-cloud`, clôture allégée du cloud (pas sur le PC). |
 | `outils/banc_rejouer.py` | Rejoue un export « Tester la lecture » (Perso) dans l'appli et dit ce qui est bien lu ; le fichier reste hors du dépôt. |
 | `wrangler.jsonc` | Config du Worker ; déployé par Workers Builds à chaque push sur `main`. |
 | `app-android/` | Appli Android Capacitor 7, code natif dans `native/`. **Perso** : charge la β en ligne (`server.url`) et en garde une copie pour marcher sans réseau (`TkOfflineClient`). **Store** : la β est dans l'APK (copiée à la compilation avec pdf.js et `insee.json`), mises à jour par le Store. |

@@ -4,7 +4,8 @@ Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md
 
 - Taille : M · Domaine : dépôt, livraison · Risque : élevé (l'ancienne adresse ferme ; publication, relais et APK dépendent du dépôt)
 - Profil : Benoît (réglages GitHub), puis Claude Code avec l'agent `relecteur` ; modèle Opus, effort moyen
-- Dépend de : ticket 5, puis quelques jours sans souci (durée à fixer par Benoît)
+- Dépend de : ticket 5 (fermé le 22/12), puis quelques jours sans souci
+- **Pas avant le 29/12/2026**, sauf décision contraire de Benoît (22/12, 13:18)
 
 ## À faire
 1. Benoît : étape 6 du plan du 27/11 (GitHub Pages désactivé, dépôt en privé, budget Actions à 0 €). Le compte GitHub est gardé.
@@ -21,4 +22,4 @@ Spec : `SPEC-demenagement.md`. État, catégorie et priorité : `docs/backlog.md
 - [ ] L'ancienne copie `tk-offline-page.html` est effacée, jamais celle de la nouvelle adresse (ligne de code à l'appui) ; l'appli Perso se rouvre en mode avion.
 
 ## Hors périmètre
-Tâche DSM et clé de déploiement (Benoît avec Cowork), « Travail au téléphone et reprise sur le PC » (ticket à part, débloqué par celui-ci), données réelles ou secrets à ajouter au dépôt : toujours interdits, même en privé.
+Tâche DSM et clé de déploiement (Benoît avec Cowork), « Travail au téléphone et reprise sur le PC » (ticket à part, fait sans attendre celui-ci : décision du 22/12, 13:18), données réelles ou secrets à ajouter au dépôt : toujours interdits, même en privé.

@@ -85,6 +85,15 @@ Le bilan porte le commit testé : celui de `D:` au moment du `git pull`.
 
 Pendant les tests, aucune requête ne sort : tout ce qui n'est pas `file:` ou le relais local est bloqué.
 
+## Dans le cloud (Claude Code au téléphone, 22/12/2026)
+
+Dans l'environnement cloud (claude.ai/code, sélecteur d'environnement, « New environment ») :
+- **Network access** : « Limited », « Allow package managers » coché, et dans « Allowed domains », un par ligne : `cdn.playwright.dev`, `playwright.download.prss.microsoft.com` ;
+- **Environment variables** : `TZ=Europe/Paris` ;
+- **Setup script** : le contenu de `outils/cloud-installation.sh` (versions à tenir égales à `requirements.txt`).
+
+Puis `sh outils/banc-cloud.sh` (complet, en arrière-plan), `sh outils/banc-cloud.sh unit` ou `sh outils/banc-cloud.sh t94 t95` : il vérifie l'installation et passe par `run.sh`. Installation pas encore essayée dans le vrai cloud (22/12).
+
 ## Le relais local (`relais-local/`)
 
 `server.mjs` fait tourner le vrai code du relais (`relais/cours-worker.js` et `relais/foyer.js`) sur `http://localhost:8787`, avec SQLite en mémoire. Les tests du foyer y envoient l'appli par la clé `foyerApi`.

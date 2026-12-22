@@ -1,3 +1,5 @@
 # Librairies copiées telles quelles : jamais de conversion des fins de ligne (empreintes dans beta/lib/VERSIONS.txt)
 beta/lib/** -text
 beta/pdfjs/** -text
+# Scripts lancés sous Linux (banc, cloud) : jamais de fins de ligne Windows, même sur le PC
+*.sh text eol=lf
